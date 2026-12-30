@@ -76,6 +76,9 @@ object AppSettings {
     fun themedDrawableName(context: Context, baseName: String): String =
         if (isInkBranchTheme(context)) "${baseName}_ink" else baseName
 
+    fun themedBranchSegmentDrawable(context: Context, segmentIndex: Int): String =
+        if (isInkBranchTheme(context)) "ui_branches_ink_${(segmentIndex % 4) + 1}" else "ui_branches"
+
     fun isChinese(context: Context): Boolean {
         return when (getLanguage(context)) {
             AppLanguage.ZH -> true

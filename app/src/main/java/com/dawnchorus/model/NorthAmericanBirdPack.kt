@@ -28,6 +28,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_rubycrownedkinglett_mirrored",
             about = AboutScreenConstants(0.26f, 0.23f, false, 0.17f, 0.17f, 10f, -0.15f, -0.10f),
             alarm = AlarmScreenConstants(0.23f, 0.20f, 0.53f, 0.85f),
+            inkAbout = AboutScreenConstants(0.26f, 0.23f, false, 0.1996f, 0.195f, 10.0f, -0.15f, -0.1f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -52,6 +53,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_blackcappedchickadee_mirrored",
             about = AboutScreenConstants(0.30f, 0.28f, true, 0.36f, 0.59f, 34f, -0.15f, -0.10f),
             alarm = AlarmScreenConstants(0.27f, 0.25f, 0.40f, 0.65f),
+            inkAbout = AboutScreenConstants(0.3f, 0.28f, true, 0.3297f, 0.5198f, 34.0f, -0.15f, -0.1f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -76,6 +78,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_browncreeper_mirrored",
             about = AboutScreenConstants(0.27f, 0.27f, false, 0.51f, 0.11f, 28f, -0.15f, -0.18f),
             alarm = AlarmScreenConstants(0.24f, 0.24f, 0.30f, 0.67f),
+            inkAbout = AboutScreenConstants(0.27f, 0.27f, false, 0.5543f, 0.0062f, 28.0f, -0.15f, -0.18f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -100,6 +103,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_tennesseewarbler_mirrored",
             about = AboutScreenConstants(0.33f, 0.21f, true, 0.75f, 0.56f, 23f, -0.13f, -0.12f),
             alarm = AlarmScreenConstants(0.30f, 0.18f, 0.47f, 0.80f),
+            inkAbout = AboutScreenConstants(0.33f, 0.21f, true, 0.7205f, 0.5647f, 23.0f, -0.13f, -0.12f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -124,6 +128,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_blackwhitewarbler_mirrored",
             about = AboutScreenConstants(0.39f, 0.20f, false, 0.925f, 0.065f, 12f, -0.13f, -0.05f),
             alarm = AlarmScreenConstants(0.34f, 0.17f, 0.42f, 0.84f),
+            inkAbout = AboutScreenConstants(0.39f, 0.2f, false, 1.0996f, 0.0239f, 12.0f, -0.13f, -0.05f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -148,6 +153,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_magnoliawarbler_mirrored",
             about = AboutScreenConstants(0.295f, 0.29f, true, 1.09f, 0.60f, 30f, -0.15f, -0.13f),
             alarm = AlarmScreenConstants(0.27f, 0.26f, 0.35f, 0.70f),
+            inkAbout = AboutScreenConstants(0.295f, 0.29f, true, 1.1029f, 0.627f, 30.0f, -0.15f, -0.13f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -172,6 +178,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_americanredstart_mirrored",
             about = AboutScreenConstants(0.24f, 0.23f, false, 1.26f, 0.14f, 12f, -0.18f, -0.07f),
             alarm = AlarmScreenConstants(0.21f, 0.18f, 0.35f, 0.90f),
+            inkAbout = AboutScreenConstants(0.24f, 0.23f, false, 1.2777f, 0.1409f, 12.0f, -0.18f, -0.07f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -200,6 +207,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_pinesiskin_mirrored",
             about = AboutScreenConstants(0.34f, 0.22f, false, 1.48f, 0.33f, 5f, -0.13f, -0.15f),
             alarm = AlarmScreenConstants(0.31f, 0.19f, 0.40f, 0.98f),
+            inkAbout = AboutScreenConstants(0.34f, 0.22f, false, 1.5153f, 0.2562f, 5.0f, -0.13f, -0.15f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -224,6 +232,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_ovenbird_mirrored",
             about = AboutScreenConstants(0.33f, 0.24f, true, 1.75f, 0.48f, 15f, -0.12f, -0.09f),
             alarm = AlarmScreenConstants(0.30f, 0.21f, 0.52f, 0.90f),
+            inkAbout = AboutScreenConstants(0.33f, 0.24f, true, 1.7496f, 0.368f, 15.0f, -0.12f, -0.09f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -254,6 +263,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_redeyedvireo_mirrored",
             about = AboutScreenConstants(0.37f, 0.25f, false, 1.97f, 0.05f, 20f, -0.15f, -0.10f),
             alarm = AlarmScreenConstants(0.34f, 0.22f, 0.30f, 0.85f),
+            inkAbout = AboutScreenConstants(0.37f, 0.25f, false, 2.0334f, 0.0009f, 20.0f, -0.15f, -0.1f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -278,6 +288,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_louisianawaterthrush_mirrored",
             about = AboutScreenConstants(0.29f, 0.28f, true, 2.09f, 0.61f, 13f, -0.15f, -0.05f),
             alarm = AlarmScreenConstants(0.26f, 0.25f, 0.45f, 0.88f),
+            inkAbout = AboutScreenConstants(0.29f, 0.28f, true, 2.1055f, 0.6004f, 13.0f, -0.15f, -0.05f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -306,6 +317,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_tuftedtitmouse_mirrored",
             about = AboutScreenConstants(0.36f, 0.26f, false, 2.28f, 0.14f, 23f, -0.15f, 0.05f),
             alarm = AlarmScreenConstants(0.33f, 0.23f, 0.30f, 0.76f),
+            inkAbout = AboutScreenConstants(0.36f, 0.26f, false, 2.3445f, 0.0783f, 23.0f, -0.15f, 0.05f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -340,6 +352,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_swainsonthrush_mirrored",
             about = AboutScreenConstants(0.27f, 0.30f, false, 2.48f, 0.52f, 15f, 0.18f, -0.18f),
             alarm = AlarmScreenConstants(0.24f, 0.27f, 0.40f, 0.88f),
+            inkAbout = AboutScreenConstants(0.27f, 0.3f, false, 2.506f, 0.5341f, 15.0f, 0.18f, -0.18f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -364,6 +377,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_songsparrow_mirrored",
             about = AboutScreenConstants(0.30f, 0.28f, false, 2.64f, 0.10f, 20f, -0.17f, 0.0f),
             alarm = AlarmScreenConstants(0.27f, 0.23f, 0.46f, 0.85f),
+            inkAbout = AboutScreenConstants(0.3f, 0.28f, false, 2.6562f, 0.0938f, 20.0f, -0.17f, 0.0f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -388,6 +402,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_whitethroatedsparrow_mirrored",
             about = AboutScreenConstants(0.32f, 0.25f, false, 2.87f, 0.25f, 15f, -0.16f, -0.08f),
             alarm = AlarmScreenConstants(0.29f, 0.20f, 0.40f, 0.90f),
+            inkAbout = AboutScreenConstants(0.32f, 0.25f, false, 3.0191f, 0.0877f, 15.0f, -0.16f, -0.08f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -412,6 +427,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_scarletttanager_mirrored",
             about = AboutScreenConstants(0.27f, 0.27f, true, 3.10f, 0.60f, 25f, -0.13f, -0.15f),
             alarm = AlarmScreenConstants(0.24f, 0.24f, 0.50f, 0.75f),
+            inkAbout = AboutScreenConstants(0.27f, 0.27f, true, 3.1682f, 0.5849f, 25.0f, -0.13f, -0.15f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -436,6 +452,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_baltimoreoriole_mirrored",
             about = AboutScreenConstants(0.47f, 0.22f, false, 3.30f, 0.07f, 15f, -0.10f, -0.05f),
             alarm = AlarmScreenConstants(0.43f, 0.17f, 0.40f, 0.84f),
+            inkAbout = AboutScreenConstants(0.47f, 0.22f, false, 3.3275f, 0.0078f, 15.0f, -0.1f, -0.05f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -460,6 +477,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_woodthrush_mirrored",
             about = AboutScreenConstants(0.41f, 0.26f, true, 3.50f, 0.55f, 15f, -0.11f, -0.02f),
             alarm = AlarmScreenConstants(0.37f, 0.22f, 0.30f, 0.90f),
+            inkAbout = AboutScreenConstants(0.41f, 0.26f, true, 3.3787f, 0.5626f, 15.0f, -0.11f, -0.02f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -484,6 +502,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_yellowbelliedsapsucker_mirrored",
             about = AboutScreenConstants(0.27f, 0.36f, false, 3.58f, 0.10f, 55f, -0.12f, -0.05f),
             alarm = AlarmScreenConstants(0.24f, 0.33f, 0.20f, 0.55f),
+            inkAbout = AboutScreenConstants(0.27f, 0.36f, false, 3.645f, 0.0049f, 55.0f, -0.12f, -0.05f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",
@@ -518,6 +537,7 @@ object NorthAmericanBirdPack {
             iconMirroredImage = "birdicons_bluejay_mirrored",
             about = AboutScreenConstants(0.50f, 0.28f, false, 3.85f, 0.16f, 15f, -0.09f, -0.08f),
             alarm = AlarmScreenConstants(0.44f, 0.24f, 0.35f, 0.88f),
+            inkAbout = AboutScreenConstants(0.5f, 0.28f, false, 3.8128f, 0.255f, 15.0f, -0.09f, -0.08f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Sam Ticknor",
                     illustrationZh = "Sam Ticknor（原版水彩）",

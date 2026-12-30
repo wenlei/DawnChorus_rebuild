@@ -91,8 +91,8 @@ class AboutBirdsView(
         // Locking segment height to native aspect ratio prevents 20:9 tall screens from
         // stretching branches vertically away from width-scaled bird claws!
         val tileH = (w * 1334f / 750f).toInt()
-        val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.about.top } ?: 3.85f
-        val branchSegments = ceil((maxBirdTop + 0.18f).toDouble()).toInt().coerceAtLeast(4)
+        val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.layoutForTheme(context).top } ?: 3.85f
+        val branchSegments = ceil((maxBirdTop + 0.24f).toDouble()).toInt().coerceAtLeast(4)
 
         val creditsBox = buildCreditsFooter()
         creditsBox.measure(
@@ -108,15 +108,15 @@ class AboutBirdsView(
         val isInk = AppSettings.isInkBranchTheme(context)
         leftOverlay.alpha = if (isInk) 0.0f else 1.0f
         rightOverlay.alpha = if (isInk) 0.0f else 1.0f
-        val branchDrawable = AppSettings.themedDrawableName(context, "ui_branches")
         val bottomBranchDrawable = AppSettings.themedDrawableName(context, "ui_branches_bottom")
 
         for (segment in 0 until branchSegments) {
+            val segBranchDrawable = AppSettings.themedBranchSegmentDrawable(context, segment)
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
-                val bmp = UiStyle.loadScaledBitmap(context, branchDrawable, w, tileH)
+                val bmp = UiStyle.loadScaledBitmap(context, segBranchDrawable, w, tileH)
                 if (bmp != null) setImageBitmap(bmp)
-                else setImageResource(UiStyle.drawableId(context, branchDrawable))
+                else setImageResource(UiStyle.drawableId(context, segBranchDrawable))
             }
             treeCanvas.addView(
                 branchIv,
@@ -142,12 +142,13 @@ class AboutBirdsView(
         val labelHeightPx = UiStyle.dp(context, 49f)
 
         BirdCatalog.birds.forEachIndexed { index, bird ->
-            val birdW = (bird.about.iconWidth * w).toInt()
-            val birdH = (bird.about.iconHeight * w).toInt()
-            val birdTop = (bird.about.top * tileH).toInt() + topOffset
-            val birdLeft = (bird.about.left * w).toInt()
+            val layout = bird.layoutForTheme(context)
+            val birdW = (layout.iconWidth * w).toInt()
+            val birdH = (layout.iconHeight * w).toInt()
+            val birdTop = (layout.top * tileH).toInt() + topOffset
+            val birdLeft = (layout.left * w).toInt()
 
-            val drawableName = if (bird.about.mirrored) bird.iconMirroredImage else bird.iconImage
+            val drawableName = if (layout.mirrored) bird.iconMirroredImage else bird.iconImage
             val birdIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 val bmp = UiStyle.loadScaledBitmap(context, drawableName, birdW, birdH)
@@ -163,7 +164,7 @@ class AboutBirdsView(
                 }
             )
 
-            val labelTop = (birdTop + birdH) - UiStyle.dp(context, bird.about.labelBottomDp)
+            val labelTop = (birdTop + birdH) - UiStyle.dp(context, layout.labelBottomDp)
             val labelLeft = (birdLeft - ((labelWidthPx - birdW) / 2)).coerceIn(
                 UiStyle.dp(context, 8f),
                 (w - labelWidthPx - UiStyle.dp(context, 8f)).coerceAtLeast(UiStyle.dp(context, 8f))

@@ -58,6 +58,7 @@ data class Bird(
     val iconMirroredImage: String,
     val about: AboutScreenConstants,
     val alarm: AlarmScreenConstants,
+    val inkAbout: AboutScreenConstants? = null,
     val credit: BirdMediaCredit = BirdMediaCredit(
         illustrationEn = "Sam Ticknor",
         illustrationZh = "Sam Ticknor",
@@ -65,6 +66,9 @@ data class Bird(
         audioCredit = "iNaturalist (CC)"
     )
 ) {
+    fun layoutForTheme(context: Context): AboutScreenConstants =
+        if (AppSettings.isInkBranchTheme(context)) (inkAbout ?: about) else about
+
     fun displayName(context: Context): String =
         if (AppSettings.isChinese(context)) nameZh else name
 

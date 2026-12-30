@@ -463,20 +463,25 @@ class EditAlarmModalView(
         birdSlots.clear()
 
         val tileH = (w * 1334f / 750f).toInt()
-        val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.about.top } ?: 3.85f
-        val branchSegments = kotlin.math.ceil((maxBirdTop + 0.18f).toDouble()).toInt().coerceAtLeast(4)
+        val isInk = AppSettings.isInkBranchTheme(context)
+        val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.layoutForTheme(context).top } ?: 3.85f
+        val branchSegments = kotlin.math.ceil((maxBirdTop + 0.24f).toDouble()).toInt().coerceAtLeast(4)
         val totalHeight = (tileH * branchSegments) + UiStyle.dp(context, 180f)
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
-        val branchDrawable = AppSettings.themedDrawableName(context, "ui_branches")
-        val branchAlpha = if (AppSettings.isInkBranchTheme(context)) 0.68f else 0.50f
+        val branchAlpha = if (isInk) 0.78f else 0.50f
         for (seg in 0..branchSegments) {
+            val segDrawable = if (isInk && seg == branchSegments) {
+                "ui_branches_bottom_ink"
+            } else {
+                AppSettings.themedBranchSegmentDrawable(context, seg)
+            }
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
                 alpha = branchAlpha
-                val bmp = UiStyle.loadScaledBitmap(context, branchDrawable, w, tileH)
+                val bmp = UiStyle.loadScaledBitmap(context, segDrawable, w, tileH)
                 if (bmp != null) setImageBitmap(bmp)
-                else setImageResource(UiStyle.drawableId(context, branchDrawable))
+                else setImageResource(UiStyle.drawableId(context, segDrawable))
             }
             treeCanvas.addView(
                 branchIv,
@@ -491,15 +496,16 @@ class EditAlarmModalView(
         val labelHeightPx = UiStyle.dp(context, 48f)
 
         BirdCatalog.birds.forEach { bird ->
-            val birdW = (bird.about.iconWidth * w).toInt()
-            val birdH = (bird.about.iconHeight * w).toInt()
-            val birdTop = (bird.about.top * tileH).toInt()
-            val birdLeft = (bird.about.left * w).toInt()
+            val layout = bird.layoutForTheme(context)
+            val birdW = (layout.iconWidth * w).toInt()
+            val birdH = (layout.iconHeight * w).toInt()
+            val birdTop = (layout.top * tileH).toInt()
+            val birdLeft = (layout.left * w).toInt()
 
-            val haloLeft = (birdLeft + (bird.about.haloLeft * birdW)).toInt()
-            val haloRight = ((birdLeft + birdW) - haloSizePx - (bird.about.haloLeft * birdW)).toInt()
-            val haloX = if (bird.about.mirrored) haloLeft else haloRight
-            val haloY = (birdTop + (bird.about.haloTop * birdH)).toInt()
+            val haloLeft = (birdLeft + (layout.haloLeft * birdW)).toInt()
+            val haloRight = ((birdLeft + birdW) - haloSizePx - (layout.haloLeft * birdW)).toInt()
+            val haloX = if (layout.mirrored) haloLeft else haloRight
+            val haloY = (birdTop + (layout.haloTop * birdH)).toInt()
 
             val haloIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
@@ -514,7 +520,7 @@ class EditAlarmModalView(
                 }
             )
 
-            val drawableName = if (bird.about.mirrored) bird.iconMirroredImage else bird.iconImage
+            val drawableName = if (layout.mirrored) bird.iconMirroredImage else bird.iconImage
             val birdIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 val bmp = UiStyle.loadScaledBitmap(context, drawableName, birdW, birdH)
@@ -530,7 +536,7 @@ class EditAlarmModalView(
                 }
             )
 
-            val labelTop = (birdTop + birdH) - UiStyle.dp(context, bird.about.labelBottomDp)
+            val labelTop = (birdTop + birdH) - UiStyle.dp(context, layout.labelBottomDp)
             val labelLeft = (birdLeft - ((labelWidthPx - birdW) / 2)).coerceIn(
                 UiStyle.dp(context, 6f),
                 (w - labelWidthPx - UiStyle.dp(context, 6f)).coerceAtLeast(UiStyle.dp(context, 6f))
