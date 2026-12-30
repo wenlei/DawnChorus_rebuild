@@ -35,7 +35,8 @@ import kotlin.math.sqrt
 class AlarmPlaybackService : Service(), SensorEventListener {
 
     companion object {
-        private const val ALARM_CHANNEL_ID = "dawn_chorus_ringing_v2"
+        // v3 channel enables high-priority wakeup & gentle vibration so ColorOS does not fold it as a silent widget
+        private const val ALARM_CHANNEL_ID = "dawn_chorus_ringing_v3"
         private const val NOTIF_ID = 4201
         private const val AUTO_STOP_TIMEOUT_MS = 5 * 60 * 1000L
 
@@ -69,7 +70,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
                 action = AlarmScheduler.ACTION_ALARM_SNOOZE
                 putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarmId)
             }
-            context.startService(intent)
+            runCatching { context.startService(intent) }
         }
 
         fun requestStop(context: Context, alarmId: Int) {
@@ -77,7 +78,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
                 action = AlarmScheduler.ACTION_ALARM_STOP
                 putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarmId)
             }
-            context.startService(intent)
+            runCatching { context.startService(intent) }
         }
     }
 
@@ -86,9 +87,10 @@ class AlarmPlaybackService : Service(), SensorEventListener {
     private val scheduledRunnables = mutableListOf<Runnable>()
 
     private var wakeLock: PowerManager.WakeLock? = null
+    private var screenWakeLock: PowerManager.WakeLock? = null
     private var audioFocusRequest: AudioFocusRequest? = null
     private var originalAlarmStreamVolume: Int? = null
-    private var currentGain: Float = 0.16f
+    private var currentGain: Float = 0.28f
     private var lastShakeTimestamp: Long = 0L
     private var wasPreviouslySnoozed: Boolean = false
 
@@ -103,6 +105,11 @@ class AlarmPlaybackService : Service(), SensorEventListener {
                 val alarm = AlarmRepository.getAlarmById(this, alarmId)
                 if (alarm == null) {
                     stopSelf()
+                    return START_NOT_STICKY
+                }
+                if (activeAlarmId == alarm.id && !isSnoozedState && players.isNotEmpty()) {
+                    // Already actively ringing this alarm (e.g. dual trigger from Receiver + Activity)
+                    launchRingingActivityPopup(alarm.id)
                     return START_NOT_STICKY
                 }
                 startRinging(alarm)
@@ -139,11 +146,28 @@ class AlarmPlaybackService : Service(), SensorEventListener {
                 acquire(AUTO_STOP_TIMEOUT_MS + 30_000L)
             }
         }
+        if (!pm.isInteractive) {
+            @Suppress("DEPRECATION")
+            runCatching {
+                screenWakeLock = pm.newWakeLock(
+                    PowerManager.SCREEN_BRIGHT_WAKE_LOCK or
+                        PowerManager.ACQUIRE_CAUSES_WAKEUP or
+                        PowerManager.ON_AFTER_RELEASE,
+                    "dawnchorus:service_screen_wake"
+                ).apply {
+                    setReferenceCounted(false)
+                    acquire(15_000L)
+                }
+            }
+        }
 
+        val nowMs = System.currentTimeMillis()
         val nextRepeatTime = if (alarm.repeats) {
-            AlarmScheduler.computeNextTriggerMillis(alarm, System.currentTimeMillis() + 60_000L)?.also {
+            AlarmScheduler.computeNextTriggerMillis(alarm, nowMs + 60_000L)?.also {
                 AlarmScheduler.scheduleExactAt(this, alarm.id, it)
             }
+        } else if (alarm.notificationTimeMillis != null && alarm.notificationTimeMillis > nowMs + 60_000L) {
+            alarm.notificationTimeMillis
         } else {
             null
         }
@@ -157,7 +181,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         )
         updateAlarmInRepo(ringingAlarm)
 
-        val notification = buildRingingNotification(ringingAlarm)
+        val (notification, fullScreenPending) = buildRingingNotification(ringingAlarm)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             startForeground(
                 NOTIF_ID,
@@ -168,17 +192,20 @@ class AlarmPlaybackService : Service(), SensorEventListener {
             startForeground(NOTIF_ID, notification)
         }
 
-        val activityIntent = Intent(this, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            putExtra(AlarmScheduler.EXTRA_ALARM_ID, ringingAlarm.id)
+        // Launch full-screen flying-bird UI immediately (works over any app when SYSTEM_ALERT_WINDOW is granted,
+        // and over lockscreen via fullScreenIntent + PendingIntent BAL bundle)
+        launchRingingActivityPopup(ringingAlarm.id, fullScreenPending)
+        scheduleDelayed(400L) {
+            if (activeAlarmId == ringingAlarm.id && !isSnoozedState && !MainActivity.isActivityResumed) {
+                launchRingingActivityPopup(ringingAlarm.id, fullScreenPending)
+            }
         }
-        runCatching { startActivity(activityIntent) }
 
         prepareAudioAndVolumeRamp()
         if (AppSettings.isShakeToSnooze(this)) {
             registerShakeSensor()
         }
-        startChorus(ringingAlarm.chorusBirds, staggerMs = if (wasPreviouslySnoozed) 2_500L else 10_000L)
+        startChorus(ringingAlarm.chorusBirds, staggerMs = if (wasPreviouslySnoozed) 2_500L else 8_000L)
 
         scheduleDelayed(AUTO_STOP_TIMEOUT_MS) {
             val id = activeAlarmId
@@ -189,6 +216,35 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         }
 
         notifyStateListeners()
+    }
+
+    private fun launchRingingActivityPopup(alarmId: Int, fullScreenPending: PendingIntent? = null) {
+        val activityIntent = Intent(this, MainActivity::class.java).apply {
+            action = AlarmScheduler.ACTION_ALARM_TRIGGER
+            addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP or
+                    Intent.FLAG_ACTIVITY_REORDER_TO_FRONT
+            )
+            putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarmId)
+            putExtra(AlarmScheduler.EXTRA_FROM_ALARM_TRIGGER, true)
+        }
+        val opts = AlarmScheduler.senderBalBundle()
+        val launchedDirect = runCatching {
+            if (opts != null) startActivity(activityIntent, opts)
+            else startActivity(activityIntent)
+        }.isSuccess
+
+        if (!launchedDirect && fullScreenPending != null) {
+            runCatching {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && opts != null) {
+                    fullScreenPending.send(this, 0, null, null, null, null, opts)
+                } else {
+                    fullScreenPending.send()
+                }
+            }
+        }
     }
 
     private fun prepareAudioAndVolumeRamp() {
@@ -214,17 +270,17 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         if (originalAlarmStreamVolume == null) {
             originalAlarmStreamVolume = curVol
         }
-        val targetStreamVol = (maxVol * 0.8f).toInt().coerceAtLeast(2)
+        val targetStreamVol = (maxVol * 0.85f).toInt().coerceAtLeast(2)
         if (curVol < targetStreamVol) {
             runCatching { am.setStreamVolume(AudioManager.STREAM_ALARM, targetStreamVol, 0) }
         }
 
-        // Configurable gentle volume ramp (30 / 45 / 60 seconds)
         val rampTotalSec = AppSettings.getRampSeconds(this).coerceAtLeast(15)
         val steps = (rampTotalSec / 3).coerceAtLeast(3)
-        val gainStep = (1.0f - 0.16f) / steps.toFloat()
+        val startGain = 0.28f
+        val gainStep = (1.0f - startGain) / steps.toFloat()
 
-        currentGain = 0.16f
+        currentGain = startGain
         val rampTask = object : Runnable {
             override fun run() {
                 if (activeAlarmId == null || isSnoozedState) return
@@ -347,8 +403,11 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         AlarmScheduler.cancel(this, alarmId)
 
         if (alarm != null) {
+            val nowMs = System.currentTimeMillis()
             val nextTime = if (alarm.repeats) {
                 AlarmScheduler.computeNextTriggerMillis(alarm)
+            } else if (alarm.notificationTimeMillis != null && alarm.notificationTimeMillis > nowMs + 60_000L) {
+                alarm.notificationTimeMillis
             } else {
                 null
             }
@@ -356,7 +415,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
                 AlarmScheduler.scheduleExactAt(this, alarm.id, nextTime)
             }
             val stoppedAlarm = alarm.copy(
-                on = alarm.repeats && nextTime != null,
+                on = nextTime != null,
                 sounding = false,
                 snoozed = false,
                 snoozeHour = null,
@@ -380,53 +439,51 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         }
     }
 
-    private fun buildRingingNotification(alarm: AlarmItem): Notification {
+    private fun buildRingingNotification(alarm: AlarmItem): Pair<Notification, PendingIntent> {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 ALARM_CHANNEL_ID,
-                "Dawn Chorus Alarm",
+                "Dawn Chorus Wake-Up Alarm",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Active bird chorus wake-up alarm"
+                description = "Full-screen bird chorus wake-up alarm"
                 setSound(null, null)
-                enableVibration(false)
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0L, 220L, 180L, 220L)
+                setBypassDnd(true)
                 lockscreenVisibility = Notification.VISIBILITY_PUBLIC
             }
             nm.createNotificationChannel(channel)
         }
 
         val fullScreenIntent = Intent(this, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            action = AlarmScheduler.ACTION_ALARM_TRIGGER
+            addFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK or
+                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
+                    Intent.FLAG_ACTIVITY_SINGLE_TOP
+            )
             putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarm.id)
+            putExtra(AlarmScheduler.EXTRA_FROM_ALARM_TRIGGER, true)
         }
         val fullScreenPending = PendingIntent.getActivity(
             this,
             alarm.id + 20_000,
             fullScreenIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            AlarmScheduler.creatorBalBundle()
         )
 
-        val snoozeIntent = Intent(this, AlarmReceiver::class.java).apply {
-            action = AlarmScheduler.ACTION_ALARM_SNOOZE
-            putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarm.id)
-        }
-        val snoozePending = PendingIntent.getBroadcast(
+        val snoozePending = AlarmScheduler.buildReceiverPendingIntent(
             this,
-            alarm.id + 30_000,
-            snoozeIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            alarm.id,
+            AlarmScheduler.ACTION_ALARM_SNOOZE
         )
-
-        val stopIntent = Intent(this, AlarmReceiver::class.java).apply {
-            action = AlarmScheduler.ACTION_ALARM_STOP
-            putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarm.id)
-        }
-        val stopPending = PendingIntent.getBroadcast(
+        val stopPending = AlarmScheduler.buildReceiverPendingIntent(
             this,
-            alarm.id + 40_000,
-            stopIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            alarm.id,
+            AlarmScheduler.ACTION_ALARM_STOP
         )
 
         val formattedTime = AlarmItem.formatPlainTime(this, alarm.hour, alarm.minute)
@@ -436,7 +493,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
             "$formattedTime · ${AppStrings.notifTapChorus(this)}"
         }
 
-        return NotificationCompat.Builder(this, ALARM_CHANNEL_ID)
+        val notif = NotificationCompat.Builder(this, ALARM_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_alarm)
             .setContentTitle("Dawn Chorus")
             .setContentText(subtitle)
@@ -445,11 +502,14 @@ class AlarmPlaybackService : Service(), SensorEventListener {
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setOngoing(true)
             .setAutoCancel(false)
+            .setDefaults(NotificationCompat.DEFAULT_LIGHTS)
             .setContentIntent(fullScreenPending)
             .setFullScreenIntent(fullScreenPending, true)
             .addAction(0, AppStrings.notifSnooze(this), snoozePending)
             .addAction(0, AppStrings.notifStop(this), stopPending)
             .build()
+
+        return notif to fullScreenPending
     }
 
     private fun registerShakeSensor() {
@@ -522,6 +582,10 @@ class AlarmPlaybackService : Service(), SensorEventListener {
             runCatching { wakeLock?.release() }
         }
         wakeLock = null
+        if (screenWakeLock?.isHeld == true) {
+            runCatching { screenWakeLock?.release() }
+        }
+        screenWakeLock = null
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             stopForeground(STOP_FOREGROUND_REMOVE)
         } else {
@@ -538,6 +602,9 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         notifyStateListeners()
         if (wakeLock?.isHeld == true) {
             runCatching { wakeLock?.release() }
+        }
+        if (screenWakeLock?.isHeld == true) {
+            runCatching { screenWakeLock?.release() }
         }
         super.onDestroy()
     }

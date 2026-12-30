@@ -25,6 +25,8 @@ class AboutBirdsView(
 
     private val scrollView: ScrollView
     private val treeCanvas: FrameLayout
+    private val leftOverlay: ImageView
+    private val rightOverlay: ImageView
     private var lastBuiltWidth = 0
     private var lastBuiltHeight = 0
     private var bottomInsetPx = 0
@@ -40,7 +42,7 @@ class AboutBirdsView(
         addView(scrollView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         val overlayWidth = UiStyle.dp(context, 35f)
-        val leftOverlay = ImageView(context).apply {
+        leftOverlay = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
             setImageResource(UiStyle.drawableId(context, "ui_branches_overlay_left"))
             isClickable = false
@@ -48,7 +50,7 @@ class AboutBirdsView(
         }
         addView(leftOverlay, LayoutParams(overlayWidth, LayoutParams.MATCH_PARENT, Gravity.START))
 
-        val rightOverlay = ImageView(context).apply {
+        rightOverlay = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
             setImageResource(UiStyle.drawableId(context, "ui_branches_overlay_right"))
             isClickable = false
@@ -103,12 +105,18 @@ class AboutBirdsView(
         )
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
+        val isInk = AppSettings.isInkBranchTheme(context)
+        leftOverlay.alpha = if (isInk) 0.18f else 1.0f
+        rightOverlay.alpha = if (isInk) 0.18f else 1.0f
+        val branchDrawable = AppSettings.themedDrawableName(context, "ui_branches")
+        val bottomBranchDrawable = AppSettings.themedDrawableName(context, "ui_branches_bottom")
+
         for (segment in 0 until branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
-                val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, tileH)
+                val bmp = UiStyle.loadScaledBitmap(context, branchDrawable, w, tileH)
                 if (bmp != null) setImageBitmap(bmp)
-                else setImageResource(UiStyle.drawableId(context, "ui_branches"))
+                else setImageResource(UiStyle.drawableId(context, branchDrawable))
             }
             treeCanvas.addView(
                 branchIv,
@@ -119,9 +127,9 @@ class AboutBirdsView(
         }
         val bottomBranchIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            val bmp = UiStyle.loadScaledBitmap(context, "ui_branches_bottom", w, tileH)
+            val bmp = UiStyle.loadScaledBitmap(context, bottomBranchDrawable, w, tileH)
             if (bmp != null) setImageBitmap(bmp)
-            else setImageResource(UiStyle.drawableId(context, "ui_branches_bottom"))
+            else setImageResource(UiStyle.drawableId(context, bottomBranchDrawable))
         }
         treeCanvas.addView(
             bottomBranchIv,

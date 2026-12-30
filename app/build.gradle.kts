@@ -34,8 +34,8 @@ android {
         applicationId = "com.dawnchorus"
         minSdk = 24
         targetSdk = 35
-        versionCode = 40
-        versionName = "2.4.2"
+        versionCode = 41
+        versionName = "2.5.0"
     }
 
     buildFeatures {

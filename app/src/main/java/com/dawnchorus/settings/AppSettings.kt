@@ -15,10 +15,21 @@ enum class AppLanguage(val code: String) {
     }
 }
 
+enum class BranchTheme(val code: String) {
+    INK("ink"),
+    WATERCOLOR("watercolor");
+
+    companion object {
+        fun fromCode(code: String?): BranchTheme =
+            entries.firstOrNull { it.code == code } ?: INK
+    }
+}
+
 object AppSettings {
 
     private const val PREF_NAME = "dawn_chorus_settings_v1"
     private const val KEY_LANGUAGE = "language"
+    private const val KEY_BRANCH_THEME = "branch_theme"
     private const val KEY_USE_24H = "use_24h"
     private const val KEY_SNOOZE_MINUTES = "snooze_minutes"
     private const val KEY_RAMP_SECONDS = "ramp_seconds"
@@ -50,6 +61,20 @@ object AppSettings {
         prefs(context).edit().putString(KEY_LANGUAGE, lang.code).apply()
         notifyListeners()
     }
+
+    fun getBranchTheme(context: Context): BranchTheme =
+        BranchTheme.fromCode(prefs(context).getString(KEY_BRANCH_THEME, BranchTheme.INK.code))
+
+    fun setBranchTheme(context: Context, theme: BranchTheme) {
+        prefs(context).edit().putString(KEY_BRANCH_THEME, theme.code).apply()
+        notifyListeners()
+    }
+
+    fun isInkBranchTheme(context: Context): Boolean =
+        getBranchTheme(context) == BranchTheme.INK
+
+    fun themedDrawableName(context: Context, baseName: String): String =
+        if (isInkBranchTheme(context)) "${baseName}_ink" else baseName
 
     fun isChinese(context: Context): Boolean {
         return when (getLanguage(context)) {

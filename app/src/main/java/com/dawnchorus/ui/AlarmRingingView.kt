@@ -15,6 +15,7 @@ import android.widget.TextView
 import com.dawnchorus.alarm.AlarmPlaybackService
 import com.dawnchorus.model.AlarmItem
 import com.dawnchorus.model.Bird
+import com.dawnchorus.settings.AppSettings
 import com.dawnchorus.settings.AppStrings
 import java.util.Calendar
 
@@ -29,6 +30,7 @@ class AlarmRingingView(
         private val TOP_POSITIONS = floatArrayOf(0.18f, 0.21f, 0.38f, 0.52f, 0.625f)
     }
 
+    private val bgIv: ImageView
     private val birdsLayer: FrameLayout
     private val bottomInfoColumn: LinearLayout
     private val clockTextView: TextView
@@ -67,9 +69,14 @@ class AlarmRingingView(
         setBackgroundColor(UiStyle.OFFWHITE)
         isClickable = true
 
-        val bgIv = ImageView(context).apply {
+        bgIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            setImageResource(UiStyle.drawableId(context, "ui_alarm_background"))
+            setImageResource(
+                UiStyle.drawableId(
+                    context,
+                    AppSettings.themedDrawableName(context, "ui_alarm_background")
+                )
+            )
         }
         addView(bgIv, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
@@ -181,7 +188,17 @@ class AlarmRingingView(
         (bottomInfoColumn.layoutParams as LayoutParams).bottomMargin = UiStyle.dp(context, 106f) + insetPx
     }
 
+    fun refreshTheme() {
+        bgIv.setImageResource(
+            UiStyle.drawableId(
+                context,
+                AppSettings.themedDrawableName(context, "ui_alarm_background")
+            )
+        )
+    }
+
     fun showAlarm(alarm: AlarmItem) {
+        refreshTheme()
         val prevUuids = currentAlarm?.chorusUuids
         val newlySnoozed = !previousSnoozedState && alarm.snoozed
         currentAlarm = alarm

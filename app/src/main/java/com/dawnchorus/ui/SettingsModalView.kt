@@ -20,16 +20,19 @@ import com.dawnchorus.alarm.AlarmScheduler
 import com.dawnchorus.settings.AppLanguage
 import com.dawnchorus.settings.AppSettings
 import com.dawnchorus.settings.AppStrings
+import com.dawnchorus.settings.BranchTheme
 import com.dawnchorus.update.UpdateManager
 
 class SettingsModalView(
     context: Context,
     private val onClose: () -> Unit,
     private val onRequestNotificationPermission: () -> Unit,
+    private val onTestFiveSecLockscreenAlarm: () -> Unit,
     private val onPreviewChorusAlarm: () -> Unit,
     private val onCheckForUpdates: () -> Unit
 ) : FrameLayout(context) {
 
+    private val bgIv: ImageView
     private val navBar: FrameLayout
     private val navTitleTv: TextView
     private val scrollView: ScrollView
@@ -39,10 +42,15 @@ class SettingsModalView(
         setBackgroundColor(UiStyle.OFFWHITE)
         isClickable = true
 
-        val bgIv = ImageView(context).apply {
+        bgIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
             alpha = 0.75f
-            setImageResource(UiStyle.drawableId(context, "ui_alarm_list_branches"))
+            setImageResource(
+                UiStyle.drawableId(
+                    context,
+                    AppSettings.themedDrawableName(context, "ui_alarm_list_branches")
+                )
+            )
         }
         addView(bgIv, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
@@ -112,6 +120,12 @@ class SettingsModalView(
     }
 
     fun rebuildContent() {
+        bgIv.setImageResource(
+            UiStyle.drawableId(
+                context,
+                AppSettings.themedDrawableName(context, "ui_alarm_list_branches")
+            )
+        )
         navTitleTv.text = AppStrings.settingsTitle(context)
         contentCol.removeAllViews()
 
@@ -128,6 +142,20 @@ class SettingsModalView(
                 },
                 Triple(AppStrings.langEn(), curLang == AppLanguage.EN) {
                     AppSettings.setLanguage(context, AppLanguage.EN)
+                }
+            )
+        )
+
+        // 2. Scroll Branch Theme (Song-Yuan Ink-Wash vs Original Watercolor)
+        val curTheme = AppSettings.getBranchTheme(context)
+        addSectionCard(
+            title = AppStrings.sectionBranchTheme(context),
+            options = listOf(
+                Triple(AppStrings.themeInkWash(context), curTheme == BranchTheme.INK) {
+                    AppSettings.setBranchTheme(context, BranchTheme.INK)
+                },
+                Triple(AppStrings.themeWatercolor(context), curTheme == BranchTheme.WATERCOLOR) {
+                    AppSettings.setBranchTheme(context, BranchTheme.WATERCOLOR)
                 }
             )
         )
@@ -188,7 +216,13 @@ class SettingsModalView(
         // 7. System Alarm Permissions status card
         addPermissionsSection()
 
-        // 8. Test Chorus primary button
+        // 8. Real 5-Second System AlarmManager Lockscreen / Background Popup Test
+        addPrimaryActionButton(
+            label = AppStrings.testFiveSecAlarmButton(context),
+            onClick = { onTestFiveSecLockscreenAlarm() }
+        )
+
+        // 9. Instant Test Chorus primary button
         addPrimaryActionButton(
             label = AppStrings.testChorusButton(context),
             onClick = { onPreviewChorusAlarm() }
@@ -406,16 +440,11 @@ class SettingsModalView(
             setPadding(0, 0, 0, UiStyle.dp(context, 8f))
         })
 
-        val notifGranted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-        } else true
-
+        val notifGranted = AlarmScheduler.canPostNotifications(context)
+        val overlayGranted = AlarmScheduler.canDrawOverlays(context)
         val exactGranted = AlarmScheduler.canScheduleExactAlarms(context)
         val fullScreenGranted = AlarmScheduler.canUseFullScreenIntent(context)
-        val pm = context.getSystemService(Context.POWER_SERVICE) as PowerManager
-        val batteryUnrestricted = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            pm.isIgnoringBatteryOptimizations(context.packageName)
-        } else true
+        val batteryUnrestricted = AlarmScheduler.isIgnoringBatteryOptimizations(context)
 
         val rows = listOf(
             Triple(AppStrings.permNotifications(context), notifGranted) {
@@ -428,6 +457,9 @@ class SettingsModalView(
                     onRequestNotificationPermission()
                 }
             },
+            Triple(AppStrings.permOverlay(context), overlayGranted) {
+                AlarmScheduler.openOverlayPermissionSettings(context)
+            },
             Triple(AppStrings.permExactAlarm(context), exactGranted) {
                 AlarmScheduler.openExactAlarmSettings(context)
             },
@@ -435,10 +467,7 @@ class SettingsModalView(
                 AlarmScheduler.openFullScreenIntentSettings(context)
             },
             Triple(AppStrings.permBattery(context), batteryUnrestricted) {
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = Uri.parse("package:${context.packageName}")
-                }
-                runCatching { context.startActivity(intent) }
+                AlarmScheduler.requestIgnoreBatteryOptimizations(context)
             }
         )
 

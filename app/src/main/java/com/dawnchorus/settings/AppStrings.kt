@@ -69,6 +69,14 @@ object AppStrings {
         if (AppSettings.isChinese(ctx)) "点击此处开启“锁屏全屏显示”权限，确保锁屏响铃时弹出飞鸟界面。"
         else "Tap here to allow Full-Screen Lockscreen Display so birds appear when your screen is locked."
 
+    fun overlayBanner(ctx: Context): String =
+        if (AppSettings.isChinese(ctx)) "重要：点击开启“悬浮窗 / 后台弹出界面”权限，确保闹钟到点能在锁屏或任意界面直接弹出飞鸟晨鸣。"
+        else "Important: Tap here to allow Display Over Other Apps so your bird alarm pops up reliably over any screen."
+
+    fun notificationBanner(ctx: Context): String =
+        if (AppSettings.isChinese(ctx)) "重要：点击开启“通知提醒”权限，确保闹钟到点弹出全屏晨鸣与贪睡/关闭控制。"
+        else "Important: Tap here to allow Notifications so your alarm pops up with Snooze and Stop controls."
+
     fun quickPreviewRing(ctx: Context): String =
         if (AppSettings.isChinese(ctx)) "立即试听晨鸣响铃界面" else "Preview Ringing Bird Chorus Now"
     fun quickEditAlarm(ctx: Context): String =
@@ -176,6 +184,13 @@ object AppStrings {
     fun langZh() = "简体中文"
     fun langEn() = "English"
 
+    fun sectionBranchTheme(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "画卷树枝背景" else "Scroll Branch Style"
+    fun themeInkWash(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "水墨写意（宋元淡设色）" else "Chinese Ink-Wash"
+    fun themeWatercolor(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "原版水彩" else "Original Watercolor"
+
     fun sectionTimeFormat(ctx: Context) = if (AppSettings.isChinese(ctx)) "时间格式" else "Time Format"
     fun time12h(ctx: Context) = if (AppSettings.isChinese(ctx)) "12 小时制" else "12-Hour (am/pm)"
     fun time24h(ctx: Context) = if (AppSettings.isChinese(ctx)) "24 小时制" else "24-Hour"
@@ -193,11 +208,26 @@ object AppStrings {
     fun sectionPermissions(ctx: Context) =
         if (AppSettings.isChinese(ctx)) "系统闹钟与后台权限状态" else "System Alarm Permissions"
     fun permNotifications(ctx: Context) = if (AppSettings.isChinese(ctx)) "通知提醒权限" else "Notifications"
+    fun permOverlay(ctx: Context) = if (AppSettings.isChinese(ctx)) "悬浮窗 / 后台弹出界面（关键）" else "Background Popup / Overlay"
     fun permExactAlarm(ctx: Context) = if (AppSettings.isChinese(ctx)) "精确闹钟唤醒" else "Exact Alarms"
     fun permFullScreen(ctx: Context) = if (AppSettings.isChinese(ctx)) "锁屏全屏弹出" else "Lockscreen Wake"
-    fun permBattery(ctx: Context) = if (AppSettings.isChinese(ctx)) "后台省电无限制" else "Unrestricted Battery"
+    fun permBattery(ctx: Context) = if (AppSettings.isChinese(ctx)) "后台省电无限制（关键）" else "Unrestricted Battery"
     fun permGranted(ctx: Context) = if (AppSettings.isChinese(ctx)) "✓ 已就绪" else "✓ Ready"
     fun permConfigure(ctx: Context) = if (AppSettings.isChinese(ctx)) "去开启 >" else "Enable >"
+
+    fun testFiveSecAlarmButton(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "5 秒后测试锁屏 / 后台弹出闹钟" else "Test Lockscreen Alarm in 5 Seconds"
+    fun testFiveSecScheduledToast(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "已设定 5 秒后真实系统闹钟！请立即按电源键锁屏或退到桌面体验弹出唤醒…"
+        else "Real system alarm set for 5s! Lock your screen or go to Home now to test wakeup..."
+
+    fun popupPermGuideTitle(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "开启后台与锁屏弹出权限" else "Enable Background & Lockscreen Popup"
+    fun popupPermGuideMessage(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "在 ColorOS / Android 14+ 系统中，为确保闹钟到点能在锁屏或任意界面自动亮屏并弹出飞鸟晨鸣（而不被系统后台拦截），建议开启“悬浮窗 / 后台弹出界面”与“省电无限制”权限。"
+        else "On ColorOS / Android 14+, please allow 'Display over other apps' and 'Unrestricted battery' so your bird alarm wakes the screen and pops up reliably from the background."
+    fun popupPermEnableNow(ctx: Context) =
+        if (AppSettings.isChinese(ctx)) "立即去开启" else "Enable Now"
 
     fun testChorusButton(ctx: Context) =
         if (AppSettings.isChinese(ctx)) "立即试听纯净晨鸣合唱" else "Preview Studio-Clean Dawn Chorus"

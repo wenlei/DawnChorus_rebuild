@@ -12,6 +12,8 @@ import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -20,6 +22,7 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
@@ -48,6 +51,11 @@ import kotlin.math.sqrt
 
 class MainActivity : AppCompatActivity(), SensorEventListener {
 
+    companion object {
+        @Volatile
+        var isActivityResumed: Boolean = false
+    }
+
     private lateinit var previewSoundManager: PreviewSoundManager
 
     private lateinit var tabBarWrapper: FrameLayout
@@ -66,6 +74,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     private lateinit var alarmRingingView: AlarmRingingView
 
     private var lastPreviewShakeMs = 0L
+    private var hasPromptedPopupPermThisSession = false
+    private val watchdogHandler = Handler(Looper.getMainLooper())
+    private val alarmWatchdogRunnable = object : Runnable {
+        override fun run() {
+            checkDueAlarmsInProcess()
+            watchdogHandler.postDelayed(this, 1_000L)
+        }
+    }
 
     private val repoListener: () -> Unit = {
         runOnUiThread { syncUiFromRepository() }
@@ -151,6 +167,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         cleanUpStaleMissedAlarmsOnLaunch()
         handleIncomingAlarmIntent(intent)
         syncUiFromRepository()
+        watchdogHandler.postDelayed(alarmWatchdogRunnable, 1_000L)
         UpdateManager.maybeAutoCheckOnLaunch(this) {
             if (settingsModal.visibility == View.VISIBLE) {
                 settingsModal.rebuildContent()
@@ -176,6 +193,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     override fun onResume() {
         super.onResume()
+        isActivityResumed = true
         val sm = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         sm.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)?.let {
             sm.registerListener(this, it, SensorManager.SENSOR_DELAY_UI)
@@ -188,6 +206,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     override fun onPause() {
+        isActivityResumed = false
         val sm = getSystemService(Context.SENSOR_SERVICE) as SensorManager
         runCatching { sm.unregisterListener(this) }
         previewSoundManager.stopAll()
@@ -202,6 +221,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     override fun onDestroy() {
+        watchdogHandler.removeCallbacks(alarmWatchdogRunnable)
         previewSoundManager.stopAll()
         super.onDestroy()
     }
@@ -210,15 +230,13 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
             setShowWhenLocked(true)
             setTurnScreenOn(true)
-        } else {
-            @Suppress("DEPRECATION")
-            window.addFlags(
-                WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
-                    WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD or
-                    WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON
-            )
         }
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        @Suppress("DEPRECATION")
+        window.addFlags(
+            WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or
+                WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON or
+                WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
+        )
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -317,7 +335,10 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             context = this,
             onNewAlarm = { openNewAlarmEditor() },
             onToggleAlarm = { alarm, turnOn ->
-                if (turnOn) requestNotificationPermissionIfNeeded()
+                if (turnOn) {
+                    requestNotificationPermissionIfNeeded()
+                    maybeGuideBackgroundPopupPermissions()
+                }
                 AlarmRepository.upsertAndSchedule(this, alarm.copy(on = turnOn))
             },
             onSelectAlarm = { alarm ->
@@ -410,6 +431,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 requestNotificationPermissionIfNeeded()
                 AlarmRepository.upsertAndSchedule(this, savedDraft)
                 updateNewAlarmFabVisibility()
+                maybeGuideBackgroundPopupPermissions()
             },
             onDelete = { toDelete ->
                 editAlarmModal.visibility = View.GONE
@@ -442,6 +464,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 updateNewAlarmFabVisibility()
             },
             onRequestNotificationPermission = { requestNotificationPermissionIfNeeded() },
+            onTestFiveSecLockscreenAlarm = { scheduleRealFiveSecondLockscreenTest() },
             onPreviewChorusAlarm = {
                 settingsModal.visibility = View.GONE
                 val existing = AlarmRepository.getAlarms(this).firstOrNull()
@@ -495,6 +518,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         aboutBirdsView.refreshLocalization()
         editAlarmModal.refreshLocalization()
         infoCardsModal.refreshLocalization()
+        alarmRingingView.refreshTheme()
         syncUiFromRepository()
     }
 
@@ -579,23 +603,79 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         }
     }
 
+    private fun scheduleRealFiveSecondLockscreenTest() {
+        requestNotificationPermissionIfNeeded()
+        val targetAlarm = AlarmRepository.getAlarms(this).firstOrNull()
+            ?: AlarmRepository.upsertAndSchedule(
+                this,
+                AlarmRepository.createNewDraftAlarm(this).copy(on = false)
+            )
+        val triggerAt = AlarmScheduler.scheduleFiveSecondTestAlarm(this, targetAlarm.id)
+        val updatedList = AlarmRepository.getAlarms(this).map {
+            if (it.id == targetAlarm.id) it.copy(on = true, snoozeTimeMillis = triggerAt) else it
+        }
+        AlarmRepository.saveAlarms(this, updatedList)
+        settingsModal.visibility = View.GONE
+        updateNewAlarmFabVisibility()
+        Toast.makeText(this, AppStrings.testFiveSecScheduledToast(this), Toast.LENGTH_LONG).show()
+    }
+
+    private fun maybeGuideBackgroundPopupPermissions() {
+        if (hasPromptedPopupPermThisSession) return
+        val overlayOk = AlarmScheduler.canDrawOverlays(this)
+        val batteryOk = AlarmScheduler.isIgnoringBatteryOptimizations(this)
+        if (overlayOk && batteryOk) return
+        hasPromptedPopupPermThisSession = true
+
+        AlertDialog.Builder(this)
+            .setTitle(AppStrings.popupPermGuideTitle(this))
+            .setMessage(AppStrings.popupPermGuideMessage(this))
+            .setNegativeButton(AppStrings.updateLater(this), null)
+            .setPositiveButton(AppStrings.popupPermEnableNow(this)) { _, _ ->
+                if (!overlayOk) {
+                    AlarmScheduler.openOverlayPermissionSettings(this)
+                } else if (!batteryOk) {
+                    AlarmScheduler.requestIgnoreBatteryOptimizations(this)
+                }
+            }
+            .show()
+    }
+
+    private fun checkDueAlarmsInProcess() {
+        val now = System.currentTimeMillis()
+        val activeId = AlarmPlaybackService.activeAlarmId
+        val alarms = AlarmRepository.getAlarms(this)
+        for (alarm in alarms) {
+            if (!alarm.on || alarm.sounding || alarm.id == activeId) continue
+            val dueAt = alarm.snoozeTimeMillis ?: alarm.notificationTimeMillis ?: continue
+            // If AlarmManager broadcast was delayed by >1.5s while process is alive, fire immediately!
+            if (now >= dueAt + 1_500L && now - dueAt < 50_000L) {
+                triggerImmediatePreviewRing(alarm)
+                break
+            }
+        }
+    }
+
     private fun handleIncomingAlarmIntent(intent: Intent?) {
         val alarmId = intent?.getIntExtra(AlarmScheduler.EXTRA_ALARM_ID, -1) ?: -1
+        val fromTrigger = intent?.getBooleanExtra(AlarmScheduler.EXTRA_FROM_ALARM_TRIGGER, false) == true ||
+            intent?.action == AlarmScheduler.ACTION_ALARM_TRIGGER
         if (alarmId != -1) {
             val alarm = AlarmRepository.getAlarmById(this, alarmId)
             if (alarm != null) {
-                if (alarm.sounding || alarm.snoozed || AlarmPlaybackService.activeAlarmId == alarmId) {
+                if (fromTrigger || alarm.sounding || alarm.snoozed || AlarmPlaybackService.activeAlarmId == alarmId) {
                     infoCardsModal.visibility = View.GONE
                     editAlarmModal.visibility = View.GONE
                     settingsModal.visibility = View.GONE
-                    alarmRingingView.showAlarm(alarm)
-                    updateNewAlarmFabVisibility()
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        val km = getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
-                        if (!km.isKeyguardLocked) {
-                            km.requestDismissKeyguard(this, null)
+                    if (fromTrigger && !alarm.snoozed && AlarmPlaybackService.activeAlarmId != alarmId) {
+                        val svc = Intent(this, AlarmPlaybackService::class.java).apply {
+                            action = AlarmScheduler.ACTION_ALARM_TRIGGER
+                            putExtra(AlarmScheduler.EXTRA_ALARM_ID, alarmId)
                         }
+                        ContextCompat.startForegroundService(this, svc)
                     }
+                    alarmRingingView.showAlarm(if (fromTrigger && !alarm.snoozed) alarm.copy(sounding = true) else alarm)
+                    updateNewAlarmFabVisibility()
                 } else {
                     mainPager.setCurrentItem(0, false)
                     val updated = AlarmRepository.getAlarms(this).map {

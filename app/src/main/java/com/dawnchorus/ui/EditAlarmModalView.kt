@@ -422,6 +422,9 @@ class EditAlarmModalView(
         birdSlots.forEach { slot ->
             slot.nameTv.text = slot.bird.displayName(context)
         }
+        if (lastTreeW > 0 && lastTreeH > 0) {
+            rebuildChorusTree(lastTreeW, lastTreeH)
+        }
         refreshHeaderUi()
     }
 
@@ -465,13 +468,15 @@ class EditAlarmModalView(
         val totalHeight = (tileH * branchSegments) + UiStyle.dp(context, 180f)
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
+        val branchDrawable = AppSettings.themedDrawableName(context, "ui_branches")
+        val branchAlpha = if (AppSettings.isInkBranchTheme(context)) 0.68f else 0.50f
         for (seg in 0..branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
-                alpha = 0.50f
-                val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, tileH)
+                alpha = branchAlpha
+                val bmp = UiStyle.loadScaledBitmap(context, branchDrawable, w, tileH)
                 if (bmp != null) setImageBitmap(bmp)
-                else setImageResource(UiStyle.drawableId(context, "ui_branches"))
+                else setImageResource(UiStyle.drawableId(context, branchDrawable))
             }
             treeCanvas.addView(
                 branchIv,

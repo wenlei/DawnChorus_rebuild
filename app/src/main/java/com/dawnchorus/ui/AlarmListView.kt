@@ -10,8 +10,10 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import android.provider.Settings
 import com.dawnchorus.alarm.AlarmScheduler
 import com.dawnchorus.model.AlarmItem
+import com.dawnchorus.settings.AppSettings
 import com.dawnchorus.settings.AppStrings
 
 class AlarmListView(
@@ -23,6 +25,7 @@ class AlarmListView(
     private val onClearHighlight: (AlarmItem) -> Unit
 ) : FrameLayout(context) {
 
+    private val bgImage: ImageView
     private val scrollView: ScrollView
     private val listContainer: LinearLayout
     private val emptyStateContainer: FrameLayout
@@ -33,9 +36,14 @@ class AlarmListView(
     init {
         setBackgroundColor(UiStyle.OFFWHITE)
 
-        val bgImage = ImageView(context).apply {
+        bgImage = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            setImageResource(UiStyle.drawableId(context, "ui_alarm_list_branches"))
+            setImageResource(
+                UiStyle.drawableId(
+                    context,
+                    AppSettings.themedDrawableName(context, "ui_alarm_list_branches")
+                )
+            )
         }
         addView(
             bgImage,
@@ -127,6 +135,12 @@ class AlarmListView(
     }
 
     fun bind(alarms: List<AlarmItem>) {
+        bgImage.setImageResource(
+            UiStyle.drawableId(
+                context,
+                AppSettings.themedDrawableName(context, "ui_alarm_list_branches")
+            )
+        )
         createBtn.text = AppStrings.createAnAlarm(context)
         listContainer.removeAllViews()
 
@@ -140,16 +154,40 @@ class AlarmListView(
         scrollView.visibility = View.VISIBLE
 
         val hasEnabledAlarm = alarms.any { it.on }
+        val notifOk = AlarmScheduler.canPostNotifications(context)
+        val overlayOk = AlarmScheduler.canDrawOverlays(context)
         val exactOk = AlarmScheduler.canScheduleExactAlarms(context)
         val fullScreenOk = AlarmScheduler.canUseFullScreenIntent(context)
-        if (hasEnabledAlarm && (!exactOk || !fullScreenOk)) {
+        if (hasEnabledAlarm && (!notifOk || !overlayOk || !exactOk || !fullScreenOk)) {
             permissionBanner.visibility = View.VISIBLE
-            if (!exactOk) {
-                permissionText.text = AppStrings.exactAlarmBanner(context)
-                permissionBanner.setOnClickListener { AlarmScheduler.openExactAlarmSettings(context) }
-            } else {
-                permissionText.text = AppStrings.fullScreenBanner(context)
-                permissionBanner.setOnClickListener { AlarmScheduler.openFullScreenIntentSettings(context) }
+            when {
+                !notifOk -> {
+                    permissionText.text = AppStrings.notificationBanner(context)
+                    permissionBanner.setOnClickListener {
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+                            val i = android.content.Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                                putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                            }
+                            runCatching { context.startActivity(i) }.onFailure {
+                                AlarmScheduler.openAppDetails(context)
+                            }
+                        } else {
+                            AlarmScheduler.openAppDetails(context)
+                        }
+                    }
+                }
+                !overlayOk -> {
+                    permissionText.text = AppStrings.overlayBanner(context)
+                    permissionBanner.setOnClickListener { AlarmScheduler.openOverlayPermissionSettings(context) }
+                }
+                !exactOk -> {
+                    permissionText.text = AppStrings.exactAlarmBanner(context)
+                    permissionBanner.setOnClickListener { AlarmScheduler.openExactAlarmSettings(context) }
+                }
+                else -> {
+                    permissionText.text = AppStrings.fullScreenBanner(context)
+                    permissionBanner.setOnClickListener { AlarmScheduler.openFullScreenIntentSettings(context) }
+                }
             }
             listContainer.addView(
                 permissionBanner,
