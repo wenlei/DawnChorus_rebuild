@@ -182,30 +182,74 @@ class SettingsModalView(
             )
         )
 
-        // 6. System Alarm Permissions status card
+        // 6. Auto-check updates on launch (title above, standard [开启] | [关闭] switch below)
+        val autoOn = AppSettings.isAutoUpdateEnabled(context)
+        addSectionCard(
+            title = AppStrings.autoCheckUpdatesLabel(context),
+            options = listOf(
+                Triple(AppStrings.enabledText(context), autoOn) {
+                    AppSettings.setAutoUpdateEnabled(context, true)
+                },
+                Triple(AppStrings.disabledText(context), !autoOn) {
+                    AppSettings.setAutoUpdateEnabled(context, false)
+                }
+            )
+        )
+
+        // 7. System Alarm Permissions status card
         addPermissionsSection()
 
-        // 7. Version & Auto-Update card
-        addVersionAndUpdateSection()
+        // 8. Unified Primary Action Buttons ("立即试听纯净晨鸣合唱" & "检查更新" share the exact same button component)
+        addPrimaryActionButton(
+            label = AppStrings.testChorusButton(context),
+            onClick = { onPreviewChorusAlarm() }
+        )
 
-        // 8. Quick Test Chorus button
-        val testBtn = TextView(context).apply {
-            text = AppStrings.testChorusButton(context)
+        addPrimaryActionButton(
+            label = AppStrings.checkUpdatesNowBtn(context),
+            onClick = { onCheckForUpdates() }
+        )
+
+        // 9. Clean version & live update status caption underneath
+        contentCol.addView(TextView(context).apply {
+            text = AppStrings.currentVersionLabel(context, UpdateManager.currentVersionDisplay())
+            typeface = UiStyle.serifLight(context)
+            setTextColor(UiStyle.GRAY)
+            textSize = 13.5f
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, UiStyle.dp(context, 6f), 0, 0)
+        })
+
+        UpdateManager.lastCheckedSummary?.takeIf { it.isNotBlank() }?.let { summary ->
+            contentCol.addView(TextView(context).apply {
+                text = summary
+                typeface = UiStyle.serifLight(context)
+                setTextColor(UiStyle.GREEN)
+                textSize = 13.5f
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(0, UiStyle.dp(context, 4f), 0, 0)
+            })
+        }
+    }
+
+    private fun addPrimaryActionButton(label: String, onClick: () -> Unit) {
+        val btn = TextView(context).apply {
+            text = label
             typeface = UiStyle.serifRegular(context)
-            textSize = 16f
+            textSize = 17f
             setTextColor(UiStyle.OFFWHITE)
             gravity = Gravity.CENTER
-            background = UiStyle.roundedBg(UiStyle.OFFBLACK, 26f, context)
+            background = UiStyle.roundedBg(UiStyle.GREEN, 28f, context)
             elevation = UiStyle.dpF(context, 2f)
-            setOnClickListener { onPreviewChorusAlarm() }
+            setOnClickListener { onClick() }
         }
         contentCol.addView(
-            testBtn,
+            btn,
             LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                UiStyle.dp(context, 50f)
+                UiStyle.dp(context, 54f)
             ).apply {
-                topMargin = UiStyle.dp(context, 4f)
+                bottomMargin = UiStyle.dp(context, 12f)
             }
         )
     }
@@ -352,98 +396,7 @@ class SettingsModalView(
         contentCol.addView(
             card,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = UiStyle.dp(context, 14f)
-            }
-        )
-    }
-
-    private fun addVersionAndUpdateSection() {
-        val card = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE_TRANSPARENT, 4f, context, 1f, UiStyle.LIGHTGRAY)
-            val pad = UiStyle.dp(context, 14f)
-            setPadding(pad, pad, pad, pad)
-        }
-
-        card.addView(TextView(context).apply {
-            text = AppStrings.versionAndUpdateHeader(context)
-            typeface = UiStyle.serifRegular(context)
-            setTextColor(UiStyle.OFFBLACK)
-            textSize = 16.5f
-            setPadding(0, 0, 0, UiStyle.dp(context, 6f))
-        })
-
-        card.addView(TextView(context).apply {
-            text = AppStrings.currentVersionLabel(context, UpdateManager.currentVersionDisplay())
-            typeface = UiStyle.serifLight(context)
-            setTextColor(UiStyle.OFFBLACK)
-            textSize = 14.5f
-            setPadding(0, 0, 0, UiStyle.dp(context, 10f))
-        })
-
-        val autoOn = AppSettings.isAutoUpdateEnabled(context)
-        val pillTrack = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            background = UiStyle.roundedBg(UiStyle.LIGHTGRAY, 4f, context)
-            val p = UiStyle.dp(context, 4f)
-            setPadding(p, p, p, p)
-        }
-        listOf(
-            Triple("${AppStrings.autoCheckUpdatesLabel(context)}: ${AppStrings.enabledText(context)}", autoOn) {
-                AppSettings.setAutoUpdateEnabled(context, true)
-            },
-            Triple(AppStrings.disabledText(context), !autoOn) {
-                AppSettings.setAutoUpdateEnabled(context, false)
-            }
-        ).forEachIndexed { idx, (label, active, action) ->
-            val weight = if (idx == 0) 2.2f else 1f
-            val btn = TextView(context).apply {
-                text = label
-                typeface = if (active) UiStyle.serifRegular(context) else UiStyle.serifLight(context)
-                textSize = 13.5f
-                setTextColor(if (active) UiStyle.OFFWHITE else UiStyle.OFFBLACK)
-                gravity = Gravity.CENTER
-                background = if (active) UiStyle.roundedBg(UiStyle.GREEN, 3f, context) else null
-                setPadding(UiStyle.dp(context, 6f), UiStyle.dp(context, 8f), UiStyle.dp(context, 6f), UiStyle.dp(context, 8f))
-                setOnClickListener {
-                    action()
-                    rebuildContent()
-                }
-            }
-            pillTrack.addView(btn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, weight).apply {
-                if (idx == 0) rightMargin = UiStyle.dp(context, 4f)
-            })
-        }
-        card.addView(pillTrack, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-            bottomMargin = UiStyle.dp(context, 10f)
-        })
-
-        UpdateManager.lastCheckedSummary?.takeIf { it.isNotBlank() }?.let { summary ->
-            card.addView(TextView(context).apply {
-                text = summary
-                typeface = UiStyle.serifLight(context)
-                setTextColor(UiStyle.GREEN)
-                textSize = 14f
-                setPadding(0, 0, 0, UiStyle.dp(context, 8f))
-            })
-        }
-
-        val checkBtn = TextView(context).apply {
-            text = AppStrings.checkUpdatesNowBtn(context)
-            typeface = UiStyle.serifRegular(context)
-            textSize = 15.5f
-            setTextColor(UiStyle.OFFWHITE)
-            gravity = Gravity.CENTER
-            background = UiStyle.roundedBg(UiStyle.GREEN, 22f, context)
-            elevation = UiStyle.dpF(context, 1.5f)
-            setOnClickListener { onCheckForUpdates() }
-        }
-        card.addView(checkBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 44f)))
-
-        contentCol.addView(
-            card,
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                bottomMargin = UiStyle.dp(context, 14f)
+                bottomMargin = UiStyle.dp(context, 16f)
             }
         )
     }
