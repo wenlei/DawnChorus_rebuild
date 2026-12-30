@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#6d7646</item>
+        <item name="colorPrimaryDark">#fefcf6</item>
+        <item name="colorAccent">#6d7646</item>
+        <item name="android:windowBackground">#fefcf6</item>
+        <item name="android:statusBarColor">#fefcf6</item>
+        <item name="android:navigationBarColor">#fefcf6</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+    </style>
+</resources>

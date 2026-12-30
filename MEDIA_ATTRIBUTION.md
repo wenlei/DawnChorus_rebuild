@@ -1,0 +1,34 @@
+# Dawn Chorus Modern — Open-Licensed Bird Audio & Photo Attribution
+
+Because the upstream [`CMP-Studio/DawnChorus`](https://github.com/CMP-Studio/DawnChorus) repository replaced collaborator audio and photographs with placeholders upon open-sourcing, this modern Android build bundles Creative Commons / Public Domain research-grade recordings (processed with two-stage STFT spectral denoising) from iNaturalist and photographs from Wikimedia Commons.
+
+## Bird Recordings & Photographs
+
+| # | Species | Scientific Name | Audio License & Source | Clean SNR | Photo Source |
+|---|---|---|---|---|---|
+| 0001 | Ruby-crowned Kinglet | *Regulus calendula* | [CC0 — Mark Connolly](https://www.inaturalist.org/observations/346369952) | 34.2 dB | Wikipedia/Wikimedia Commons |
+| 0002 | Black-capped Chickadee | *Poecile atricapillus* | [CC-BY — Myles](https://www.inaturalist.org/observations/70660125) | 127.7 dB | Wikipedia/Wikimedia Commons |
+| 0003 | Brown Creeper | *Certhia americana* | [CC-BY — Brian Henderson](https://www.inaturalist.org/observations/160217655) | 125.2 dB | Wikipedia/Wikimedia Commons |
+| 0004 | Tennessee Warbler | *Oreothlypis peregrina* | [CC-BY — Donald Davesne](https://www.inaturalist.org/observations/293420701) | 123.4 dB | Wikipedia/Wikimedia Commons |
+| 0005 | Black-and-white Warbler | *Mniotilta varia* | [CC-BY — Sam E](https://www.inaturalist.org/observations/342960426) | 123.1 dB | Wikipedia/Wikimedia Commons |
+| 0006 | Magnolia Warbler | *Setophaga magnolia* | [CC-BY — Peter Boyer](https://www.inaturalist.org/observations/124006845) | 122.8 dB | Wikipedia/Wikimedia Commons |
+| 0007 | American Redstart | *Setophaga ruticilla* | [CC-BY — Jeffrey Harris](https://www.inaturalist.org/observations/127605421) | 121.7 dB | Wikipedia/Wikimedia Commons |
+| 0008 | Pine Siskin | *Spinus pinus* | [CC0 — Tait Sougstad](https://www.inaturalist.org/observations/334366308) | 116.8 dB | Wikipedia/Wikimedia Commons |
+| 0009 | Ovenbird | *Seiurus aurocapilla* | [CC-BY — Mary Krieger](https://www.inaturalist.org/observations/287411152) | 122.5 dB | Wikipedia/Wikimedia Commons |
+| 0010 | Red-eyed Vireo | *Vireo olivaceus* | [CC0 — Animesh_Ghose](https://www.inaturalist.org/observations/53826696) | 121.0 dB | Wikipedia/Wikimedia Commons |
+| 0011 | Louisiana Waterthrush | *Parkesia motacilla* | [CC0 — steve b](https://www.inaturalist.org/observations/72541770) | 126.0 dB | Wikipedia/Wikimedia Commons |
+| 0012 | Tufted Titmouse | *Baeolophus bicolor* | [CC-BY — Thomas Koffel](https://www.inaturalist.org/observations/20900196) | 126.0 dB | Wikipedia/Wikimedia Commons |
+| 0013 | Swainson's Thrush | *Catharus ustulatus* | [CC0 — robinlanark](https://www.inaturalist.org/observations/292356909) | 121.9 dB | Wikipedia/Wikimedia Commons |
+| 0014 | Song Sparrow | *Melospiza melodia* | [CC-BY — Scott Harris](https://www.inaturalist.org/observations/263478514) | 121.7 dB | Wikipedia/Wikimedia Commons |
+| 0015 | White-throated Sparrow | *Zonotrichia albicollis* | [CC-BY — Dakota Parish](https://www.inaturalist.org/observations/66834846) | 124.8 dB | Wikipedia/Wikimedia Commons |
+| 0016 | Scarlet Tanager | *Piranga olivacea* | [CC-BY — Donald Davesne](https://www.inaturalist.org/observations/235441309) | 111.4 dB | Wikipedia/Wikimedia Commons |
+| 0017 | Baltimore Oriole | *Icterus galbula* | [CC-BY — Donald Davesne](https://www.inaturalist.org/observations/280898267) | 126.4 dB | Wikipedia/Wikimedia Commons |
+| 0018 | Wood Thrush | *Hylocichla mustelina* | [CC-BY-SA — CatherineK](https://www.inaturalist.org/observations/372398524) | 122.1 dB | Wikipedia/Wikimedia Commons |
+| 0019 | Yellow-bellied Sapsucker | *Sphyrapicus varius* | [CC0 — kristinpiston](https://www.inaturalist.org/observations/376019063) | 122.5 dB | Wikipedia/Wikimedia Commons |
+| 0020 | Blue Jay | *Cyanocitta cristata* | [CC0 — Chase Harris](https://www.inaturalist.org/observations/349599336) | 123.5 dB | Wikipedia/Wikimedia Commons |
+
+## Partner Organization Card Photographs
+
+- `cmnh.jpg`: Carnegie Museum of Natural History (Wikipedia/Wikimedia Commons)
+- `powdermill.jpg`: Powdermill Nature Reserve (Wikipedia/Wikimedia Commons)
+- `birdsafe.jpg`: Bird–window collisions (Wikipedia/Wikimedia Commons)

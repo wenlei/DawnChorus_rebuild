@@ -1,47 +1,46 @@
-# Dawn Chorus 
+# Dawn Chorus (Modern Android Rebuild)
 
-![Dawn Chorus Screenshots](./appOverview.png)
+![Dawn Chorus Overview](./appOverview.png)
 
-Version 2 of Dawn Chorus no longer uses notifications to sound an alarm! <br>
-Due to API limitations on iOS, it is only available for devices running Android (5.0 or greater).
+A pure native Kotlin Android (`minSdk 24`, `targetSdk 35`, `compileSdk 36`) rebuild of **[CMP-Studio/DawnChorus](https://github.com/CMP-Studio/DawnChorus)** — the beloved bird-song alarm clock originally created by **Carnegie Museum of Natural History**, **BirdSafe Pittsburgh**, and the **Innovation Studio at Carnegie Museums of Pittsburgh**.
 
-See the [v1 branch](https://github.com/CMP-Studio/DawnChorus/tree/v1) for the previous iOS and Android versions.
+> **Download Latest Signed APK**: [**GitHub Releases → Latest**](https://github.com/wenlei/DawnChorus_rebuild/releases/latest)
 
-### Description
+---
 
-Wake up to nature’s chorus with a bird alarm clock developed by Carnegie Museum of Natural History and Innovation Studio. This artfully designed app is a calming, nature-inspired alternative to your usual blaring alarm. When the alarm goes off, birds create a chorus of song. Choose from 20 birds to create a custom alarm. All of the birds are native to the northeastern United States, and users can hear their calls and learn more about them on bird cards developed with museum scientists.
+## Why This Rebuild Exists
 
-### Collaborators
+The upstream 2017–2018 React Native `0.39.2` release (`targetSdkVersion 22`, 32-bit `armeabi-v7a` only) can no longer be installed or trigger background alarms on modern Android 12–16 devices. In addition, when the original repository was open-sourced, its 20 bird call audio files and 23 species/museum photographs were replaced with placeholders due to third-party licensing.
 
-Carnegie Museum of Natural History is located in Pittsburgh, Pennsylvania and is one of the four Carnegie Museums of Pittsburgh. The museum is an active research institution with an environmental research center in Rector, Pennsylvania called Powdermill Nature Reserve. The birds in this app were studied at the museum, are often banded at Powdermill, or are frequently impacted by window collisions—a phenomenon that the museum helps study and prevent as part of BirdSafe Pittsburgh.
+This rebuild restores the full **Dawn Chorus** experience for modern smartphones:
 
-Innovation Studio is the design, development, and workflow laboratory at Carnegie Museums of Pittsburgh, where it supports a culture of innovation throughout the museums.
-[Learn more about the app on the Studio blog.](https://studio.carnegiemuseums.org/dawn-chorus-ec5d2a25df7a)
+- **Native 64-bit & Android 12–16+ Compatibility**: Pure Kotlin/AndroidX implementation with zero 32-bit legacy `.so` dependencies (compatible with ARMv9 64-bit-only SoCs and Android 15/16 16KB memory page size).
+- **Reliable Lockscreen & Doze Alarm Engine**:
+  - Schedules exact wake-up alarms via `AlarmManager.setAlarmClock` (`USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM`).
+  - Plays the staggered 1–5 bird dawn chorus inside a dedicated `mediaPlayback` **Foreground Service** on `AudioAttributes.USAGE_ALARM` (rings gently and ramps up even when Silent / Media Mute is on).
+  - Full-screen lockscreen display (`USE_FULL_SCREEN_INTENT`, `showWhenLocked`, `turnScreenOn`), accelerometer **Shake-to-Snooze**, notification **Snooze / Stop** actions, and `BOOT_COMPLETED` / timezone alarm restoration.
+- **Studio-Denoised Open-Licensed Bird Calls & Photographs**:
+  - Curates high-SNR Creative Commons (`CC0` / `CC-BY` / `CC-BY-SA`) recordings and photographs for all 20 northeastern US bird species from iNaturalist and Wikimedia Commons.
+  - Processed through species-tailored 4th-order zero-phase bandpass filtering, two-stage STFT spectral noise subtraction (`noisereduce`), and smooth syllable-envelope gating so bird notes emerge cleanly from pure silence without ambient wind or microphone hiss. See [MEDIA_ATTRIBUTION.md](./MEDIA_ATTRIBUTION.md).
+- **Bilingual Settings & In-App Auto-Update**:
+  - Live **English / 简体中文** language switching (including Chinese ornithological names, habitat descriptions, and museum introductions for all 20 birds), **12h / 24h** clock format, configurable snooze & volume-ramp durations, system permission health check, and built-in **GitHub Releases Auto-Update**.
 
-### Building and Running
+---
 
-1\. Install all React Native dependencies  
-[React Native getting started guide](https://facebook.github.io/react-native/docs/getting-started.html)
+## Credits & Attribution
 
-2\. Install project dependencies  
+- **Original Concept, Design & Code**: [Carnegie Museums of Pittsburgh Innovation Studio (`CMP-Studio/DawnChorus`)](https://github.com/CMP-Studio/DawnChorus)
+- **Bird Watercolor Illustrations**: [Sam Ticknor](https://www.samt.xyz/)
+- **Flora Illustrations**: [Ashley Cecil](https://www.ashleycecil.com/), Artist-in-Residence at Carnegie Museum of Natural History
+- **Open-Licensed Bird Audio & Photos**: [MEDIA_ATTRIBUTION.md](./MEDIA_ATTRIBUTION.md)
+
+---
+
+## Building from Source
+
+```bash
+export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+./gradlew assembleRelease
 ```
-npm i
-```  
 
-3a\. Run on the iOS simulator  
-```
-react-native run-ios
-```
-
-3b\. or Android emulator  
-```
-react-native run-android
-```
-
-### Alarm Module
-
-To set and recieve alarms, we handle events and data from the Android native module [react-native-android-alarms](https://github.com/CMP-Studio/react-native-android-alarms). <br> Visit that repo for more information on integration.
-
-### Intellectual Property
-
-All files that are the intellectual property owned by our collaborators have been removed from this repo and replaced with placeholders. This includes all the images and audio files included in the App Bundle.
+Output APK: `app/build/outputs/apk/release/app-release.apk`.
