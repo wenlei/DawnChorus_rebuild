@@ -459,23 +459,24 @@ class EditAlarmModalView(
         treeCanvas.removeAllViews()
         birdSlots.clear()
 
+        val tileH = (w * 1334f / 750f).toInt()
         val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.about.top } ?: 3.85f
         val branchSegments = kotlin.math.ceil((maxBirdTop + 0.18f).toDouble()).toInt().coerceAtLeast(4)
-        val totalHeight = (h * branchSegments) + UiStyle.dp(context, 180f)
+        val totalHeight = (tileH * branchSegments) + UiStyle.dp(context, 180f)
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
         for (seg in 0..branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
                 alpha = 0.50f
-                val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, h)
+                val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, tileH)
                 if (bmp != null) setImageBitmap(bmp)
                 else setImageResource(UiStyle.drawableId(context, "ui_branches"))
             }
             treeCanvas.addView(
                 branchIv,
-                LayoutParams(w, h).apply {
-                    topMargin = seg * h
+                LayoutParams(w, tileH).apply {
+                    topMargin = seg * tileH
                 }
             )
         }
@@ -487,7 +488,7 @@ class EditAlarmModalView(
         BirdCatalog.birds.forEach { bird ->
             val birdW = (bird.about.iconWidth * w).toInt()
             val birdH = (bird.about.iconHeight * w).toInt()
-            val birdTop = (bird.about.top * h).toInt()
+            val birdTop = (bird.about.top * tileH).toInt()
             val birdLeft = (bird.about.left * w).toInt()
 
             val haloLeft = (birdLeft + (bird.about.haloLeft * birdW)).toInt()

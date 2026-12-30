@@ -85,6 +85,10 @@ class AboutBirdsView(
         treeCanvas.removeAllViews()
 
         val topOffset = -UiStyle.dp(context, 45f)
+        // ui_branches.png & ui_branches_bottom.png are native 750x1334 (16:9).
+        // Locking segment height to native aspect ratio prevents 20:9 tall screens from
+        // stretching branches vertically away from width-scaled bird claws!
+        val tileH = (w * 1334f / 750f).toInt()
         val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.about.top } ?: 3.85f
         val branchSegments = ceil((maxBirdTop + 0.18f).toDouble()).toInt().coerceAtLeast(4)
 
@@ -94,35 +98,35 @@ class AboutBirdsView(
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         )
         val totalHeight = max(
-            (h * (branchSegments + 0.7f)).toInt() + topOffset,
-            (branchSegments * h) + creditsBox.measuredHeight
+            (tileH * (branchSegments + 0.7f)).toInt() + topOffset,
+            (branchSegments * tileH) + creditsBox.measuredHeight
         )
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
         for (segment in 0 until branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
-                val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, h)
+                val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, tileH)
                 if (bmp != null) setImageBitmap(bmp)
                 else setImageResource(UiStyle.drawableId(context, "ui_branches"))
             }
             treeCanvas.addView(
                 branchIv,
-                LayoutParams(w, h).apply {
-                    topMargin = (segment * h) + topOffset
+                LayoutParams(w, tileH).apply {
+                    topMargin = (segment * tileH) + topOffset
                 }
             )
         }
         val bottomBranchIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            val bmp = UiStyle.loadScaledBitmap(context, "ui_branches_bottom", w, h)
+            val bmp = UiStyle.loadScaledBitmap(context, "ui_branches_bottom", w, tileH)
             if (bmp != null) setImageBitmap(bmp)
             else setImageResource(UiStyle.drawableId(context, "ui_branches_bottom"))
         }
         treeCanvas.addView(
             bottomBranchIv,
-            LayoutParams(w, h).apply {
-                topMargin = (branchSegments * h) + topOffset
+            LayoutParams(w, tileH).apply {
+                topMargin = (branchSegments * tileH) + topOffset
             }
         )
 
@@ -132,7 +136,7 @@ class AboutBirdsView(
         BirdCatalog.birds.forEachIndexed { index, bird ->
             val birdW = (bird.about.iconWidth * w).toInt()
             val birdH = (bird.about.iconHeight * w).toInt()
-            val birdTop = (bird.about.top * h).toInt() + topOffset
+            val birdTop = (bird.about.top * tileH).toInt() + topOffset
             val birdLeft = (bird.about.left * w).toInt()
 
             val drawableName = if (bird.about.mirrored) bird.iconMirroredImage else bird.iconImage
@@ -183,7 +187,7 @@ class AboutBirdsView(
         treeCanvas.addView(
             creditsBox,
             LayoutParams(w, LayoutParams.WRAP_CONTENT).apply {
-                topMargin = branchSegments * h
+                topMargin = branchSegments * tileH
             }
         )
     }
