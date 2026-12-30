@@ -158,6 +158,17 @@ object AppStrings {
         }
     }
 
+    fun orgPhotoCredit(ctx: Context, group: String): String {
+        val zh = AppSettings.isChinese(ctx)
+        val src = when (group) {
+            "CMNH" -> "Andre Carrotflower (Wikimedia Commons, CC BY-SA 4.0)"
+            "Powdermill" -> "ThunderRoad14 (Wikimedia Commons, CC BY-SA 4.0)"
+            "EastAsia" -> "Wikimedia Commons (CC BY-SA 3.0)"
+            else -> "RCraig09 (Wikimedia Commons, CC BY-SA 4.0)"
+        }
+        return if (zh) "配图摄影：$src" else "Photo: $src"
+    }
+
     // Settings screen strings
     fun settingsTitle(ctx: Context) = if (AppSettings.isChinese(ctx)) "设置" else "Settings"
     fun sectionLanguage(ctx: Context) = if (AppSettings.isChinese(ctx)) "语言 / Language" else "Language"

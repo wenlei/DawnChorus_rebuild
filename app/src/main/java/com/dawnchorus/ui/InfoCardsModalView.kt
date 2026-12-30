@@ -304,6 +304,15 @@ class InfoCardsModalView(
         )
         col.addView(flipBtn)
 
+        col.addView(TextView(context).apply {
+            text = bird.credit.formatCaption(context)
+            typeface = UiStyle.serifLight(context)
+            setTextColor(UiStyle.GRAY)
+            textSize = 12f
+            setLineSpacing(UiStyle.dpF(context, 2f), 1.0f)
+            setPadding(UiStyle.dp(context, 2f), UiStyle.dp(context, 12f), UiStyle.dp(context, 2f), 0)
+        })
+
         scroll.addView(col)
         card.addView(scroll, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
@@ -400,6 +409,14 @@ class InfoCardsModalView(
             layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
         })
         col.addView(backBtn)
+
+        col.addView(TextView(context).apply {
+            text = AppStrings.orgPhotoCredit(context, bird.group)
+            typeface = UiStyle.serifLight(context)
+            setTextColor(UiStyle.GRAY)
+            textSize = 12f
+            setPadding(UiStyle.dp(context, 2f), UiStyle.dp(context, 12f), UiStyle.dp(context, 2f), 0)
+        })
 
         scroll.addView(col)
         card.addView(scroll, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))

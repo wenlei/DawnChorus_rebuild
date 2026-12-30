@@ -27,7 +27,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_rubycrownedkinglett",
             iconMirroredImage = "birdicons_rubycrownedkinglett_mirrored",
             about = AboutScreenConstants(0.26f, 0.23f, false, 0.17f, 0.17f, 10f, -0.15f, -0.10f),
-            alarm = AlarmScreenConstants(0.23f, 0.20f, 0.53f, 0.85f)
+            alarm = AlarmScreenConstants(0.23f, 0.20f, 0.53f, 0.85f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Cephas (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Mark Connolly (iNaturalist, CC0)"
+                )
         ),
         Bird(
             uuid = "0002",
@@ -45,7 +51,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_blackcappedchickadee",
             iconMirroredImage = "birdicons_blackcappedchickadee_mirrored",
             about = AboutScreenConstants(0.30f, 0.28f, true, 0.36f, 0.59f, 34f, -0.15f, -0.10f),
-            alarm = AlarmScreenConstants(0.27f, 0.25f, 0.40f, 0.65f)
+            alarm = AlarmScreenConstants(0.27f, 0.25f, 0.40f, 0.65f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Mdf (Wikimedia, CC BY-SA 3.0)",
+                    audioCredit = "Myles (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0003",
@@ -63,7 +75,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_browncreeper",
             iconMirroredImage = "birdicons_browncreeper_mirrored",
             about = AboutScreenConstants(0.27f, 0.27f, false, 0.51f, 0.11f, 28f, -0.15f, -0.18f),
-            alarm = AlarmScreenConstants(0.24f, 0.24f, 0.30f, 0.67f)
+            alarm = AlarmScreenConstants(0.24f, 0.24f, 0.30f, 0.67f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Chuck Homler (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Brian Henderson (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0004",
@@ -81,7 +99,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_tennesseewarbler",
             iconMirroredImage = "birdicons_tennesseewarbler_mirrored",
             about = AboutScreenConstants(0.33f, 0.21f, true, 0.75f, 0.56f, 23f, -0.13f, -0.12f),
-            alarm = AlarmScreenConstants(0.30f, 0.18f, 0.47f, 0.80f)
+            alarm = AlarmScreenConstants(0.30f, 0.18f, 0.47f, 0.80f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Cephas (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Donald Davesne (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0005",
@@ -99,7 +123,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_blackwhitewarbler",
             iconMirroredImage = "birdicons_blackwhitewarbler_mirrored",
             about = AboutScreenConstants(0.39f, 0.20f, false, 0.925f, 0.065f, 12f, -0.13f, -0.05f),
-            alarm = AlarmScreenConstants(0.34f, 0.17f, 0.42f, 0.84f)
+            alarm = AlarmScreenConstants(0.34f, 0.17f, 0.42f, 0.84f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Sam E (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0006",
@@ -117,7 +147,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_magnoliawarbler",
             iconMirroredImage = "birdicons_magnoliawarbler_mirrored",
             about = AboutScreenConstants(0.295f, 0.29f, true, 1.09f, 0.60f, 30f, -0.15f, -0.13f),
-            alarm = AlarmScreenConstants(0.27f, 0.26f, 0.35f, 0.70f)
+            alarm = AlarmScreenConstants(0.27f, 0.26f, 0.35f, 0.70f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "AMMuench (Wikimedia, CC BY 4.0)",
+                    audioCredit = "Peter Boyer (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0007",
@@ -135,7 +171,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_americanredstart",
             iconMirroredImage = "birdicons_americanredstart_mirrored",
             about = AboutScreenConstants(0.24f, 0.23f, false, 1.26f, 0.14f, 12f, -0.18f, -0.07f),
-            alarm = AlarmScreenConstants(0.21f, 0.18f, 0.35f, 0.90f)
+            alarm = AlarmScreenConstants(0.21f, 0.18f, 0.35f, 0.90f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Jeffrey Harris (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0008",
@@ -157,7 +199,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_pinesiskin",
             iconMirroredImage = "birdicons_pinesiskin_mirrored",
             about = AboutScreenConstants(0.34f, 0.22f, false, 1.48f, 0.33f, 5f, -0.13f, -0.15f),
-            alarm = AlarmScreenConstants(0.31f, 0.19f, 0.40f, 0.98f)
+            alarm = AlarmScreenConstants(0.31f, 0.19f, 0.40f, 0.98f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Cephas (Wikimedia, CC BY-SA 3.0)",
+                    audioCredit = "Tait Sougstad (iNaturalist, CC0)"
+                )
         ),
         Bird(
             uuid = "0009",
@@ -175,7 +223,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_ovenbird",
             iconMirroredImage = "birdicons_ovenbird_mirrored",
             about = AboutScreenConstants(0.33f, 0.24f, true, 1.75f, 0.48f, 15f, -0.12f, -0.09f),
-            alarm = AlarmScreenConstants(0.30f, 0.21f, 0.52f, 0.90f)
+            alarm = AlarmScreenConstants(0.30f, 0.21f, 0.52f, 0.90f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Mary Krieger (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0010",
@@ -199,7 +253,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_redeyedvireo",
             iconMirroredImage = "birdicons_redeyedvireo_mirrored",
             about = AboutScreenConstants(0.37f, 0.25f, false, 1.97f, 0.05f, 20f, -0.15f, -0.10f),
-            alarm = AlarmScreenConstants(0.34f, 0.22f, 0.30f, 0.85f)
+            alarm = AlarmScreenConstants(0.34f, 0.22f, 0.30f, 0.85f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "John Benson (Wikimedia, CC BY 2.0)",
+                    audioCredit = "Animesh_Ghose (iNaturalist, CC0)"
+                )
         ),
         Bird(
             uuid = "0011",
@@ -217,7 +277,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_louisianawaterthrush",
             iconMirroredImage = "birdicons_louisianawaterthrush_mirrored",
             about = AboutScreenConstants(0.29f, 0.28f, true, 2.09f, 0.61f, 13f, -0.15f, -0.05f),
-            alarm = AlarmScreenConstants(0.26f, 0.25f, 0.45f, 0.88f)
+            alarm = AlarmScreenConstants(0.26f, 0.25f, 0.45f, 0.88f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Charles J. Sharp (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "steve b (iNaturalist, CC0)"
+                )
         ),
         Bird(
             uuid = "0012",
@@ -239,7 +305,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_tuftedtitmouse",
             iconMirroredImage = "birdicons_tuftedtitmouse_mirrored",
             about = AboutScreenConstants(0.36f, 0.26f, false, 2.28f, 0.14f, 23f, -0.15f, 0.05f),
-            alarm = AlarmScreenConstants(0.33f, 0.23f, 0.30f, 0.76f)
+            alarm = AlarmScreenConstants(0.33f, 0.23f, 0.30f, 0.76f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Thomas Koffel (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0013",
@@ -267,7 +339,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_swainsonthrush",
             iconMirroredImage = "birdicons_swainsonthrush_mirrored",
             about = AboutScreenConstants(0.27f, 0.30f, false, 2.48f, 0.52f, 15f, 0.18f, -0.18f),
-            alarm = AlarmScreenConstants(0.24f, 0.27f, 0.40f, 0.88f)
+            alarm = AlarmScreenConstants(0.24f, 0.27f, 0.40f, 0.88f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Cephas (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "robinlanark (iNaturalist, CC0)"
+                )
         ),
         Bird(
             uuid = "0014",
@@ -285,7 +363,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_songsparrow",
             iconMirroredImage = "birdicons_songsparrow_mirrored",
             about = AboutScreenConstants(0.30f, 0.28f, false, 2.64f, 0.10f, 20f, -0.17f, 0.0f),
-            alarm = AlarmScreenConstants(0.27f, 0.23f, 0.46f, 0.85f)
+            alarm = AlarmScreenConstants(0.27f, 0.23f, 0.46f, 0.85f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Scott Harris (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0015",
@@ -303,7 +387,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_whitethroatedsparrow",
             iconMirroredImage = "birdicons_whitethroatedsparrow_mirrored",
             about = AboutScreenConstants(0.32f, 0.25f, false, 2.87f, 0.25f, 15f, -0.16f, -0.08f),
-            alarm = AlarmScreenConstants(0.29f, 0.20f, 0.40f, 0.90f)
+            alarm = AlarmScreenConstants(0.29f, 0.20f, 0.40f, 0.90f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Cephas (Wikimedia, CC BY-SA 3.0)",
+                    audioCredit = "Dakota Parish (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0016",
@@ -321,7 +411,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_scarletttanager",
             iconMirroredImage = "birdicons_scarletttanager_mirrored",
             about = AboutScreenConstants(0.27f, 0.27f, true, 3.10f, 0.60f, 25f, -0.13f, -0.15f),
-            alarm = AlarmScreenConstants(0.24f, 0.24f, 0.50f, 0.75f)
+            alarm = AlarmScreenConstants(0.24f, 0.24f, 0.50f, 0.75f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Donald Davesne (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0017",
@@ -339,7 +435,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_baltimoreoriole",
             iconMirroredImage = "birdicons_baltimoreoriole_mirrored",
             about = AboutScreenConstants(0.47f, 0.22f, false, 3.30f, 0.07f, 15f, -0.10f, -0.05f),
-            alarm = AlarmScreenConstants(0.43f, 0.17f, 0.40f, 0.84f)
+            alarm = AlarmScreenConstants(0.43f, 0.17f, 0.40f, 0.84f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "TonyCastro (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Donald Davesne (iNaturalist, CC BY 4.0)"
+                )
         ),
         Bird(
             uuid = "0018",
@@ -357,7 +459,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_woodthrush",
             iconMirroredImage = "birdicons_woodthrush_mirrored",
             about = AboutScreenConstants(0.41f, 0.26f, true, 3.50f, 0.55f, 15f, -0.11f, -0.02f),
-            alarm = AlarmScreenConstants(0.37f, 0.22f, 0.30f, 0.90f)
+            alarm = AlarmScreenConstants(0.37f, 0.22f, 0.30f, 0.90f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Charles J. Sharp (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "CatherineK (iNaturalist, CC BY-SA 4.0)"
+                )
         ),
         Bird(
             uuid = "0019",
@@ -375,7 +483,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_yellowbelliedsapsucker",
             iconMirroredImage = "birdicons_yellowbelliedsapsucker_mirrored",
             about = AboutScreenConstants(0.27f, 0.36f, false, 3.58f, 0.10f, 55f, -0.12f, -0.05f),
-            alarm = AlarmScreenConstants(0.24f, 0.33f, 0.20f, 0.55f)
+            alarm = AlarmScreenConstants(0.24f, 0.33f, 0.20f, 0.55f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "kristinpiston (iNaturalist, CC0)"
+                )
         ),
         Bird(
             uuid = "0020",
@@ -403,7 +517,13 @@ object NorthAmericanBirdPack {
             iconImage = "birdicons_bluejay",
             iconMirroredImage = "birdicons_bluejay_mirrored",
             about = AboutScreenConstants(0.50f, 0.28f, false, 3.85f, 0.16f, 15f, -0.09f, -0.08f),
-            alarm = AlarmScreenConstants(0.44f, 0.24f, 0.35f, 0.88f)
+            alarm = AlarmScreenConstants(0.44f, 0.24f, 0.35f, 0.88f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Sam Ticknor",
+                    illustrationZh = "Sam Ticknor（原版水彩）",
+                    photoCredit = "Rhododendrites (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Chase Harris (iNaturalist, CC0)"
+                )
         )
         )
     )

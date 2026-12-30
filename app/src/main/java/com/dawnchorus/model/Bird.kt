@@ -26,6 +26,21 @@ data class AlarmScreenConstants(
     val perchTop: Float
 )
 
+data class BirdMediaCredit(
+    val illustrationEn: String,
+    val illustrationZh: String,
+    val photoCredit: String,
+    val audioCredit: String
+) {
+    fun formatCaption(context: Context): String {
+        return if (AppSettings.isChinese(context)) {
+            "插画：$illustrationZh · 摄影：$photoCredit · 录音：$audioCredit"
+        } else {
+            "Illustration: $illustrationEn · Photo: $photoCredit · Audio: $audioCredit"
+        }
+    }
+}
+
 data class Bird(
     val uuid: String,
     val name: String,
@@ -42,7 +57,13 @@ data class Bird(
     val iconImage: String,
     val iconMirroredImage: String,
     val about: AboutScreenConstants,
-    val alarm: AlarmScreenConstants
+    val alarm: AlarmScreenConstants,
+    val credit: BirdMediaCredit = BirdMediaCredit(
+        illustrationEn = "Sam Ticknor",
+        illustrationZh = "Sam Ticknor",
+        photoCredit = "Wikimedia Commons (CC)",
+        audioCredit = "iNaturalist (CC)"
+    )
 ) {
     fun displayName(context: Context): String =
         if (AppSettings.isChinese(context)) nameZh else name

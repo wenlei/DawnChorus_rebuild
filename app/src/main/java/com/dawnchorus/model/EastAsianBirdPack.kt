@@ -22,15 +22,23 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "manchurian_bush_warbler_loop",
                 soundSections = listOf(
-                    SoundSection(true, 2100)
+                    SoundSection(true, 1850),
+                    SoundSection(false, 1050),
+                    SoundSection(true, 1360)
                 ),
-                chirpLengthMs = 2400,
+                chirpLengthMs = 4600,
                 infoCardImage = "manchurianbushwarbler",
                 faceImage = "birdfaces_manchurianbushwarbler",
                 iconImage = "birdicons_manchurianbushwarbler",
                 iconMirroredImage = "birdicons_manchurianbushwarbler_mirrored",
                 about = AboutScreenConstants(0.38f, 0.20f, false, 4.145f, 0.19f, 6f, -0.10f, -0.12f),
-                alarm = AlarmScreenConstants(0.34f, 0.18f, 0.42f, 0.86f)
+                alarm = AlarmScreenConstants(0.34f, 0.18f, 0.42f, 0.86f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
+                    illustrationZh = "数字水粉重制（致敬原版笔触）",
+                    photoCredit = "Thibaud Aronson (iNaturalist, CC BY-SA 4.0)",
+                    audioCredit = "Andrew Bazdyrev (iNaturalist, CC BY 4.0)"
+                )
             ),
             Bird(
                 uuid = "0022",
@@ -52,7 +60,13 @@ object EastAsianBirdPack {
                 iconImage = "birdicons_collaredowlet",
                 iconMirroredImage = "birdicons_collaredowlet_mirrored",
                 about = AboutScreenConstants(0.27f, 0.28f, true, 4.37f, 0.57f, 14f, -0.14f, -0.10f),
-                alarm = AlarmScreenConstants(0.25f, 0.26f, 0.45f, 0.84f)
+                alarm = AlarmScreenConstants(0.25f, 0.26f, 0.45f, 0.84f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
+                    illustrationZh = "数字水粉重制（致敬原版笔触）",
+                    photoCredit = "JJ Harrison (Wikimedia, CC BY-SA 4.0)",
+                    audioCredit = "Cheng-Te Hsu (iNaturalist, CC BY 4.0)"
+                )
             ),
             Bird(
                 uuid = "0023",
@@ -73,7 +87,13 @@ object EastAsianBirdPack {
                 iconImage = "birdicons_lightventedbulbul",
                 iconMirroredImage = "birdicons_lightventedbulbul_mirrored",
                 about = AboutScreenConstants(0.35f, 0.26f, false, 4.505f, 0.17f, 12f, -0.12f, -0.08f),
-                alarm = AlarmScreenConstants(0.32f, 0.23f, 0.40f, 0.86f)
+                alarm = AlarmScreenConstants(0.32f, 0.23f, 0.40f, 0.86f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
+                    illustrationZh = "数字水粉重制（致敬原版笔触）",
+                    photoCredit = "Thibaud Aronson (iNaturalist, CC BY-SA 4.0)",
+                    audioCredit = "b3x88xjwrdusjs9 (iNaturalist, CC BY-SA 4.0)"
+                )
             ),
             Bird(
                 uuid = "0024",
@@ -95,7 +115,13 @@ object EastAsianBirdPack {
                 iconImage = "birdicons_chineseblackbird",
                 iconMirroredImage = "birdicons_chineseblackbird_mirrored",
                 about = AboutScreenConstants(0.38f, 0.27f, true, 4.705f, 0.56f, 12f, -0.12f, -0.08f),
-                alarm = AlarmScreenConstants(0.35f, 0.24f, 0.36f, 0.88f)
+                alarm = AlarmScreenConstants(0.35f, 0.24f, 0.36f, 0.88f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
+                    illustrationZh = "数字水粉重制（致敬原版笔触）",
+                    photoCredit = "孙娇 Jiao Sun (iNaturalist, CC BY 4.0)",
+                    audioCredit = "Yi CHEN (iNaturalist, CC BY 4.0)"
+                )
             ),
             // --- Batch 2 ---
             Bird(
@@ -118,7 +144,13 @@ object EastAsianBirdPack {
                 iconImage = "birdicons_mountaintailorbird",
                 iconMirroredImage = "birdicons_mountaintailorbird_mirrored",
                 about = AboutScreenConstants(0.34f, 0.23f, false, 5.145f, 0.18f, 10f, -0.10f, -0.10f),
-                alarm = AlarmScreenConstants(0.31f, 0.21f, 0.44f, 0.84f)
+                alarm = AlarmScreenConstants(0.31f, 0.21f, 0.44f, 0.84f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
+                    illustrationZh = "数字水粉重制（致敬原版笔触）",
+                    photoCredit = "Nathan Ruser (iNaturalist, CC BY 4.0)",
+                    audioCredit = "lunarjade (iNaturalist, CC BY 4.0)"
+                )
             ),
             Bird(
                 uuid = "0026",
@@ -142,7 +174,13 @@ object EastAsianBirdPack {
                 iconImage = "birdicons_blackthroatedbushtit",
                 iconMirroredImage = "birdicons_blackthroatedbushtit_mirrored",
                 about = AboutScreenConstants(0.36f, 0.24f, true, 5.355f, 0.55f, 12f, -0.12f, -0.10f),
-                alarm = AlarmScreenConstants(0.33f, 0.22f, 0.40f, 0.85f)
+                alarm = AlarmScreenConstants(0.33f, 0.22f, 0.40f, 0.85f),
+                credit = BirdMediaCredit(
+                    illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
+                    illustrationZh = "数字水粉重制（致敬原版笔触）",
+                    photoCredit = "Zinogre (iNaturalist, CC BY-SA 4.0)",
+                    audioCredit = "Ben Costamagna (iNaturalist, CC BY 4.0)"
+                )
             )
         )
     )

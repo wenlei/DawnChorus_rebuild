@@ -196,27 +196,28 @@ class AboutBirdsView(
         }
 
         val zh = AppSettings.isChinese(context)
+        val attributionDocUrl = "https://github.com/wenlei/DawnChorus_rebuild/blob/master/MEDIA_ATTRIBUTION.md"
         val creditEntries = if (zh) {
             listOf(
                 Triple(
-                    "Dawn Chorus 由卡内基自然历史博物馆、匹兹堡护鸟行动（BirdSafe Pittsburgh）与卡内基博物馆创新工作室联合出品。",
+                    "Dawn Chorus 原版由卡内基自然历史博物馆、匹兹堡护鸟行动（BirdSafe Pittsburgh）与卡内基博物馆创新工作室联合出品。",
                     "carnegiemnh.org",
                     "https://carnegiemnh.org/"
                 ),
                 Triple(
-                    "鸟类水彩插画由 Sam Ticknor 绘制。",
+                    "北美原版 20 种鸟类水彩插画由 Sam Ticknor 绘制；新增东亚鸟类包立绘为致敬原版水粉厚涂笔触的数字重制插画。",
                     "samt.xyz",
                     "https://www.samt.xyz/"
                 ),
                 Triple(
-                    "花卉与枝叶插画由卡内基自然历史博物馆驻馆艺术家 Ashley Cecil 绘制。",
+                    "树枝与花卉长卷插画由卡内基自然历史博物馆驻馆艺术家 Ashley Cecil 绘制。",
                     "ashleycecil.com",
                     "https://www.ashleycecil.com/"
                 ),
                 Triple(
-                    "本现代版开放授权鸟鸣（经频谱降噪重制）与物种照片源自 iNaturalist 与维基共享资源（原版鸣谢：康奈尔大学麦考利图书馆及摄影师 Steve Gosser）。",
-                    "inaturalist.org",
-                    "https://www.inaturalist.org/"
+                    "原版商业发布曾采用康奈尔大学麦考利图书馆录音与 Steve Gosser 摄影（开源仓库已移除）；本现代重构版全部 26 种物种照片与频谱降噪鸟鸣均采用 Wikimedia Commons 与 iNaturalist 开放授权（CC0 / CC BY / CC BY-SA），每张鸟类卡片底部均附作者署名。",
+                    "查看完整开放授权与作者清单",
+                    attributionDocUrl
                 ),
                 Triple(
                     AppStrings.originalAuthorIntro(context),
@@ -227,24 +228,24 @@ class AboutBirdsView(
         } else {
             listOf(
                 Triple(
-                    "Dawn Chorus is a collaboration between Carnegie Museum of Natural History, BirdSafe Pittsburgh, and the Innovation Studio at Carnegie Museums of Pittsburgh.",
+                    "Dawn Chorus was originally created by Carnegie Museum of Natural History, BirdSafe Pittsburgh, and the Innovation Studio at Carnegie Museums of Pittsburgh.",
                     "carnegiemnh.org",
                     "https://carnegiemnh.org/"
                 ),
                 Triple(
-                    "Bird illustrations by Sam Ticknor.",
+                    "Original 20 North American bird illustrations by Sam Ticknor; additional East Asian bird pack paintings are digital gouache homages in the same style.",
                     "samt.xyz",
                     "https://www.samt.xyz/"
                 ),
                 Triple(
-                    "Flower illustrations by Ashley Cecil, artist-in-residence at Carnegie Museum of Natural History.",
+                    "Branch and flora scroll illustrations by Ashley Cecil, artist-in-residence at Carnegie Museum of Natural History.",
                     "ashleycecil.com",
                     "https://www.ashleycecil.com/"
                 ),
                 Triple(
-                    "Open-licensed studio-denoised bird songs & photographs curated from iNaturalist & Wikimedia Commons (original release credits: Macaulay Library & Steve Gosser).",
-                    "inaturalist.org",
-                    "https://www.inaturalist.org/"
+                    "Original 2017 release credited Macaulay Library & Steve Gosser (removed upon open-sourcing). All 26 photographs & studio-denoised bird songs in this rebuild use open Creative Commons media (CC0 / CC BY / CC BY-SA) from Wikimedia Commons & iNaturalist, credited on each bird card.",
+                    "Full Media Attribution (GitHub)",
+                    attributionDocUrl
                 ),
                 Triple(
                     AppStrings.originalAuthorIntro(context),
