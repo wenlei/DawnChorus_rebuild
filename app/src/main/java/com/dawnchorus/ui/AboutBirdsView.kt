@@ -4,12 +4,12 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.view.Gravity
-import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+import com.dawnchorus.BuildConfig
 import com.dawnchorus.model.Bird
 import com.dawnchorus.model.BirdCatalog
 import com.dawnchorus.settings.AppSettings
@@ -19,13 +19,11 @@ import kotlin.math.max
 
 class AboutBirdsView(
     context: Context,
-    private val onBirdSelected: (Bird, Int) -> Unit,
-    private val onCheckForUpdates: () -> Unit
+    private val onBirdSelected: (Bird, Int) -> Unit
 ) : FrameLayout(context) {
 
     private val scrollView: ScrollView
     private val treeCanvas: FrameLayout
-    private var updateStatusTv: TextView? = null
     private var lastBuiltWidth = 0
     private var lastBuiltHeight = 0
     private var bottomInsetPx = 0
@@ -73,18 +71,6 @@ class AboutBirdsView(
         }
     }
 
-    fun refreshUpdateStatusText() {
-        updateStatusTv?.let { tv ->
-            val summary = UpdateManager.lastCheckedSummary
-            if (summary.isNullOrBlank()) {
-                tv.visibility = View.GONE
-            } else {
-                tv.text = summary
-                tv.visibility = View.VISIBLE
-            }
-        }
-    }
-
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
         if (w > 0 && h > 0 && (w != lastBuiltWidth || h != lastBuiltHeight)) {
@@ -99,8 +85,7 @@ class AboutBirdsView(
 
         val topOffset = -UiStyle.dp(context, 45f)
 
-        // Build Credits + Original Author GitHub + Version & Auto-Update footer first so we measure its exact height!
-        val creditsBox = buildCreditsAndVersionFooter()
+        val creditsBox = buildCreditsFooter()
         creditsBox.measure(
             MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
@@ -197,11 +182,11 @@ class AboutBirdsView(
         )
     }
 
-    private fun buildCreditsAndVersionFooter(): LinearLayout {
+    private fun buildCreditsFooter(): LinearLayout {
         val creditsBox = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
             val sidePad = UiStyle.dp(context, 38f)
-            setPadding(sidePad, UiStyle.dp(context, 92f), sidePad, UiStyle.dp(context, 54f) + bottomInsetPx)
+            setPadding(sidePad, UiStyle.dp(context, 92f), sidePad, UiStyle.dp(context, 48f) + bottomInsetPx)
         }
 
         val zh = AppSettings.isChinese(context)
@@ -231,11 +216,6 @@ class AboutBirdsView(
                     AppStrings.originalAuthorIntro(context),
                     "github.com/CMP-Studio/DawnChorus",
                     UpdateManager.ORIGINAL_AUTHOR_GITHUB_URL
-                ),
-                Triple(
-                    AppStrings.modernForkIntro(context),
-                    "github.com/wenlei/DawnChorus_rebuild",
-                    UpdateManager.FORK_GITHUB_URL
                 )
             )
         } else {
@@ -264,11 +244,6 @@ class AboutBirdsView(
                     AppStrings.originalAuthorIntro(context),
                     "github.com/CMP-Studio/DawnChorus",
                     UpdateManager.ORIGINAL_AUTHOR_GITHUB_URL
-                ),
-                Triple(
-                    AppStrings.modernForkIntro(context),
-                    "github.com/wenlei/DawnChorus_rebuild",
-                    UpdateManager.FORK_GITHUB_URL
                 )
             )
         }
@@ -327,88 +302,15 @@ class AboutBirdsView(
             creditsBox.addView(itemLayout)
         }
 
-        // Bottom Version & Auto-Update Footer Card (at the very end of the Birds page)
-        val versionCard = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE_TRANSPARENT, 4f, context, 1f, UiStyle.LIGHTGRAY)
-            val pad = UiStyle.dp(context, 14f)
-            setPadding(pad, pad, pad, pad)
-        }
-
-        versionCard.addView(TextView(context).apply {
-            text = "Dawn Chorus · ${UpdateManager.currentVersionDisplay()}"
-            typeface = UiStyle.serifRegular(context)
-            setTextColor(UiStyle.OFFBLACK)
-            textSize = 16.5f
-        })
-
-        // Auto-check updates toggle row
-        val autoRow = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, UiStyle.dp(context, 10f), 0, UiStyle.dp(context, 10f))
-        }
-        autoRow.addView(TextView(context).apply {
-            text = AppStrings.autoCheckUpdatesLabel(context)
+        // Subtle plain version caption at the very bottom (no box, no auto-update controls)
+        creditsBox.addView(TextView(context).apply {
+            text = "Dawn Chorus v${BuildConfig.VERSION_NAME}"
             typeface = UiStyle.serifLight(context)
-            setTextColor(UiStyle.OFFBLACK)
-            textSize = 14.5f
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-        })
-
-        val autoOn = AppSettings.isAutoUpdateEnabled(context)
-        val autoPill = TextView(context).apply {
-            text = if (autoOn) AppStrings.enabledText(context) else AppStrings.disabledText(context)
-            typeface = UiStyle.serifRegular(context)
+            setTextColor(UiStyle.GRAY)
             textSize = 13.5f
-            setTextColor(UiStyle.OFFWHITE)
-            gravity = Gravity.CENTER
-            background = UiStyle.roundedBg(if (autoOn) UiStyle.GREEN else UiStyle.RED, 3f, context)
-            setPadding(UiStyle.dp(context, 12f), UiStyle.dp(context, 5f), UiStyle.dp(context, 12f), UiStyle.dp(context, 5f))
-            setOnClickListener {
-                AppSettings.setAutoUpdateEnabled(context, !AppSettings.isAutoUpdateEnabled(context))
-            }
-        }
-        autoRow.addView(autoPill)
-        versionCard.addView(autoRow)
-
-        val statusTv = TextView(context).apply {
-            typeface = UiStyle.serifLight(context)
-            setTextColor(UiStyle.GREEN)
-            textSize = 14f
-            setPadding(0, 0, 0, UiStyle.dp(context, 8f))
-            val sum = UpdateManager.lastCheckedSummary
-            if (sum.isNullOrBlank()) {
-                visibility = View.GONE
-            } else {
-                text = sum
-                visibility = View.VISIBLE
-            }
-        }
-        updateStatusTv = statusTv
-        versionCard.addView(statusTv)
-
-        val checkBtn = TextView(context).apply {
-            text = AppStrings.checkUpdatesNowBtn(context)
-            typeface = UiStyle.serifRegular(context)
-            textSize = 15.5f
-            setTextColor(UiStyle.OFFWHITE)
-            gravity = Gravity.CENTER
-            background = UiStyle.roundedBg(UiStyle.GREEN, 22f, context)
-            elevation = UiStyle.dpF(context, 1.5f)
-            setOnClickListener { onCheckForUpdates() }
-        }
-        versionCard.addView(
-            checkBtn,
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 44f))
-        )
-
-        creditsBox.addView(
-            versionCard,
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = UiStyle.dp(context, 6f)
-            }
-        )
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, UiStyle.dp(context, 6f), 0, 0)
+        })
 
         return creditsBox
     }

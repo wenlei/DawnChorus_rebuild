@@ -39,7 +39,6 @@ import com.dawnchorus.ui.AboutBirdsView
 import com.dawnchorus.ui.AlarmListView
 import com.dawnchorus.ui.AlarmRingingView
 import com.dawnchorus.ui.EditAlarmModalView
-import com.dawnchorus.ui.GearIconDrawable
 import com.dawnchorus.ui.InfoCardsModalView
 import com.dawnchorus.ui.PreviewSoundManager
 import com.dawnchorus.ui.SettingsModalView
@@ -153,7 +152,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         handleIncomingAlarmIntent(intent)
         syncUiFromRepository()
         UpdateManager.maybeAutoCheckOnLaunch(this) {
-            aboutBirdsView.refreshUpdateStatusText()
             if (settingsModal.visibility == View.VISIBLE) {
                 settingsModal.rebuildContent()
             }
@@ -277,7 +275,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         tabsRow.addView(tabBirdsTv)
         tabBarWrapper.addView(tabsRow, FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT))
 
-        // Settings gear button at top-right of TabBar
+        // Standard Material Design Outlined Settings icon at top-right of TabBar
         val settingsBtn = FrameLayout(this).apply {
             contentDescription = AppStrings.settingsTitle(this@MainActivity)
             setOnClickListener {
@@ -286,10 +284,11 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 updateNewAlarmFabVisibility()
             }
             val gearIv = ImageView(this@MainActivity).apply {
-                setImageDrawable(GearIconDrawable(UiStyle.GREEN))
-                alpha = 0.90f
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                setImageResource(R.drawable.ic_settings)
+                alpha = 0.88f
             }
-            val iconPx = UiStyle.dp(this@MainActivity, 21f)
+            val iconPx = UiStyle.dp(this@MainActivity, 22f)
             addView(gearIv, FrameLayout.LayoutParams(iconPx, iconPx, Gravity.CENTER))
         }
         val settingsTapPx = UiStyle.dp(this, 48f)
@@ -344,8 +343,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
             onBirdSelected = { _, index ->
                 infoCardsModal.openAt(index)
                 updateNewAlarmFabVisibility()
-            },
-            onCheckForUpdates = { triggerManualUpdateCheck() }
+            }
         )
 
         mainPager = ViewPager(this).apply {
@@ -485,7 +483,6 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private fun triggerManualUpdateCheck() {
         UpdateManager.checkForUpdates(this, userInitiated = true) {
-            aboutBirdsView.refreshUpdateStatusText()
             if (settingsModal.visibility == View.VISIBLE) {
                 settingsModal.rebuildContent()
             }
