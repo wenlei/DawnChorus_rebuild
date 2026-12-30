@@ -404,8 +404,8 @@ object BirdCatalog {
             name = "Manchurian Bush Warbler",
             nameZh = "强脚树莺",
             latinName = "Horornis canturians",
-            text = "The Manchurian Bush Warbler is a secretive olive-brown songbird of East Asian thickets and forest edges, equipped with sturdy legs and a clear buff eyebrow stripe. Though it hides deep in dense scrub, its astonishingly loud, crystalline morning whistle bursts through hills and valleys to herald spring across eastern China.",
-            textZh = "强脚树莺体羽呈温润的橄榄褐色，眉纹淡黄清晰，双脚粗健有力，常隐匿于东亚山林灌丛与竹林深处。虽然生性隐秘难见真容，但清晨破晓时分，它那先婉转蓄力、随即骤然拔高的嘹亮清脆哨音极具穿透力，是山野最具辨识度的报春歌者。",
+            text = "Slender and long-tailed, the Manchurian Bush Warbler wears warm rufous-olive upperparts, a crisp creamy eyebrow stripe above a dark eye-line, buff-washed flanks, and notably sturdy pinkish-brown legs that give the species its Chinese name. Unusually among songbirds, males can be nearly a third larger than females. Though it skulks unseen deep in mountain scrub and bamboo thickets, at spring daybreak its soft opening whistle suddenly explodes into a ringing cascade that echoes across entire valleys.",
+            textZh = "强脚树莺身形修长匀称，披着温润的棕褐色背羽与狭长平展的赤褐尾羽，眼上方衬有一道清晰的淡黄眉纹，并生有一双与其小巧体型相比格外粗健的浅肉褐色双脚（“强脚”因此得名）；在鸣禽中颇为罕见的是，其雄鸟体型往往比雌鸟大出近三分之一。它们常年潜行于山地密灌与竹丛下层觅食昆虫，虽极善隐匿难见真容，但每逢春季破晓，雄鸟先吹出一声低缓悠长的铺垫哨音，随即骤然迸发出清越铿锵的高亢连音，穿透整片山谷。",
             group = "EastAsia",
             soundResName = "manchurian_bush_warbler_loop",
             soundSections = listOf(
@@ -416,16 +416,16 @@ object BirdCatalog {
             faceImage = "birdfaces_manchurianbushwarbler",
             iconImage = "birdicons_manchurianbushwarbler",
             iconMirroredImage = "birdicons_manchurianbushwarbler_mirrored",
-            about = AboutScreenConstants(0.32f, 0.25f, false, 4.14f, 0.15f, 16f, -0.14f, -0.08f),
-            alarm = AlarmScreenConstants(0.29f, 0.22f, 0.42f, 0.86f)
+            about = AboutScreenConstants(0.38f, 0.20f, false, 4.145f, 0.19f, 6f, -0.10f, -0.12f),
+            alarm = AlarmScreenConstants(0.34f, 0.18f, 0.42f, 0.86f)
         ),
         Bird(
             uuid = "0022",
             name = "Collared Owlet",
             nameZh = "领鸺鹠",
             latinName = "Taenioptynx brodiei",
-            text = "No larger than a fist, the Collared Owlet is Asia’s tiniest forest owl. Active by day as well as dawn, it wears false ‘eyespot’ markings on the back of its neck to deter predators from behind. Its gentle, rhythmic four-note hollow whistle—‘toot, toot-toot, toot’—drifts peacefully through mountain woods and is often mistaken for a songbird.",
-            textZh = "领鸺鹠是亚洲体型最小的森林猫头鹰，身长仅如拳头般精巧。它们白天与清晨均十分活跃，后颈长有一对酷似眼斑的黑白色斑纹以威慑身后的天敌。其鸣声并非凄厉夜啼，而是宛如陶笛般圆润空灵的四连音哨声（“呼—呼呼—呼”），常在晨雾林间悠然回荡。",
+            text = "Measuring barely 15 centimeters, the Collared Owlet is Asia’s smallest owl—no bigger than a fist. Its rounded, tuftless brown head is finely speckled with buff, framing fierce lemon-yellow eyes above a white breast streaked with rufous blotches, while a bold black-and-ochre collar on the back of its neck mimics a pair of glaring eyes to deter predators from behind. Active by dawn and daylight, it cocks its short barred tail when excited and sends a gentle, ocarina-like four-note whistle—‘toot… toot-toot… toot’—drifting through misty mountain woods.",
+            textZh = "领鸺鹠身长仅约 15 厘米，如拳头般精巧，是亚洲体型最小的森林猫头鹰。它圆润无耳羽的灰褐色头部密布细碎淡斑，柠檬黄双眸上方衬着淡白眉纹，白色胸腹缀有暖栗色纵斑；后颈更生有一对酷似大眼睛的黑底黄边“假眼斑”，能震慑从背后偷袭的天敌。与多数夜行猛禽不同，领鸺鹠在破晓与白昼同样活跃，警觉时常轻快翘动短尾，其鸣声宛如陶笛般圆润空灵的四连音慢哨（“呼——呼呼——呼”），隔着林间晨雾常被误认为温婉的鸣禽。",
             group = "EastAsia",
             soundResName = "collared_owlet_loop",
             soundSections = listOf(
@@ -438,7 +438,7 @@ object BirdCatalog {
             faceImage = "birdfaces_collaredowlet",
             iconImage = "birdicons_collaredowlet",
             iconMirroredImage = "birdicons_collaredowlet_mirrored",
-            about = AboutScreenConstants(0.28f, 0.29f, true, 4.35f, 0.58f, 18f, -0.14f, -0.10f),
+            about = AboutScreenConstants(0.27f, 0.28f, true, 4.37f, 0.57f, 14f, -0.14f, -0.10f),
             alarm = AlarmScreenConstants(0.25f, 0.26f, 0.45f, 0.84f)
         ),
         Bird(
@@ -446,8 +446,8 @@ object BirdCatalog {
             name = "Light-vented Bulbul",
             nameZh = "白头鹎",
             latinName = "Pycnonotus sinensis",
-            text = "Instantly recognizable by the bold snowy-white patch crowning the back of its black head and its olive-yellow wing edges, the Light-vented Bulbul is one of East Asia’s most beloved garden songbirds. Lively and gregarious, it greets sunrise from treetops with a bright, bubbling, ever-cheerful warble.",
-            textZh = "白头鹎因乌黑头顶后方一抹醒目的雪白枕羽（俗称“白头翁”）与黄绿色翅缘而极易辨认，是中国与东亚园林、校园和城市绿地中最亲切常见的留鸟之一。它们性情活泼合群，每逢晨光初露便立于枝头，唱起清脆欢快、如珠落玉盘般的婉转晨歌。",
+            text = "Sleek and elongated, the Light-vented Bulbul is unmistakable for the fluffy snowy-white patch crowning the back of its jet-black head, paired with a neat white cheek spot, a smoky grey-brown breast band over a pale belly, and bright olive-green wing and tail edges. Fond of insects, camphor berries, and winter camellia nectar, it has expanded its range steadily northward across China in recent decades. Gregarious and lively, it is among the earliest singers to greet sunrise from garden treetops with a bubbling, cheerful warble.",
+            textZh = "白头鹎身姿修长利落，乌黑额顶与颊部面罩后方覆着大片蓬松雪白的枕羽（民间亲切称为“白头翁”），耳后点缀清晰白斑，灰橄榄色背翼与长尾镶着明快的黄绿色羽缘，灰褐胸带下方则是洁净的浅白腹羽。它们既捕食昆虫，也喜爱樟树浆果与山茶花蜜，近几十年来分布版图更一路向中国北方扩展；性情活泼合群的它们每逢晨光初露便率先立于园林高枝，唱起如珠落玉盘般清脆欢快的日常晨歌。",
             group = "EastAsia",
             soundResName = "light_vented_bulbul_loop",
             soundSections = listOf(
@@ -459,7 +459,7 @@ object BirdCatalog {
             faceImage = "birdfaces_lightventedbulbul",
             iconImage = "birdicons_lightventedbulbul",
             iconMirroredImage = "birdicons_lightventedbulbul_mirrored",
-            about = AboutScreenConstants(0.35f, 0.26f, false, 4.54f, 0.13f, 16f, -0.14f, -0.08f),
+            about = AboutScreenConstants(0.35f, 0.26f, false, 4.505f, 0.17f, 12f, -0.12f, -0.08f),
             alarm = AlarmScreenConstants(0.32f, 0.23f, 0.40f, 0.86f)
         ),
         Bird(
@@ -467,8 +467,8 @@ object BirdCatalog {
             name = "Chinese Blackbird",
             nameZh = "乌鸫",
             latinName = "Turdus mandarinus",
-            text = "Dressed in velvety charcoal-black plumage with a striking golden-orange bill, the Chinese Blackbird is celebrated in classical literature as the ‘hundred-tongue bird’ for its extraordinary vocal repertoire. At daybreak it perches high in trees and rooftops, pouring out rich, unhurried, flute-like melodies.",
-            textZh = "乌鸫通体披着丝绒般的乌黑羽衣，配上一张明艳的金黄色嘴喙与眼圈。古人称之为“百舌”，赞誉其极其丰富的曲目与出色的模仿天赋；每当黎明微亮，乌鸫常独立于高枝或屋脊之上，从容吹奏出醇厚悠扬、如长笛独奏般的动人旋律。",
+            text = "Sporting a classic slender, long-tailed thrush silhouette, the adult male Chinese Blackbird wears velvety matte charcoal-black plumage set off by a brilliant golden-orange bill and eye-ring, while females show warmer dark-brown tones. Celebrated in classical Chinese literature as the ‘hundred-tongue bird’ for its extraordinary vocal repertoire and knack for mimicking other species, it hops across leaf litter for earthworms and berries by day—and perches high on treetops or rooftops at first light to pour out unhurried, flute-like solos.",
+            textZh = "乌鸫具有典型鸫科修长挺拔的流线体态与长尾，成年雄鸟通体披着天鹅绒般深邃哑光的乌黑羽衣，与明艳的金橘色嘴喙和眼圈相映成趣（雌鸟羽色则略偏深褐）。它们白天常在落叶层与草坪间跳跃寻觅蚯蚓与浆果，在古典文献中素有“百舌”美誉——不仅曲目醇厚多变，更擅长模仿其他鸟鸣与环境声响；黎明微亮时，雄鸟常独立于树冠顶端或屋脊最高处，从容吹奏出悠扬动人、如长笛独奏般的晨间旋律。",
             group = "EastAsia",
             soundResName = "chinese_blackbird_loop",
             soundSections = listOf(
@@ -481,7 +481,7 @@ object BirdCatalog {
             faceImage = "birdfaces_chineseblackbird",
             iconImage = "birdicons_chineseblackbird",
             iconMirroredImage = "birdicons_chineseblackbird_mirrored",
-            about = AboutScreenConstants(0.39f, 0.27f, true, 4.74f, 0.52f, 16f, -0.12f, -0.08f),
+            about = AboutScreenConstants(0.38f, 0.27f, true, 4.705f, 0.56f, 12f, -0.12f, -0.08f),
             alarm = AlarmScreenConstants(0.35f, 0.24f, 0.36f, 0.88f)
         )
     )
