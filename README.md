@@ -19,11 +19,11 @@ This rebuild restores the full **Dawn Chorus** experience for modern smartphones
   - Schedules exact wake-up alarms via `AlarmManager.setAlarmClock` (`USE_EXACT_ALARM` + `SCHEDULE_EXACT_ALARM`).
   - Plays the staggered 1–5 bird dawn chorus inside a dedicated `mediaPlayback` **Foreground Service** on `AudioAttributes.USAGE_ALARM` (rings gently and ramps up even when Silent / Media Mute is on).
   - Full-screen lockscreen display (`USE_FULL_SCREEN_INTENT`, `showWhenLocked`, `turnScreenOn`), accelerometer **Shake-to-Snooze**, notification **Snooze / Stop** actions, and `BOOT_COMPLETED` / timezone alarm restoration.
-- **Studio-Denoised Open-Licensed Bird Calls & Photographs (24 Species)**:
-  - Curates high-SNR Creative Commons (`CC0` / `CC-BY` / `CC-BY-SA`) recordings and photographs for **24 bird species** — the original 20 northeastern North American species plus 4 beloved East Asian / Chinese species (**强脚树莺** Manchurian Bush Warbler, **领鸺鹠** Collared Owlet, **白头鹎** Light-vented Bulbul, and **乌鸫** Chinese Blackbird) — from iNaturalist and Wikimedia Commons.
+- **Studio-Denoised Open-Licensed Bird Calls & Photographs (26 Species in Modular Bird Packs)**:
+  - Curates high-SNR Creative Commons (`CC0` / `CC-BY` / `CC-BY-SA`) recordings and photographs for **26 bird species** across modular regional packs — the original 20 northeastern North American species (`NorthAmericanBirdPack`) plus 6 beloved East Asian / Chinese species (`EastAsianBirdPack`: **强脚树莺** Manchurian Bush Warbler, **领鸺鹠** Collared Owlet, **白头鹎** Light-vented Bulbul, **乌鸫** Chinese Blackbird, **栗头织叶莺** Mountain Tailorbird, and **红头长尾山雀** Black-throated Bushtit) — from iNaturalist and Wikimedia Commons.
   - Processed through species-tailored 4th-order zero-phase bandpass filtering, two-stage STFT spectral noise subtraction (`noisereduce`), and smooth syllable-envelope gating so bird notes emerge cleanly from pure silence without ambient wind or microphone hiss. See [MEDIA_ATTRIBUTION.md](./MEDIA_ATTRIBUTION.md).
 - **Bilingual Settings & In-App Auto-Update**:
-  - Live **English / 简体中文** language switching (including Chinese ornithological names, habitat descriptions, and museum/habitat introductions for all 24 birds), **12h / 24h** clock format, configurable snooze & volume-ramp durations, system permission health check, and built-in **GitHub Releases Auto-Update**.
+  - Live **English / 简体中文** language switching (including Chinese ornithological names, habitat descriptions, and museum/habitat introductions for all 26 birds), **12h / 24h** clock format, configurable snooze & volume-ramp durations, system permission health check, and built-in **GitHub Releases Auto-Update**.
 
 ---
 

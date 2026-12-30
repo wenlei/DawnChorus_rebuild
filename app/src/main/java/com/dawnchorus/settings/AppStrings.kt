@@ -141,9 +141,9 @@ object AppStrings {
                 "eastasia",
                 if (zh) "东亚林间与园林晨鸣生态" else "EAST ASIAN WOODLAND & GARDEN CHORUS",
                 if (zh) {
-                    "从云雾缭绕的山地竹林与常绿阔叶林，到江南庭院、校园与城市公园，东亚地区孕育了极为动人的黎明鸟鸣图景。隐于灌丛的强脚树莺以嘹亮哨音划破山谷晨雾，拳头大小的昼行性领鸺鹠吹响空灵的四音节笛声，而熟悉的白头鹎与被誉为“百舌歌王”的乌鸫则在窗前枝头交织出亲切欢快的日常晨曲——与北美林间的二十种鸣禽跨越山海、共谱自然晨歌。"
+                    "从云雾缭绕的山地竹林与常绿阔叶林，到江南庭院、校园与城市公园，东亚地区孕育了层次极其丰富的黎明鸟鸣图景。密灌深处的强脚树莺与栗头织叶莺以高亢清越的哨音划破山谷晨雾，拳头大小的昼行性领鸺鹠吹响陶笛般的四音节慢哨，成群结队的红头长尾山雀在枝梢轻盈跳跃呼应，而熟悉的白头鹎与被誉为“百舌歌王”的乌鸫则在窗前树顶交织出亲切悠扬的晨曲——与北美林间的二十种鸣禽跨越山海、共谱自然晨歌。"
                 } else {
-                    "From misty mountain bamboo groves and broadleaf forests to neighborhood parks and courtyard gardens, East Asia hosts a vibrant dawn chorus. Deep in hillside thickets the Manchurian Bush Warbler projects its ringing whistle, tiny diurnal Collared Owlets echo soft four-note flute calls through woodland canopies, and familiar garden singers like the Light-vented Bulbul and melodious Chinese Blackbird greet daybreak from city treetops—harmonizing across continents with North America’s forest songbirds."
+                    "From misty montane bamboo groves and evergreen broadleaf forests to courtyard gardens and city parks, East Asia hosts a richly layered dawn chorus. Deep in hillside thickets the Manchurian Bush Warbler and jewel-like Mountain Tailorbird project crystalline whistles, fist-sized diurnal Collared Owlets float soft four-note ocarina calls through woodland canopies, acrobatic flocks of Black-throated Bushtits exchange silvery contact trills, and beloved garden singers like the Light-vented Bulbul and melodious Chinese Blackbird greet daybreak from city treetops—harmonizing across continents with North America’s twenty forest birds."
                 }
             )
             else -> Triple(

@@ -459,10 +459,12 @@ class EditAlarmModalView(
         treeCanvas.removeAllViews()
         birdSlots.clear()
 
-        val totalHeight = (h * 5) + UiStyle.dp(context, 180f)
+        val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.about.top } ?: 3.85f
+        val branchSegments = kotlin.math.ceil((maxBirdTop + 0.18f).toDouble()).toInt().coerceAtLeast(4)
+        val totalHeight = (h * branchSegments) + UiStyle.dp(context, 180f)
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
-        for (seg in 0..5) {
+        for (seg in 0..branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
                 alpha = 0.50f

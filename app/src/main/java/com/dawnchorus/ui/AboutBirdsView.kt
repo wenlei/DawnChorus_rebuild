@@ -15,6 +15,7 @@ import com.dawnchorus.model.BirdCatalog
 import com.dawnchorus.settings.AppSettings
 import com.dawnchorus.settings.AppStrings
 import com.dawnchorus.update.UpdateManager
+import kotlin.math.ceil
 import kotlin.math.max
 
 class AboutBirdsView(
@@ -84,16 +85,21 @@ class AboutBirdsView(
         treeCanvas.removeAllViews()
 
         val topOffset = -UiStyle.dp(context, 45f)
+        val maxBirdTop = BirdCatalog.birds.maxOfOrNull { it.about.top } ?: 3.85f
+        val branchSegments = ceil((maxBirdTop + 0.18f).toDouble()).toInt().coerceAtLeast(4)
 
         val creditsBox = buildCreditsFooter()
         creditsBox.measure(
             MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         )
-        val totalHeight = max((h * 5.7f).toInt() + topOffset, (5 * h) + creditsBox.measuredHeight)
+        val totalHeight = max(
+            (h * (branchSegments + 0.7f)).toInt() + topOffset,
+            (branchSegments * h) + creditsBox.measuredHeight
+        )
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
-        for (segment in 0..4) {
+        for (segment in 0 until branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
                 val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, h)
@@ -116,7 +122,7 @@ class AboutBirdsView(
         treeCanvas.addView(
             bottomBranchIv,
             LayoutParams(w, h).apply {
-                topMargin = (5 * h) + topOffset
+                topMargin = (branchSegments * h) + topOffset
             }
         )
 
@@ -177,7 +183,7 @@ class AboutBirdsView(
         treeCanvas.addView(
             creditsBox,
             LayoutParams(w, LayoutParams.WRAP_CONTENT).apply {
-                topMargin = 5 * h
+                topMargin = branchSegments * h
             }
         )
     }

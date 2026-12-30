@@ -30,6 +30,8 @@ Because the upstream [`CMP-Studio/DawnChorus`](https://github.com/CMP-Studio/Daw
 | 0022 | Collared Owlet (领鸺鹠) | *Taenioptynx brodiei* | [CC-BY — Cheng-Te Hsu](https://www.inaturalist.org/observations/188988893) | 125.0 dB | Wikipedia/Wikimedia Commons |
 | 0023 | Light-vented Bulbul (白头鹎) | *Pycnonotus sinensis* | [CC-BY-SA — b3x88xjwrdusjs9](https://www.inaturalist.org/observations/413746452) | 125.2 dB | [CC-BY-SA — Thibaud Aronson](https://www.inaturalist.org/observations/26302690) |
 | 0024 | Chinese Blackbird (乌鸫) | *Turdus mandarinus* | [CC-BY — Yi CHEN](https://www.inaturalist.org/observations/205281613) | 126.1 dB | [CC-BY — Jiao Sun (孙娇)](https://www.inaturalist.org/observations/343698683) |
+| 0025 | Mountain Tailorbird (栗头织叶莺) | *Phyllergates cucullatus* | [CC-BY — lunarjade](https://www.inaturalist.org/observations/409847191) | 128.3 dB | [CC-BY — Nathan Ruser](https://www.inaturalist.org/observations/104673877) |
+| 0026 | Black-throated Bushtit (红头长尾山雀) | *Aegithalos concinnus* | [CC-BY — Ben Costamagna](https://www.inaturalist.org/observations/147605819) | 115.4 dB | [CC-BY-SA — Zinogre](https://www.inaturalist.org/observations/154270619) |
 
 ## Partner Organization & Habitat Card Photographs
 
