@@ -469,7 +469,7 @@ class EditAlarmModalView(
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
         val branchDrawable = AppSettings.themedDrawableName(context, "ui_branches")
-        val branchAlpha = if (AppSettings.isInkBranchTheme(context)) 0.68f else 0.50f
+        val branchAlpha = if (AppSettings.isInkBranchTheme(context)) 0.88f else 0.50f
         for (seg in 0..branchSegments) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY

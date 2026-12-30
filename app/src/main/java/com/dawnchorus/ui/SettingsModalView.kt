@@ -120,6 +120,9 @@ class SettingsModalView(
     }
 
     fun rebuildContent() {
+        val isInk = AppSettings.isInkBranchTheme(context)
+        bgIv.scaleType = if (isInk) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_XY
+        bgIv.alpha = if (isInk) 0.88f else 0.75f
         bgIv.setImageResource(
             UiStyle.drawableId(
                 context,

@@ -135,6 +135,8 @@ class AlarmListView(
     }
 
     fun bind(alarms: List<AlarmItem>) {
+        val isInk = AppSettings.isInkBranchTheme(context)
+        bgImage.scaleType = if (isInk) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_XY
         bgImage.setImageResource(
             UiStyle.drawableId(
                 context,

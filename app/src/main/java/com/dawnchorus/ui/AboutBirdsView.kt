@@ -106,8 +106,8 @@ class AboutBirdsView(
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
         val isInk = AppSettings.isInkBranchTheme(context)
-        leftOverlay.alpha = if (isInk) 0.18f else 1.0f
-        rightOverlay.alpha = if (isInk) 0.18f else 1.0f
+        leftOverlay.alpha = if (isInk) 0.0f else 1.0f
+        rightOverlay.alpha = if (isInk) 0.0f else 1.0f
         val branchDrawable = AppSettings.themedDrawableName(context, "ui_branches")
         val bottomBranchDrawable = AppSettings.themedDrawableName(context, "ui_branches_bottom")
 
