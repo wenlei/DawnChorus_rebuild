@@ -90,10 +90,10 @@ class AboutBirdsView(
             MeasureSpec.makeMeasureSpec(w, MeasureSpec.EXACTLY),
             MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
         )
-        val totalHeight = max((h * 4.7f).toInt() + topOffset, (4 * h) + creditsBox.measuredHeight)
+        val totalHeight = max((h * 5.7f).toInt() + topOffset, (5 * h) + creditsBox.measuredHeight)
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
-        for (segment in 0..3) {
+        for (segment in 0..4) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
                 val bmp = UiStyle.loadScaledBitmap(context, "ui_branches", w, h)
@@ -116,7 +116,7 @@ class AboutBirdsView(
         treeCanvas.addView(
             bottomBranchIv,
             LayoutParams(w, h).apply {
-                topMargin = (4 * h) + topOffset
+                topMargin = (5 * h) + topOffset
             }
         )
 
@@ -177,7 +177,7 @@ class AboutBirdsView(
         treeCanvas.addView(
             creditsBox,
             LayoutParams(w, LayoutParams.WRAP_CONTENT).apply {
-                topMargin = 4 * h
+                topMargin = 5 * h
             }
         )
     }

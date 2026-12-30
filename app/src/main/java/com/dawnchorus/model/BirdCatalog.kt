@@ -398,6 +398,91 @@ object BirdCatalog {
             iconMirroredImage = "birdicons_bluejay_mirrored",
             about = AboutScreenConstants(0.50f, 0.28f, false, 3.85f, 0.16f, 15f, -0.09f, -0.08f),
             alarm = AlarmScreenConstants(0.44f, 0.24f, 0.35f, 0.88f)
+        ),
+        Bird(
+            uuid = "0021",
+            name = "Manchurian Bush Warbler",
+            nameZh = "强脚树莺",
+            latinName = "Horornis canturians",
+            text = "The Manchurian Bush Warbler is a secretive olive-brown songbird of East Asian thickets and forest edges, equipped with sturdy legs and a clear buff eyebrow stripe. Though it hides deep in dense scrub, its astonishingly loud, crystalline morning whistle bursts through hills and valleys to herald spring across eastern China.",
+            textZh = "强脚树莺体羽呈温润的橄榄褐色，眉纹淡黄清晰，双脚粗健有力，常隐匿于东亚山林灌丛与竹林深处。虽然生性隐秘难见真容，但清晨破晓时分，它那先婉转蓄力、随即骤然拔高的嘹亮清脆哨音极具穿透力，是山野最具辨识度的报春歌者。",
+            group = "EastAsia",
+            soundResName = "manchurian_bush_warbler_loop",
+            soundSections = listOf(
+                SoundSection(true, 2100)
+            ),
+            chirpLengthMs = 2400,
+            infoCardImage = "manchurianbushwarbler",
+            faceImage = "birdfaces_manchurianbushwarbler",
+            iconImage = "birdicons_manchurianbushwarbler",
+            iconMirroredImage = "birdicons_manchurianbushwarbler_mirrored",
+            about = AboutScreenConstants(0.32f, 0.25f, false, 4.14f, 0.15f, 16f, -0.14f, -0.08f),
+            alarm = AlarmScreenConstants(0.29f, 0.22f, 0.42f, 0.86f)
+        ),
+        Bird(
+            uuid = "0022",
+            name = "Collared Owlet",
+            nameZh = "领鸺鹠",
+            latinName = "Taenioptynx brodiei",
+            text = "No larger than a fist, the Collared Owlet is Asia’s tiniest forest owl. Active by day as well as dawn, it wears false ‘eyespot’ markings on the back of its neck to deter predators from behind. Its gentle, rhythmic four-note hollow whistle—‘toot, toot-toot, toot’—drifts peacefully through mountain woods and is often mistaken for a songbird.",
+            textZh = "领鸺鹠是亚洲体型最小的森林猫头鹰，身长仅如拳头般精巧。它们白天与清晨均十分活跃，后颈长有一对酷似眼斑的黑白色斑纹以威慑身后的天敌。其鸣声并非凄厉夜啼，而是宛如陶笛般圆润空灵的四连音哨声（“呼—呼呼—呼”），常在晨雾林间悠然回荡。",
+            group = "EastAsia",
+            soundResName = "collared_owlet_loop",
+            soundSections = listOf(
+                SoundSection(true, 1250),
+                SoundSection(false, 1450),
+                SoundSection(true, 1800)
+            ),
+            chirpLengthMs = 5000,
+            infoCardImage = "collaredowlet",
+            faceImage = "birdfaces_collaredowlet",
+            iconImage = "birdicons_collaredowlet",
+            iconMirroredImage = "birdicons_collaredowlet_mirrored",
+            about = AboutScreenConstants(0.28f, 0.29f, true, 4.35f, 0.58f, 18f, -0.14f, -0.10f),
+            alarm = AlarmScreenConstants(0.25f, 0.26f, 0.45f, 0.84f)
+        ),
+        Bird(
+            uuid = "0023",
+            name = "Light-vented Bulbul",
+            nameZh = "白头鹎",
+            latinName = "Pycnonotus sinensis",
+            text = "Instantly recognizable by the bold snowy-white patch crowning the back of its black head and its olive-yellow wing edges, the Light-vented Bulbul is one of East Asia’s most beloved garden songbirds. Lively and gregarious, it greets sunrise from treetops with a bright, bubbling, ever-cheerful warble.",
+            textZh = "白头鹎因乌黑头顶后方一抹醒目的雪白枕羽（俗称“白头翁”）与黄绿色翅缘而极易辨认，是中国与东亚园林、校园和城市绿地中最亲切常见的留鸟之一。它们性情活泼合群，每逢晨光初露便立于枝头，唱起清脆欢快、如珠落玉盘般的婉转晨歌。",
+            group = "EastAsia",
+            soundResName = "light_vented_bulbul_loop",
+            soundSections = listOf(
+                SoundSection(false, 450),
+                SoundSection(true, 2200)
+            ),
+            chirpLengthMs = 3100,
+            infoCardImage = "lightventedbulbul",
+            faceImage = "birdfaces_lightventedbulbul",
+            iconImage = "birdicons_lightventedbulbul",
+            iconMirroredImage = "birdicons_lightventedbulbul_mirrored",
+            about = AboutScreenConstants(0.35f, 0.26f, false, 4.54f, 0.13f, 16f, -0.14f, -0.08f),
+            alarm = AlarmScreenConstants(0.32f, 0.23f, 0.40f, 0.86f)
+        ),
+        Bird(
+            uuid = "0024",
+            name = "Chinese Blackbird",
+            nameZh = "乌鸫",
+            latinName = "Turdus mandarinus",
+            text = "Dressed in velvety charcoal-black plumage with a striking golden-orange bill, the Chinese Blackbird is celebrated in classical literature as the ‘hundred-tongue bird’ for its extraordinary vocal repertoire. At daybreak it perches high in trees and rooftops, pouring out rich, unhurried, flute-like melodies.",
+            textZh = "乌鸫通体披着丝绒般的乌黑羽衣，配上一张明艳的金黄色嘴喙与眼圈。古人称之为“百舌”，赞誉其极其丰富的曲目与出色的模仿天赋；每当黎明微亮，乌鸫常独立于高枝或屋脊之上，从容吹奏出醇厚悠扬、如长笛独奏般的动人旋律。",
+            group = "EastAsia",
+            soundResName = "chinese_blackbird_loop",
+            soundSections = listOf(
+                SoundSection(true, 1450),
+                SoundSection(false, 1000),
+                SoundSection(true, 1600)
+            ),
+            chirpLengthMs = 4500,
+            infoCardImage = "chineseblackbird",
+            faceImage = "birdfaces_chineseblackbird",
+            iconImage = "birdicons_chineseblackbird",
+            iconMirroredImage = "birdicons_chineseblackbird_mirrored",
+            about = AboutScreenConstants(0.39f, 0.27f, true, 4.74f, 0.52f, 16f, -0.12f, -0.08f),
+            alarm = AlarmScreenConstants(0.35f, 0.24f, 0.36f, 0.88f)
         )
     )
 

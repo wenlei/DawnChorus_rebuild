@@ -26,9 +26,14 @@ Because the upstream [`CMP-Studio/DawnChorus`](https://github.com/CMP-Studio/Daw
 | 0018 | Wood Thrush | *Hylocichla mustelina* | [CC-BY-SA — CatherineK](https://www.inaturalist.org/observations/372398524) | 122.1 dB | Wikipedia/Wikimedia Commons |
 | 0019 | Yellow-bellied Sapsucker | *Sphyrapicus varius* | [CC0 — kristinpiston](https://www.inaturalist.org/observations/376019063) | 122.5 dB | Wikipedia/Wikimedia Commons |
 | 0020 | Blue Jay | *Cyanocitta cristata* | [CC0 — Chase Harris](https://www.inaturalist.org/observations/349599336) | 123.5 dB | Wikipedia/Wikimedia Commons |
+| 0021 | Manchurian Bush Warbler (强脚树莺) | *Horornis canturians* | [CC-BY — 呂一起 (Lyu yi-chi)](https://www.inaturalist.org/observations/201215321) | 107.0 dB | Wikipedia/Wikimedia Commons |
+| 0022 | Collared Owlet (领鸺鹠) | *Taenioptynx brodiei* | [CC-BY — Cheng-Te Hsu](https://www.inaturalist.org/observations/188988893) | 125.0 dB | Wikipedia/Wikimedia Commons |
+| 0023 | Light-vented Bulbul (白头鹎) | *Pycnonotus sinensis* | [CC-BY-SA — b3x88xjwrdusjs9](https://www.inaturalist.org/observations/413746452) | 125.2 dB | Wikipedia/Wikimedia Commons |
+| 0024 | Chinese Blackbird (乌鸫) | *Turdus mandarinus* | [CC-BY — Yi CHEN](https://www.inaturalist.org/observations/205281613) | 126.1 dB | Wikipedia/Wikimedia Commons |
 
-## Partner Organization Card Photographs
+## Partner Organization & Habitat Card Photographs
 
 - `cmnh.jpg`: Carnegie Museum of Natural History (Wikipedia/Wikimedia Commons)
 - `powdermill.jpg`: Powdermill Nature Reserve (Wikipedia/Wikimedia Commons)
 - `birdsafe.jpg`: Bird–window collisions (Wikipedia/Wikimedia Commons)
+- `eastasia.jpg`: East Asian mountain bamboo & forest habitat (Wikipedia/Wikimedia Commons)

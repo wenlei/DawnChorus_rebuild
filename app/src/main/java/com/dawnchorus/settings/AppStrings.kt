@@ -86,10 +86,13 @@ object AppStrings {
         if (AppSettings.isChinese(ctx)) "点击打开 Dawn Chorus 查看" else "Tap to open Dawn Chorus."
 
     fun moreAboutGroup(ctx: Context, group: String): String {
-        if (!AppSettings.isChinese(ctx)) return "More about $group"
+        if (!AppSettings.isChinese(ctx)) {
+            return if (group == "EastAsia") "More about East Asian Birds" else "More about $group"
+        }
         val groupZh = when (group) {
             "CMNH" -> "卡内基自然历史博物馆"
             "Powdermill" -> "保德米尔自然保护区"
+            "EastAsia" -> "东亚林间与园林鸣禽"
             else -> "匹兹堡护鸟行动 (BirdSafe)"
         }
         return "进一步了解 $groupZh"
@@ -100,12 +103,14 @@ object AppStrings {
             when (group) {
                 "CMNH" -> "卡内基自然历史博物馆（CMNH）的鸟类学家曾深入研究过这一物种。"
                 "Powdermill" -> "这一物种经常在保德米尔自然保护区（Powdermill）接受环志监测。"
+                "EastAsia" -> "这一物种是东亚山林与城市园林中极具代表性的本土鸟类，常在破晓晨鸣中奏响清亮序曲。"
                 else -> "这一物种极易受到玻璃幕墙撞击威胁，匹兹堡护鸟行动（BirdSafe Pittsburgh）正致力于减少此类伤害。"
             }
         } else {
             when (group) {
                 "CMNH" -> "Researchers at Carnegie Museum of Natural History have studied this bird."
                 "Powdermill" -> "This species of bird is often banded at Powdermill Nature Reserve."
+                "EastAsia" -> "This species is an iconic native voice of East Asian woodlands and gardens, celebrated for its distinctive morning calls."
                 else -> "This species is heavily affected by window collisions, which BirdSafe Pittsburgh is working to prevent."
             }
         }
@@ -130,6 +135,15 @@ object AppStrings {
                     "保德米尔自然保护区（Powdermill Nature Reserve）位于宾夕法尼亚州雷克托，是卡内基自然历史博物馆旗下的野外研究基地，拥有全美历史最悠久的全年无休鸟类环志站。自 1996 年鸟类学家 Robert S. Mulvihill 启动路易斯安那水鸫森莺繁殖生态长期研究以来，科学家们围绕环境污染、入侵植物对羽毛色泽的影响、气候变化与迁徙节律开展持续观测，并利用北美唯一的鸟类飞行风洞测试防鸟撞图案玻璃。"
                 } else {
                     "Powdermill Nature Reserve, Carnegie Museum of Natural History’s research facility in Rector Pennsylvania, is home to the museum’s avian research center. With the United States longest running year-round bird-banding station as its hub, Powdermill scientists research many different aspects of avian ecology. Decades of research on the breeding behaviour of the Louisiana Waterthrush, begun in 1996 by ornithologist Robert S. Mulvihill, have led to a clearer understanding of the impacts of pollution on songbird populations. Current research focuses on stopover ecology of songbirds, climate change impacts on migration timing, and bird-friendly patterned glass testing."
+                }
+            )
+            "EastAsia" -> Triple(
+                "eastasia",
+                if (zh) "东亚林间与园林晨鸣生态" else "EAST ASIAN WOODLAND & GARDEN CHORUS",
+                if (zh) {
+                    "从云雾缭绕的山地竹林与常绿阔叶林，到江南庭院、校园与城市公园，东亚地区孕育了极为动人的黎明鸟鸣图景。隐于灌丛的强脚树莺以嘹亮哨音划破山谷晨雾，拳头大小的昼行性领鸺鹠吹响空灵的四音节笛声，而熟悉的白头鹎与被誉为“百舌歌王”的乌鸫则在窗前枝头交织出亲切欢快的日常晨曲——与北美林间的二十种鸣禽跨越山海、共谱自然晨歌。"
+                } else {
+                    "From misty mountain bamboo groves and broadleaf forests to neighborhood parks and courtyard gardens, East Asia hosts a vibrant dawn chorus. Deep in hillside thickets the Manchurian Bush Warbler projects its ringing whistle, tiny diurnal Collared Owlets echo soft four-note flute calls through woodland canopies, and familiar garden singers like the Light-vented Bulbul and melodious Chinese Blackbird greet daybreak from city treetops—harmonizing across continents with North America’s forest songbirds."
                 }
             )
             else -> Triple(

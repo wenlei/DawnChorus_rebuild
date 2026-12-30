@@ -459,10 +459,10 @@ class EditAlarmModalView(
         treeCanvas.removeAllViews()
         birdSlots.clear()
 
-        val totalHeight = (h * 4) + UiStyle.dp(context, 160f)
+        val totalHeight = (h * 5) + UiStyle.dp(context, 180f)
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
-        for (seg in 0..4) {
+        for (seg in 0..5) {
             val branchIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_XY
                 alpha = 0.50f
