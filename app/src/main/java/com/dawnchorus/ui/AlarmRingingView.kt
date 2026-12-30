@@ -32,6 +32,7 @@ class AlarmRingingView(
 
     private val bgIv: ImageView
     private val birdsLayer: FrameLayout
+    private val petalOverlay: SongPetalDriftOverlayView
     private val bottomInfoColumn: LinearLayout
     private val clockTextView: TextView
     private val labelTextView: TextView
@@ -82,6 +83,12 @@ class AlarmRingingView(
 
         birdsLayer = FrameLayout(context)
         addView(birdsLayer, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        petalOverlay = SongPetalDriftOverlayView(
+            context,
+            SongPetalDriftOverlayView.ALARM_RINGING_ANCHORS
+        )
+        addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         bottomInfoColumn = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -195,6 +202,11 @@ class AlarmRingingView(
                 AppSettings.themedDrawableName(context, "ui_alarm_background")
             )
         )
+        if (!AppSettings.isInkBranchTheme(context)) {
+            petalOverlay.clearImmediately()
+        } else if (visibility == View.VISIBLE && currentAlarm?.snoozed == false) {
+            petalOverlay.setContinuousSinging(true)
+        }
     }
 
     fun showAlarm(alarm: AlarmItem) {
@@ -222,12 +234,14 @@ class AlarmRingingView(
         }
 
         if (alarm.snoozed && alarm.snoozeHour != null && alarm.snoozeMinute != null) {
+            petalOverlay.setContinuousSinging(false)
             val sTime = AlarmItem.formatPlainTime(context, alarm.snoozeHour, alarm.snoozeMinute)
             statusTextView.text = AppStrings.snoozedUntil(context, sTime, withPeriodDot = true)
             snoozeBtnCircle.isEnabled = false
             snoozeBtnCircle.background = UiStyle.circleBg(Color.TRANSPARENT, context)
             snoozeBtnIcon.setImageResource(UiStyle.drawableId(context, "ui_disabled_snooze"))
         } else {
+            petalOverlay.setContinuousSinging(true)
             statusTextView.text = AppStrings.shakeToSnoozeHint(context)
             snoozeBtnCircle.isEnabled = true
             snoozeBtnCircle.background = UiStyle.circleBg(UiStyle.OFFBLACK, context)
@@ -243,6 +257,7 @@ class AlarmRingingView(
 
     fun hideAlarm() {
         clockHandler.removeCallbacks(clockTicker)
+        petalOverlay.clearImmediately()
         perchedHolders.forEach { it.zzzAnimator?.cancel() }
         perchedHolders.clear()
         birdsLayer.removeAllViews()

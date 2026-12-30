@@ -25,6 +25,7 @@ class AboutBirdsView(
 
     private val scrollView: ScrollView
     private val treeCanvas: FrameLayout
+    private val petalOverlay: SongPetalDriftOverlayView
     private val leftOverlay: ImageView
     private val rightOverlay: ImageView
     private var lastBuiltWidth = 0
@@ -40,6 +41,9 @@ class AboutBirdsView(
         treeCanvas = FrameLayout(context)
         scrollView.addView(treeCanvas, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         addView(scrollView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        petalOverlay = SongPetalDriftOverlayView(context)
+        addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         val overlayWidth = UiStyle.dp(context, 35f)
         leftOverlay = ImageView(context).apply {
@@ -69,9 +73,19 @@ class AboutBirdsView(
     }
 
     fun refreshLocalization() {
+        if (!AppSettings.isInkBranchTheme(context)) {
+            petalOverlay.clearImmediately()
+        }
         if (width > 0 && height > 0) {
             rebuildCanvas(width, height)
         }
+    }
+
+    fun onBirdSongPreviewStateChanged(isSinging: Boolean, newlyStarted: Boolean) {
+        if (newlyStarted) {
+            petalOverlay.triggerGentleBurst(1)
+        }
+        petalOverlay.setContinuousSinging(isSinging)
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {

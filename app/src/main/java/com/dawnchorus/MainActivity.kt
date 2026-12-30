@@ -105,13 +105,20 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         WindowCompat.setDecorFitsSystemWindows(window, false)
 
         previewSoundManager = PreviewSoundManager(this).apply {
+            var prevSinging = false
             onStateChanged = {
                 runOnUiThread {
+                    val nowSinging = hasAnySingingBird()
+                    val newlyStarted = nowSinging && !prevSinging
+                    prevSinging = nowSinging
                     if (editAlarmModal.visibility == View.VISIBLE) {
                         editAlarmModal.refreshAudioIndicators()
                     }
                     if (infoCardsModal.visibility == View.VISIBLE) {
                         infoCardsModal.refreshPlayButtons()
+                        aboutBirdsView.onBirdSongPreviewStateChanged(nowSinging, newlyStarted)
+                    } else {
+                        aboutBirdsView.onBirdSongPreviewStateChanged(false, false)
                     }
                 }
             }

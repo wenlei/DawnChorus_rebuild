@@ -52,6 +52,8 @@ class EditAlarmModalView(
 
     private val treeScrollView: ScrollView
     private val treeCanvas: FrameLayout
+    private val petalOverlay: SongPetalDriftOverlayView
+    private var wasAnyBirdSinging = false
     private var lastTreeW = 0
     private var lastTreeH = 0
     private var bottomInsetPx = 0
@@ -133,6 +135,9 @@ class EditAlarmModalView(
         treeCanvas = FrameLayout(context)
         treeScrollView.addView(treeCanvas, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         bodyFrame.addView(treeScrollView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        petalOverlay = SongPetalDriftOverlayView(context)
+        bodyFrame.addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         headerWrapper = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -692,6 +697,12 @@ class EditAlarmModalView(
     fun refreshAudioIndicators() {
         refreshHeaderUi()
         refreshBirdTreeVisuals()
+        val singing = soundManager.hasAnySingingBird()
+        if (singing && !wasAnyBirdSinging) {
+            petalOverlay.triggerGentleBurst(if (soundManager.isSamplingChorus) 2 else 1)
+        }
+        petalOverlay.setContinuousSinging(soundManager.isSamplingChorus && singing)
+        wasAnyBirdSinging = singing
     }
 
     private fun hideKeyboard() {

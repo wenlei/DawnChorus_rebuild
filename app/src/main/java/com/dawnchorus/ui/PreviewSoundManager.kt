@@ -25,6 +25,8 @@ class PreviewSoundManager(private val context: Context) {
 
     fun isBirdSinging(uuid: String): Boolean = activePlayers.containsKey(uuid)
 
+    fun hasAnySingingBird(): Boolean = activePlayers.isNotEmpty()
+
     fun isBirdAudibleHalo(uuid: String): Boolean = audibleUuids.contains(uuid)
 
     fun toggleSingleBird(bird: Bird, maxDurationMs: Long? = null) {
