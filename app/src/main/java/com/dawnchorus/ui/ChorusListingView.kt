@@ -43,7 +43,7 @@ class ChorusListingView(
             slot.layoutParams = lp
 
             if (bird != null) {
-                slot.background = UiStyle.circleBg(UiStyle.LIGHTGRAY, context)
+                slot.background = UiStyle.circleBg(UiStyle.trackInsetColor(context), context)
                 slot.clipToOutline = true
                 slot.outlineProvider = object : ViewOutlineProvider() {
                     override fun getOutline(view: View, outline: Outline) {
@@ -69,7 +69,7 @@ class ChorusListingView(
                         fillColor = Color.TRANSPARENT,
                         context = context,
                         strokeWidthDp = 2f,
-                        strokeColor = UiStyle.LIGHTGRAY,
+                        strokeColor = UiStyle.trackInsetColor(context),
                         dashed = true
                     )
                 } else {

@@ -35,12 +35,13 @@ class SettingsModalView(
 
     private val bgIv: ImageView
     private val navBar: FrameLayout
+    private val navHairline: View
     private val navTitleTv: TextView
     private val scrollView: ScrollView
     private val contentCol: LinearLayout
 
     init {
-        setBackgroundColor(UiStyle.OFFWHITE)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
         isClickable = true
 
         bgIv = ImageView(context).apply {
@@ -60,7 +61,7 @@ class SettingsModalView(
         }
 
         navBar = FrameLayout(context).apply {
-            setBackgroundColor(UiStyle.OFFWHITE)
+            setBackgroundColor(UiStyle.headerPaperColor(context))
         }
         val closeWrap = FrameLayout(context).apply {
             setPadding(UiStyle.dp(context, 18f), 0, UiStyle.dp(context, 18f), 0)
@@ -83,8 +84,9 @@ class SettingsModalView(
         navBar.addView(navTitleTv, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT, Gravity.CENTER))
 
         rootCol.addView(navBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 54f)))
+        navHairline = View(context).apply { setBackgroundColor(UiStyle.hairlineColor(context)) }
         rootCol.addView(
-            View(context).apply { setBackgroundColor(UiStyle.YELLOW) },
+            navHairline,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 1.5f))
         )
 
@@ -122,6 +124,9 @@ class SettingsModalView(
 
     fun rebuildContent() {
         val isInk = AppSettings.isInkBranchTheme(context)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
+        navBar.setBackgroundColor(UiStyle.headerPaperColor(context))
+        navHairline.setBackgroundColor(UiStyle.hairlineColor(context))
         bgIv.scaleType = if (isInk) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_XY
         bgIv.alpha = if (isInk) 0.78f else 0.75f
         bgIv.setImageResource(
@@ -239,7 +244,7 @@ class SettingsModalView(
         val autoOn = AppSettings.isAutoUpdateEnabled(context)
         val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE_TRANSPARENT, 4f, context, 1f, UiStyle.LIGHTGRAY)
+            background = UiStyle.roundedBg(UiStyle.birdPillColor(context), 4f, context, 1f, UiStyle.trackInsetColor(context))
             val pad = UiStyle.dp(context, 14f)
             setPadding(pad, pad, pad, pad)
         }
@@ -254,7 +259,7 @@ class SettingsModalView(
 
         val pillTrack = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
-            background = UiStyle.roundedBg(UiStyle.LIGHTGRAY, 4f, context)
+            background = UiStyle.roundedBg(UiStyle.trackInsetColor(context), 4f, context)
             val p = UiStyle.dp(context, 4f)
             setPadding(p, p, p, p)
         }
@@ -378,7 +383,7 @@ class SettingsModalView(
     ) {
         val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE_TRANSPARENT, 4f, context, 1f, UiStyle.LIGHTGRAY)
+            background = UiStyle.roundedBg(UiStyle.birdPillColor(context), 4f, context, 1f, UiStyle.trackInsetColor(context))
             val pad = UiStyle.dp(context, 14f)
             setPadding(pad, pad, pad, pad)
         }
@@ -393,7 +398,7 @@ class SettingsModalView(
 
         val pillTrack = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
-            background = UiStyle.roundedBg(UiStyle.LIGHTGRAY, 4f, context)
+            background = UiStyle.roundedBg(UiStyle.trackInsetColor(context), 4f, context)
             val p = UiStyle.dp(context, 4f)
             setPadding(p, p, p, p)
         }
@@ -433,7 +438,7 @@ class SettingsModalView(
     private fun addPermissionsSection() {
         val card = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE_TRANSPARENT, 4f, context, 1f, UiStyle.LIGHTGRAY)
+            background = UiStyle.roundedBg(UiStyle.birdPillColor(context), 4f, context, 1f, UiStyle.trackInsetColor(context))
             val pad = UiStyle.dp(context, 14f)
             setPadding(pad, pad, pad, pad)
         }
@@ -512,7 +517,7 @@ class SettingsModalView(
             card.addView(row)
             if (idx < rows.lastIndex) {
                 card.addView(
-                    View(context).apply { setBackgroundColor(UiStyle.LIGHTGRAY) },
+                    View(context).apply { setBackgroundColor(UiStyle.trackInsetColor(context)) },
                     LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 1f))
                 )
             }

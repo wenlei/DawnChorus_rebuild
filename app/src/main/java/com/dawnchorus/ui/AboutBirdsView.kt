@@ -36,7 +36,7 @@ class AboutBirdsView(
     private val plumViews = mutableListOf<InteractivePlumBlossomView>()
 
     init {
-        setBackgroundColor(UiStyle.OFFWHITE)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
 
         scrollView = ScrollView(context).apply {
             isVerticalScrollBarEnabled = false
@@ -147,6 +147,7 @@ class AboutBirdsView(
         treeCanvas.layoutParams = LayoutParams(w, totalHeight)
 
         val isInk = AppSettings.isInkBranchTheme(context)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
         leftOverlay.alpha = if (isInk) 0.0f else 1.0f
         rightOverlay.alpha = if (isInk) 0.0f else 1.0f
         val bottomBranchDrawable = AppSettings.themedDrawableName(context, "ui_branches_bottom")
@@ -237,7 +238,7 @@ class AboutBirdsView(
             )
 
             val labelBox = FrameLayout(context).apply {
-                background = UiStyle.roundedBg(UiStyle.OFFWHITE_TRANSPARENT, 3f, context)
+                background = UiStyle.roundedBg(UiStyle.birdPillColor(context), 3f, context)
                 contentDescription = "${bird.displayName(context)}. Tap for more info."
                 setOnClickListener { onBirdSelected(bird, index) }
             }
@@ -356,7 +357,13 @@ class AboutBirdsView(
             val urlBtn = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                background = UiStyle.roundedBg(UiStyle.OFFWHITE, 3f, context, 1f, UiStyle.LIGHTGRAY)
+                background = UiStyle.roundedBg(
+                    UiStyle.headerPaperColor(context),
+                    3f,
+                    context,
+                    1f,
+                    UiStyle.trackInsetColor(context)
+                )
                 val pad = UiStyle.dp(context, 10f)
                 setPadding(pad, pad, pad, pad)
             }

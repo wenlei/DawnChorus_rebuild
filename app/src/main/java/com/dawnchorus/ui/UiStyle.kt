@@ -10,6 +10,7 @@ import android.graphics.drawable.GradientDrawable
 import android.util.LruCache
 import android.util.TypedValue
 import android.view.View
+import com.dawnchorus.settings.AppSettings
 
 object UiStyle {
     // Exact original Dawn Chorus palette (converted from CSS #RRGGBBAA to Android 0xAARRGGBB)
@@ -24,6 +25,44 @@ object UiStyle {
     const val YELLOW = 0xFFFFF4DA.toInt()
     const val OFFWHITE = 0xFFFEFCF6.toInt()
     const val OFFWHITE_TRANSPARENT = 0xAAFEFCF6.toInt()
+
+    // Song Court Wintersweet ("宋院腊梅") unified Xuan-paper palette — 方案 B · 熟宣同韵 (locked to H = 41.2°)
+    const val INK_HEADER_PAPER = 0xFFF4ECDA.toInt()            // H=41.2°, S=10.7%, V=95.7% (config area, top nav bar, card paper)
+    const val INK_SCROLL_GROUND = 0xFFEFE6D2.toInt()           // H=41.2°, S=12.1%, V=93.7% (lower scroll Xuan-paper base)
+    const val INK_ELEVATED_CIRCLE = 0xFFF9F4E8.toInt()         // H=41.2°, S=6.8%,  V=97.6% (tactile raised circular play buttons)
+    const val INK_TRACK_INSET = 0xFFE6DBC3.toInt()             // H=41.2°, S=15.2%, V=90.2% (recessed switch tracks & card borders)
+    const val INK_HAIRLINE = 0xFFDDD2BA.toInt()                // H=41.2°, S=15.8%, V=86.7% (1dp album mounting hairline divider)
+    const val INK_TAB_INDICATOR = 0xFFD6C295.toInt()           // H=41.5°, S=30.3%, V=83.9% (warm Song beeswax-gold active tab bar)
+    const val INK_BIRD_PILL = 0xCCF5EEE0.toInt()               // H=41.2°, S=8.6%,  V=96.1% @ 80% alpha (branch name slip 签条)
+    const val INK_BIRD_PILL_SELECTED = 0xF2F7EED6.toInt()      // H=42.8°, S=13.3%, V=96.9% @ 95% alpha (selected chorus bird slip)
+    const val INK_MODAL_VEIL = 0xCCF2E9D5.toInt()              // H=41.2° translucent Xuan-paper veil behind info cards
+
+    fun headerPaperColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_HEADER_PAPER else OFFWHITE
+
+    fun scrollGroundColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_SCROLL_GROUND else OFFWHITE
+
+    fun elevatedCircleColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_ELEVATED_CIRCLE else OFFWHITE
+
+    fun trackInsetColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_TRACK_INSET else LIGHTGRAY
+
+    fun hairlineColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_HAIRLINE else YELLOW
+
+    fun tabIndicatorColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_TAB_INDICATOR else YELLOW
+
+    fun birdPillColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_BIRD_PILL else OFFWHITE_TRANSPARENT
+
+    fun birdPillSelectedColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_BIRD_PILL_SELECTED else 0xE8FFF6DC.toInt()
+
+    fun modalVeilColor(context: Context): Int =
+        if (AppSettings.isInkBranchTheme(context)) INK_MODAL_VEIL else OFFWHITE_TRANSPARENT
 
     private var regularTf: Typeface? = null
     private var lightTf: Typeface? = null

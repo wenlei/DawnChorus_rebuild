@@ -69,7 +69,7 @@ class AlarmRingingView(
     }
 
     init {
-        setBackgroundColor(UiStyle.OFFWHITE)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
         isClickable = true
 
         bgIv = ImageView(context).apply {
@@ -208,6 +208,7 @@ class AlarmRingingView(
 
     fun refreshTheme() {
         val isInk = AppSettings.isInkBranchTheme(context)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
         bgIv.setImageResource(
             UiStyle.drawableId(
                 context,

@@ -36,8 +36,11 @@ class EditAlarmModalView(
     private var isNewAlarm: Boolean = true
 
     private val navBar: FrameLayout
+    private val navHairline: View
     private val deleteBtn: TextView
     private val headerWrapper: LinearLayout
+    private val repeatTrack: FrameLayout
+    private val bottomEdgeIv: ImageView
     private val timeTextView: TextView
     private val labelInput: EditText
     private val repeatToggleBtn: TextView
@@ -73,7 +76,7 @@ class EditAlarmModalView(
     private val birdSlots = mutableListOf<BirdEditorSlot>()
 
     init {
-        setBackgroundColor(UiStyle.OFFWHITE)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
         isClickable = true
 
         val rootColumn = LinearLayout(context).apply {
@@ -81,7 +84,7 @@ class EditAlarmModalView(
         }
 
         navBar = FrameLayout(context).apply {
-            setBackgroundColor(UiStyle.OFFWHITE)
+            setBackgroundColor(UiStyle.headerPaperColor(context))
         }
         val cancelWrap = FrameLayout(context).apply {
             setPadding(UiStyle.dp(context, 18f), 0, UiStyle.dp(context, 18f), 0)
@@ -123,8 +126,9 @@ class EditAlarmModalView(
         navBar.addView(deleteBtn, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT, Gravity.END))
         rootColumn.addView(navBar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 52f)))
 
+        navHairline = View(context).apply { setBackgroundColor(UiStyle.hairlineColor(context)) }
         rootColumn.addView(
-            View(context).apply { setBackgroundColor(UiStyle.YELLOW) },
+            navHairline,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(context, 1f))
         )
 
@@ -157,7 +161,7 @@ class EditAlarmModalView(
 
         headerWrapper = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(UiStyle.OFFWHITE)
+            setBackgroundColor(UiStyle.headerPaperColor(context))
             val sidePad = UiStyle.dp(context, 32f)
             setPadding(sidePad, UiStyle.dp(context, 6f), sidePad, UiStyle.dp(context, 14f))
         }
@@ -230,8 +234,8 @@ class EditAlarmModalView(
             }
         )
 
-        val repeatTrack = FrameLayout(context).apply {
-            background = UiStyle.roundedBg(UiStyle.LIGHTGRAY, 3f, context)
+        repeatTrack = FrameLayout(context).apply {
+            background = UiStyle.roundedBg(UiStyle.trackInsetColor(context), 3f, context)
             setOnClickListener {
                 hideKeyboard()
                 val nextRepeats = !draft.repeats
@@ -313,7 +317,7 @@ class EditAlarmModalView(
             gravity = Gravity.CENTER_VERTICAL
         }
         sampleBtnCircle = FrameLayout(context).apply {
-            background = UiStyle.circleBg(UiStyle.OFFWHITE, context)
+            background = UiStyle.circleBg(UiStyle.elevatedCircleColor(context), context)
             elevation = UiStyle.dpF(context, 2f)
             setOnClickListener {
                 hideKeyboard()
@@ -365,9 +369,14 @@ class EditAlarmModalView(
             orientation = LinearLayout.VERTICAL
         }
         headerColumnWithEdge.addView(headerWrapper)
-        val bottomEdgeIv = ImageView(context).apply {
+        bottomEdgeIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            setImageResource(UiStyle.drawableId(context, "ui_edit_alarm_bottom"))
+            setImageResource(
+                UiStyle.drawableId(
+                    context,
+                    AppSettings.themedDrawableName(context, "ui_edit_alarm_bottom")
+                )
+            )
         }
         headerColumnWithEdge.addView(
             bottomEdgeIv,
@@ -450,6 +459,17 @@ class EditAlarmModalView(
     }
 
     fun refreshLocalization() {
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
+        navBar.setBackgroundColor(UiStyle.headerPaperColor(context))
+        navHairline.setBackgroundColor(UiStyle.hairlineColor(context))
+        headerWrapper.setBackgroundColor(UiStyle.headerPaperColor(context))
+        repeatTrack.background = UiStyle.roundedBg(UiStyle.trackInsetColor(context), 3f, context)
+        bottomEdgeIv.setImageResource(
+            UiStyle.drawableId(
+                context,
+                AppSettings.themedDrawableName(context, "ui_edit_alarm_bottom")
+            )
+        )
         deleteBtn.text = AppStrings.delete(context)
         labelInput.hint = AppStrings.alarmLabelHint(context)
         val dayLabels = AppStrings.dayShortLabels(context)
@@ -612,7 +632,7 @@ class EditAlarmModalView(
                 val r24 = UiStyle.dpF(context, 24f)
                 val r3 = UiStyle.dpF(context, 3f)
                 cornerRadii = floatArrayOf(r24, r24, r3, r3, r3, r3, r24, r24)
-                setColor(UiStyle.OFFWHITE_TRANSPARENT)
+                setColor(UiStyle.birdPillColor(context))
             }
             val pillRow = LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -708,7 +728,7 @@ class EditAlarmModalView(
         sampleBtnCircle.alpha = if (hasChorus) 1.0f else 0.30f
         sampleBtnCircle.isEnabled = hasChorus
         sampleBtnCircle.background = UiStyle.circleBg(
-            if (soundManager.isSamplingChorus) UiStyle.OFFBLACK else UiStyle.OFFWHITE,
+            if (soundManager.isSamplingChorus) UiStyle.OFFBLACK else UiStyle.elevatedCircleColor(context),
             context
         )
         sampleBtnIcon.setImageResource(
@@ -745,10 +765,10 @@ class EditAlarmModalView(
                 shape = GradientDrawable.RECTANGLE
                 cornerRadii = floatArrayOf(r24, r24, r3, r3, r3, r3, r24, r24)
                 if (selected) {
-                    setColor(0xE8FFF6DC.toInt())
+                    setColor(UiStyle.birdPillSelectedColor(context))
                     setStroke(strokePx, UiStyle.GREEN)
                 } else {
-                    setColor(UiStyle.OFFWHITE_TRANSPARENT)
+                    setColor(UiStyle.birdPillColor(context))
                 }
             }
             slot.pillRow.background = pillBg
@@ -762,7 +782,7 @@ class EditAlarmModalView(
 
             val singleSinging = !soundManager.isSamplingChorus && soundManager.isBirdSinging(slot.bird.uuid)
             slot.playCircle.background = UiStyle.circleBg(
-                if (singleSinging) UiStyle.OFFBLACK else UiStyle.OFFWHITE,
+                if (singleSinging) UiStyle.OFFBLACK else UiStyle.elevatedCircleColor(context),
                 context
             )
             slot.playIcon.setImageResource(

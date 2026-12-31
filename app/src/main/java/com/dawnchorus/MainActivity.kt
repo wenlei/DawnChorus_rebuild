@@ -58,10 +58,12 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private lateinit var previewSoundManager: PreviewSoundManager
 
+    private lateinit var rootFrame: FrameLayout
     private lateinit var tabBarWrapper: FrameLayout
     private lateinit var tabAlarmsTv: TextView
     private lateinit var tabBirdsTv: TextView
     private lateinit var tabIndicator: View
+    private lateinit var tabBottomHairline: View
     private lateinit var mainPager: ViewPager
 
     private lateinit var alarmListView: AlarmListView
@@ -262,8 +264,9 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
     private fun buildRootUi(): FrameLayout {
         val root = FrameLayout(this).apply {
-            setBackgroundColor(UiStyle.OFFWHITE)
+            setBackgroundColor(UiStyle.headerPaperColor(this@MainActivity))
         }
+        rootFrame = root
 
         val mainColumn = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -271,7 +274,7 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
 
         // 1. Top TabBar ("Alarms" | "Birds" + Settings Gear button on top-right)
         tabBarWrapper = FrameLayout(this).apply {
-            setBackgroundColor(UiStyle.OFFWHITE)
+            setBackgroundColor(UiStyle.headerPaperColor(this@MainActivity))
         }
         val tabsRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -325,13 +328,21 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         )
 
         val halfWidth = resources.displayMetrics.widthPixels / 2
+        tabBottomHairline = View(this).apply {
+            setBackgroundColor(UiStyle.hairlineColor(this@MainActivity))
+        }
+        tabBarWrapper.addView(
+            tabBottomHairline,
+            FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(this, 1f), Gravity.BOTTOM)
+        )
         tabIndicator = View(this).apply {
-            setBackgroundColor(UiStyle.YELLOW)
+            setBackgroundColor(UiStyle.tabIndicatorColor(this@MainActivity))
         }
         tabBarWrapper.addView(
             tabIndicator,
-            FrameLayout.LayoutParams(halfWidth, UiStyle.dp(this, 5f), Gravity.BOTTOM or Gravity.START)
+            FrameLayout.LayoutParams(halfWidth, UiStyle.dp(this, 4f), Gravity.BOTTOM or Gravity.START)
         )
+        syncWindowBarColors()
         mainColumn.addView(
             tabBarWrapper,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, UiStyle.dp(this, 60f))
@@ -524,7 +535,24 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
         }
     }
 
+    @Suppress("DEPRECATION")
+    private fun syncWindowBarColors() {
+        val barColor = UiStyle.headerPaperColor(this)
+        window.statusBarColor = android.graphics.Color.TRANSPARENT
+        window.navigationBarColor = barColor
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = true
+            isAppearanceLightNavigationBars = true
+        }
+    }
+
     private fun refreshAllLocalizedUi() {
+        val headerColor = UiStyle.headerPaperColor(this)
+        rootFrame.setBackgroundColor(headerColor)
+        tabBarWrapper.setBackgroundColor(headerColor)
+        tabBottomHairline.setBackgroundColor(UiStyle.hairlineColor(this))
+        tabIndicator.setBackgroundColor(UiStyle.tabIndicatorColor(this))
+        syncWindowBarColors()
         tabAlarmsTv.text = AppStrings.tabAlarms(this)
         tabBirdsTv.text = AppStrings.tabBirds(this)
         aboutBirdsView.refreshLocalization()

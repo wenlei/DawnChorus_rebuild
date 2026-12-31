@@ -35,7 +35,7 @@ class InfoCardsModalView(
     private val playButtonUpdaters = HashMap<String, () -> Unit>()
 
     init {
-        setBackgroundColor(UiStyle.OFFWHITE_TRANSPARENT)
+        setBackgroundColor(UiStyle.modalVeilColor(context))
         isClickable = true
 
         viewPager = ViewPager(context).apply {
@@ -84,6 +84,7 @@ class InfoCardsModalView(
     }
 
     fun refreshLocalization() {
+        setBackgroundColor(UiStyle.modalVeilColor(context))
         if (viewPager.adapter != null) {
             val cur = viewPager.currentItem
             playButtonUpdaters.clear()
@@ -93,6 +94,7 @@ class InfoCardsModalView(
     }
 
     fun openAt(birdIndex: Int) {
+        setBackgroundColor(UiStyle.modalVeilColor(context))
         playButtonUpdaters.clear()
         viewPager.adapter = BirdCardsPagerAdapter()
         viewPager.setCurrentItem(birdIndex.coerceIn(0, BirdCatalog.birds.lastIndex), false)
@@ -174,7 +176,7 @@ class InfoCardsModalView(
 
     private fun buildBirdSide(bird: Bird, cardWidth: Int, onFlip: () -> Unit): FrameLayout {
         val card = FrameLayout(context).apply {
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE, 3f, context)
+            background = UiStyle.roundedBg(UiStyle.headerPaperColor(context), 3f, context)
             elevation = UiStyle.dpF(context, 3f)
         }
 
@@ -220,7 +222,10 @@ class InfoCardsModalView(
 
         fun syncPlayUi() {
             val singing = soundManager.isBirdSinging(bird.uuid)
-            playCircle.background = UiStyle.circleBg(if (singing) UiStyle.OFFBLACK else UiStyle.OFFWHITE, context)
+            playCircle.background = UiStyle.circleBg(
+                if (singing) UiStyle.OFFBLACK else UiStyle.elevatedCircleColor(context),
+                context
+            )
             playIcon.setImageResource(
                 UiStyle.drawableId(context, if (singing) "ui_stop_button" else "ui_play_button")
             )
@@ -282,7 +287,13 @@ class InfoCardsModalView(
         val flipBtn = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE, 3f, context, 1f, UiStyle.LIGHTGRAY)
+            background = UiStyle.roundedBg(
+                UiStyle.elevatedCircleColor(context),
+                3f,
+                context,
+                1f,
+                UiStyle.trackInsetColor(context)
+            )
             val pad = UiStyle.dp(context, 10f)
             setPadding(pad, pad, pad, pad)
             setOnClickListener { onFlip() }
@@ -318,7 +329,12 @@ class InfoCardsModalView(
 
         val cardBottom = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            setImageResource(UiStyle.drawableId(context, "ui_card_bottom"))
+            setImageResource(
+                UiStyle.drawableId(
+                    context,
+                    AppSettings.themedDrawableName(context, "ui_card_bottom")
+                )
+            )
         }
         card.addView(
             cardBottom,
@@ -329,7 +345,7 @@ class InfoCardsModalView(
 
     private fun buildOrgSide(bird: Bird, cardWidth: Int, onFlipBack: () -> Unit): FrameLayout {
         val card = FrameLayout(context).apply {
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE, 3f, context)
+            background = UiStyle.roundedBg(UiStyle.headerPaperColor(context), 3f, context)
             elevation = UiStyle.dpF(context, 3f)
         }
 
@@ -386,7 +402,13 @@ class InfoCardsModalView(
         val backBtn = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            background = UiStyle.roundedBg(UiStyle.OFFWHITE, 3f, context, 1f, UiStyle.LIGHTGRAY)
+            background = UiStyle.roundedBg(
+                UiStyle.elevatedCircleColor(context),
+                3f,
+                context,
+                1f,
+                UiStyle.trackInsetColor(context)
+            )
             val pad = UiStyle.dp(context, 10f)
             setPadding(pad, pad, pad, pad)
             setOnClickListener { onFlipBack() }
@@ -423,7 +445,12 @@ class InfoCardsModalView(
 
         val cardBottom = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
-            setImageResource(UiStyle.drawableId(context, "ui_card_bottom"))
+            setImageResource(
+                UiStyle.drawableId(
+                    context,
+                    AppSettings.themedDrawableName(context, "ui_card_bottom")
+                )
+            )
         }
         card.addView(
             cardBottom,

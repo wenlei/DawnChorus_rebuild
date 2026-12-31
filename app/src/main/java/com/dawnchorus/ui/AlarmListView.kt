@@ -34,7 +34,7 @@ class AlarmListView(
     private val permissionText: TextView
 
     init {
-        setBackgroundColor(UiStyle.OFFWHITE)
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
 
         bgImage = ImageView(context).apply {
             scaleType = ImageView.ScaleType.FIT_XY
@@ -135,6 +135,7 @@ class AlarmListView(
     }
 
     fun bind(alarms: List<AlarmItem>) {
+        setBackgroundColor(UiStyle.scrollGroundColor(context))
         val isInk = AppSettings.isInkBranchTheme(context)
         bgImage.scaleType = if (isInk) ImageView.ScaleType.CENTER_CROP else ImageView.ScaleType.FIT_XY
         bgImage.setImageResource(
@@ -244,7 +245,7 @@ class AlarmListView(
             val boxW = UiStyle.dp(context, 50f)
             val boxH = UiStyle.dp(context, 56f)
             layoutParams = LayoutParams(boxW, boxH, Gravity.CENTER_HORIZONTAL)
-            background = UiStyle.roundedBg(UiStyle.LIGHTGRAY, 3f, context)
+            background = UiStyle.roundedBg(UiStyle.trackInsetColor(context), 3f, context)
             setOnClickListener { onToggleAlarm(alarm, !alarm.on) }
         }
 
