@@ -4,6 +4,8 @@ import android.content.Context
 
 object AppStrings {
 
+    fun appDisplayName(ctx: Context) = if (AppSettings.isChinese(ctx)) "闻啼鸟" else "Dawn Chorus"
+
     fun tabAlarms(ctx: Context) = if (AppSettings.isChinese(ctx)) "闹钟" else "Alarms"
     fun tabBirds(ctx: Context) = if (AppSettings.isChinese(ctx)) "鸟类" else "Birds"
     fun createAnAlarm(ctx: Context) = if (AppSettings.isChinese(ctx)) "创建闹钟" else "CREATE AN ALARM"
@@ -91,7 +93,7 @@ object AppStrings {
     fun missedAlarmTitle(ctx: Context): String =
         if (AppSettings.isChinese(ctx)) "错过了闹钟提醒" else "You missed an alarm!"
     fun missedAlarmBody(ctx: Context): String =
-        if (AppSettings.isChinese(ctx)) "点击打开 Dawn Chorus 查看" else "Tap to open Dawn Chorus."
+        if (AppSettings.isChinese(ctx)) "点击打开“闻啼鸟”查看" else "Tap to open Dawn Chorus."
 
     fun moreAboutGroup(ctx: Context, group: String): String {
         if (!AppSettings.isChinese(ctx)) {
@@ -281,7 +283,7 @@ object AppStrings {
         if (AppSettings.isChinese(ctx)) "稍后" else "Later"
 
     fun updateDownloadingTitle(ctx: Context, ver: String) =
-        if (AppSettings.isChinese(ctx)) "正在下载 Dawn Chorus v$ver…" else "Downloading Dawn Chorus v$ver…"
+        if (AppSettings.isChinese(ctx)) "正在下载 闻啼鸟 v$ver…" else "Downloading Dawn Chorus v$ver…"
 
     fun updateDownloadFailed(ctx: Context, err: String) =
         if (AppSettings.isChinese(ctx)) "下载更新包失败：$err" else "Download failed: $err"
@@ -290,6 +292,6 @@ object AppStrings {
         if (AppSettings.isChinese(ctx)) "允许安装应用更新" else "Allow App Update Installation"
 
     fun installPermMessage(ctx: Context) =
-        if (AppSettings.isChinese(ctx)) "新版本安装包已下载完成，请在接下来的设置页面允许 Dawn Chorus 安装应用更新，返回后将自动调起安装。"
+        if (AppSettings.isChinese(ctx)) "新版本安装包已下载完成，请在接下来的设置页面允许“闻啼鸟”安装应用更新，返回后将自动调起安装。"
         else "The update APK is downloaded. Please allow Dawn Chorus to install unknown apps on the next screen to complete the upgrade."
 }

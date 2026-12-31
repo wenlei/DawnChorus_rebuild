@@ -10,6 +10,7 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import com.dawnchorus.MainActivity
 import com.dawnchorus.R
+import com.dawnchorus.settings.AppSettings
 import com.dawnchorus.settings.AppStrings
 
 class RebootReceiver : BroadcastReceiver() {
@@ -80,7 +81,7 @@ class RebootReceiver : BroadcastReceiver() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val channel = NotificationChannel(
                     MISSED_CHANNEL_ID,
-                    "Missed Alarms",
+                    if (AppSettings.isChinese(context)) "错过的闹钟提醒" else "Missed Alarms",
                     NotificationManager.IMPORTANCE_DEFAULT
                 )
                 nm.createNotificationChannel(channel)

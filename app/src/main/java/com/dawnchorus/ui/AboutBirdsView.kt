@@ -390,7 +390,7 @@ class AboutBirdsView(
 
         // Subtle plain version caption at the very bottom (no box, no auto-update controls)
         creditsBox.addView(TextView(context).apply {
-            text = "Dawn Chorus v${BuildConfig.VERSION_NAME}"
+            text = "${AppStrings.appDisplayName(context)} v${BuildConfig.VERSION_NAME}"
             typeface = UiStyle.serifLight(context)
             setTextColor(UiStyle.GRAY)
             textSize = 13.5f

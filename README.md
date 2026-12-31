@@ -1,4 +1,4 @@
-# Dawn Chorus (Modern Android Rebuild)
+# 闻啼鸟 · Dawn Chorus (Modern Android Rebuild)
 
 ![Dawn Chorus Overview](./appOverview.png)
 

@@ -444,7 +444,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
                 ALARM_CHANNEL_ID,
-                "Dawn Chorus Wake-Up Alarm",
+                if (AppSettings.isChinese(this)) "闻啼鸟晨鸣闹钟" else "Dawn Chorus Wake-Up Alarm",
                 NotificationManager.IMPORTANCE_HIGH
             ).apply {
                 description = "Full-screen bird chorus wake-up alarm"
@@ -495,7 +495,7 @@ class AlarmPlaybackService : Service(), SensorEventListener {
 
         val notif = NotificationCompat.Builder(this, ALARM_CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_alarm)
-            .setContentTitle("Dawn Chorus")
+            .setContentTitle(AppStrings.appDisplayName(this))
             .setContentText(subtitle)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
