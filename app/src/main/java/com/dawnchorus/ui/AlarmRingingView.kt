@@ -7,6 +7,7 @@ import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
@@ -46,6 +47,7 @@ class AlarmRingingView(
     private var currentAlarm: AlarmItem? = null
     private var previousSnoozedState: Boolean = false
     private var bottomInsetPx: Int = 0
+    private val plumViews = mutableListOf<InteractivePlumBlossomView>()
 
     private class PerchedBirdHolder(
         val bird: Bird,
@@ -87,7 +89,9 @@ class AlarmRingingView(
         petalOverlay = SongPetalDriftOverlayView(
             context,
             SongPetalDriftOverlayView.ALARM_RINGING_ANCHORS
-        )
+        ).apply {
+            setHostActive(false)
+        }
         addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         bottomInfoColumn = LinearLayout(context).apply {
@@ -195,17 +199,28 @@ class AlarmRingingView(
         (bottomInfoColumn.layoutParams as LayoutParams).bottomMargin = UiStyle.dp(context, 106f) + insetPx
     }
 
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (AppSettings.isInkBranchTheme(context)) {
+            petalOverlay.observeTouchEvent(ev)
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     fun refreshTheme() {
+        val isInk = AppSettings.isInkBranchTheme(context)
         bgIv.setImageResource(
             UiStyle.drawableId(
                 context,
                 AppSettings.themedDrawableName(context, "ui_alarm_background")
             )
         )
-        if (!AppSettings.isInkBranchTheme(context)) {
+        if (!isInk) {
             petalOverlay.clearImmediately()
         } else if (visibility == View.VISIBLE && currentAlarm?.snoozed == false) {
             petalOverlay.setContinuousSinging(true)
+        }
+        if (visibility == View.VISIBLE && currentAlarm != null && (isInk != plumViews.isNotEmpty())) {
+            post { rebuildPerchedBirds() }
         }
     }
 
@@ -221,6 +236,7 @@ class AlarmRingingView(
             clockHandler.removeCallbacks(clockTicker)
             clockHandler.post(clockTicker)
         }
+        petalOverlay.setHostActive(true)
 
         updateLiveClockText()
 
@@ -257,9 +273,11 @@ class AlarmRingingView(
 
     fun hideAlarm() {
         clockHandler.removeCallbacks(clockTicker)
+        petalOverlay.setHostActive(false)
         petalOverlay.clearImmediately()
         perchedHolders.forEach { it.zzzAnimator?.cancel() }
         perchedHolders.clear()
+        plumViews.clear()
         birdsLayer.removeAllViews()
         currentAlarm = null
         previousSnoozedState = false
@@ -281,7 +299,29 @@ class AlarmRingingView(
 
         perchedHolders.forEach { it.zzzAnimator?.cancel() }
         perchedHolders.clear()
+        plumViews.clear()
         birdsLayer.removeAllViews()
+
+        if (AppSettings.isInkBranchTheme(context)) {
+            for (spec in InteractivePlumNodes.ALARM_SPECS) {
+                val plumView = InteractivePlumBlossomView(
+                    context = context,
+                    spec = spec,
+                    branchAlpha = 1.0f
+                ) { sx, sy, count, whole, pollen, vx ->
+                    petalOverlay.spawnBurstFromScreenPoint(sx, sy, count, whole, pollen, vx)
+                }
+                birdsLayer.addView(
+                    plumView,
+                    LayoutParams(plumView.sizePx, plumView.sizePx).apply {
+                        leftMargin = plumView.computeLeftMargin(w)
+                        topMargin = plumView.computeTopMargin(0, h)
+                    }
+                )
+                plumViews.add(plumView)
+            }
+        }
+        petalOverlay.bindBlossoms(plumViews)
 
         val haloSizePx = UiStyle.dp(context, 45f)
 
@@ -360,6 +400,9 @@ class AlarmRingingView(
         }
 
         syncBirdStates(triggerShake = false)
+        if (!alarm.snoozed && AppSettings.isInkBranchTheme(context)) {
+            petalOverlay.triggerGentleBurst(4)
+        }
     }
 
     fun syncBirdStates(triggerShake: Boolean = false) {

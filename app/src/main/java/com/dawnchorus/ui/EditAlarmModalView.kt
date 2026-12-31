@@ -9,6 +9,7 @@ import android.graphics.drawable.GradientDrawable
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -57,6 +58,8 @@ class EditAlarmModalView(
     private var lastTreeW = 0
     private var lastTreeH = 0
     private var bottomInsetPx = 0
+    private var lastScrollY = 0
+    private val plumViews = mutableListOf<InteractivePlumBlossomView>()
 
     private class BirdEditorSlot(
         val bird: Bird,
@@ -136,8 +139,19 @@ class EditAlarmModalView(
         treeScrollView.addView(treeCanvas, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         bodyFrame.addView(treeScrollView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
-        petalOverlay = SongPetalDriftOverlayView(context)
+        petalOverlay = SongPetalDriftOverlayView(context).apply {
+            setHostActive(false)
+        }
         bodyFrame.addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        treeScrollView.viewTreeObserver.addOnScrollChangedListener {
+            val curY = treeScrollView.scrollY
+            val dy = curY - lastScrollY
+            lastScrollY = curY
+            if (dy != 0) {
+                petalOverlay.onScrollDelta(dy)
+            }
+        }
 
         headerWrapper = LinearLayout(context).apply {
             orientation = LinearLayout.VERTICAL
@@ -390,6 +404,9 @@ class EditAlarmModalView(
         )
 
         headerColumnWithEdge.addOnLayoutChangeListener { _, _, _, _, bottom, _, _, _, _ ->
+            if (bottom > 0) {
+                petalOverlay.topSafeInsetPx = bottom
+            }
             val targetTop = (bottom - (fabSize / 2) - UiStyle.dp(context, 6f)).coerceAtLeast(0)
             val lp = saveFabHolder.layoutParams as LayoutParams
             if (lp.topMargin != targetTop) {
@@ -412,9 +429,22 @@ class EditAlarmModalView(
         updateTreeTopPadding()
     }
 
+    override fun setVisibility(visibility: Int) {
+        super.setVisibility(visibility)
+        petalOverlay.setHostActive(visibility == View.VISIBLE)
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (AppSettings.isInkBranchTheme(context)) {
+            petalOverlay.observeTouchEvent(ev)
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     private fun updateTreeTopPadding() {
         val topPad = UiStyle.dp(context, if (draft.repeats) 265f else 220f)
         treeScrollView.setPadding(0, topPad, 0, UiStyle.dp(context, 40f) + bottomInsetPx)
+        petalOverlay.topSafeInsetPx = topPad
     }
 
     fun refreshLocalization() {
@@ -466,6 +496,7 @@ class EditAlarmModalView(
         lastTreeH = h
         treeCanvas.removeAllViews()
         birdSlots.clear()
+        plumViews.clear()
 
         val tileH = (w * 1334f / 750f).toInt()
         val isInk = AppSettings.isInkBranchTheme(context)
@@ -495,6 +526,31 @@ class EditAlarmModalView(
                 }
             )
         }
+
+        if (isInk) {
+            for (seg in 0 until branchSegments) {
+                val segTop = seg * tileH
+                val specs = InteractivePlumNodes.SECTION_SPECS[seg % InteractivePlumNodes.SECTION_SPECS.size]
+                for (spec in specs) {
+                    val plumView = InteractivePlumBlossomView(
+                        context = context,
+                        spec = spec,
+                        branchAlpha = 0.94f
+                    ) { sx, sy, count, whole, pollen, vx ->
+                        petalOverlay.spawnBurstFromScreenPoint(sx, sy, count, whole, pollen, vx)
+                    }
+                    treeCanvas.addView(
+                        plumView,
+                        LayoutParams(plumView.sizePx, plumView.sizePx).apply {
+                            leftMargin = plumView.computeLeftMargin(w)
+                            topMargin = plumView.computeTopMargin(segTop, tileH)
+                        }
+                    )
+                    plumViews.add(plumView)
+                }
+            }
+        }
+        petalOverlay.bindBlossoms(plumViews)
 
         val haloSizePx = UiStyle.dp(context, 50f)
         val labelWidthPx = UiStyle.dp(context, 165f)
@@ -699,9 +755,9 @@ class EditAlarmModalView(
         refreshBirdTreeVisuals()
         val singing = soundManager.hasAnySingingBird()
         if (singing && !wasAnyBirdSinging) {
-            petalOverlay.triggerGentleBurst(if (soundManager.isSamplingChorus) 2 else 1)
+            petalOverlay.triggerGentleBurst(if (soundManager.isSamplingChorus) 5 else 3)
         }
-        petalOverlay.setContinuousSinging(soundManager.isSamplingChorus && singing)
+        petalOverlay.setContinuousSinging(singing)
         wasAnyBirdSinging = singing
     }
 

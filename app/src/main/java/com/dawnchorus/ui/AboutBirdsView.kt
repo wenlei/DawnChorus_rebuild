@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.view.Gravity
+import android.view.MotionEvent
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -31,6 +32,8 @@ class AboutBirdsView(
     private var lastBuiltWidth = 0
     private var lastBuiltHeight = 0
     private var bottomInsetPx = 0
+    private var lastScrollY = 0
+    private val plumViews = mutableListOf<InteractivePlumBlossomView>()
 
     init {
         setBackgroundColor(UiStyle.OFFWHITE)
@@ -42,8 +45,19 @@ class AboutBirdsView(
         scrollView.addView(treeCanvas, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT))
         addView(scrollView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
-        petalOverlay = SongPetalDriftOverlayView(context)
+        petalOverlay = SongPetalDriftOverlayView(context).apply {
+            setHostActive(false)
+        }
         addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+
+        scrollView.viewTreeObserver.addOnScrollChangedListener {
+            val curY = scrollView.scrollY
+            val dy = curY - lastScrollY
+            lastScrollY = curY
+            if (dy != 0) {
+                petalOverlay.onScrollDelta(dy)
+            }
+        }
 
         val overlayWidth = UiStyle.dp(context, 35f)
         leftOverlay = ImageView(context).apply {
@@ -72,6 +86,17 @@ class AboutBirdsView(
         }
     }
 
+    fun setPageActive(active: Boolean) {
+        petalOverlay.setHostActive(active)
+    }
+
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (AppSettings.isInkBranchTheme(context)) {
+            petalOverlay.observeTouchEvent(ev)
+        }
+        return super.dispatchTouchEvent(ev)
+    }
+
     fun refreshLocalization() {
         if (!AppSettings.isInkBranchTheme(context)) {
             petalOverlay.clearImmediately()
@@ -79,11 +104,12 @@ class AboutBirdsView(
         if (width > 0 && height > 0) {
             rebuildCanvas(width, height)
         }
+        petalOverlay.syncLoopState()
     }
 
     fun onBirdSongPreviewStateChanged(isSinging: Boolean, newlyStarted: Boolean) {
         if (newlyStarted) {
-            petalOverlay.triggerGentleBurst(1)
+            petalOverlay.triggerGentleBurst(4)
         }
         petalOverlay.setContinuousSinging(isSinging)
     }
@@ -99,6 +125,7 @@ class AboutBirdsView(
         lastBuiltWidth = w
         lastBuiltHeight = h
         treeCanvas.removeAllViews()
+        plumViews.clear()
 
         val topOffset = -UiStyle.dp(context, 45f)
         // ui_branches.png & ui_branches_bottom.png are native 750x1334 (16:9).
@@ -151,6 +178,31 @@ class AboutBirdsView(
                 topMargin = (branchSegments * tileH) + topOffset
             }
         )
+
+        if (isInk) {
+            for (segment in 0 until branchSegments) {
+                val segTop = (segment * tileH) + topOffset
+                val specs = InteractivePlumNodes.SECTION_SPECS[segment % InteractivePlumNodes.SECTION_SPECS.size]
+                for (spec in specs) {
+                    val plumView = InteractivePlumBlossomView(
+                        context = context,
+                        spec = spec,
+                        branchAlpha = 1.0f
+                    ) { sx, sy, count, whole, pollen, vx ->
+                        petalOverlay.spawnBurstFromScreenPoint(sx, sy, count, whole, pollen, vx)
+                    }
+                    treeCanvas.addView(
+                        plumView,
+                        LayoutParams(plumView.sizePx, plumView.sizePx).apply {
+                            leftMargin = plumView.computeLeftMargin(w)
+                            topMargin = plumView.computeTopMargin(segTop, tileH)
+                        }
+                    )
+                    plumViews.add(plumView)
+                }
+            }
+        }
+        petalOverlay.bindBlossoms(plumViews)
 
         val labelWidthPx = UiStyle.dp(context, 128f)
         val labelHeightPx = UiStyle.dp(context, 49f)
@@ -237,7 +289,7 @@ class AboutBirdsView(
                     "https://www.samt.xyz/"
                 ),
                 Triple(
-                    "树枝与花卉长卷插画由卡内基自然历史博物馆驻馆艺术家 Ashley Cecil 绘制。",
+                    "原版水彩树枝与花卉长卷由卡内基自然历史博物馆驻馆艺术家 Ashley Cecil 绘制；新增“没骨淡墨”树枝长卷与可交互绿萼白梅为借鉴宋代院体折枝梅花笔意创作的数字画卷。",
                     "ashleycecil.com",
                     "https://www.ashleycecil.com/"
                 ),
@@ -265,7 +317,7 @@ class AboutBirdsView(
                     "https://www.samt.xyz/"
                 ),
                 Triple(
-                    "Branch and flora scroll illustrations by Ashley Cecil, artist-in-residence at Carnegie Museum of Natural History.",
+                    "Original watercolor branch and flora scroll illustrations by Ashley Cecil, artist-in-residence at Carnegie Museum of Natural History; the added Boneless Diluted Ink scroll and interactive green-calyx white plum blossoms are digital paintings inspired by Song-dynasty court plum studies.",
                     "ashleycecil.com",
                     "https://www.ashleycecil.com/"
                 ),

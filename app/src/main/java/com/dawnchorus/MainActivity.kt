@@ -392,6 +392,11 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
                 override fun onPageScrolled(position: Int, positionOffset: Float, positionOffsetPixels: Int) {
                     val screenHalf = width / 2f
                     tabIndicator.translationX = (position + positionOffset) * screenHalf
+                    if (position == 1 || positionOffset > 0.04f) {
+                        aboutBirdsView.setPageActive(true)
+                    } else if (position == 0 && positionOffset == 0f) {
+                        aboutBirdsView.setPageActive(false)
+                    }
                 }
 
                 override fun onPageSelected(position: Int) {
@@ -723,10 +728,14 @@ class MainActivity : AppCompatActivity(), SensorEventListener {
     }
 
     private fun updateNewAlarmFabVisibility(alarms: List<AlarmItem> = AlarmRepository.getAlarms(this)) {
-        val modalOpen = (::editAlarmModal.isInitialized && editAlarmModal.visibility == View.VISIBLE) ||
-            (::infoCardsModal.isInitialized && infoCardsModal.visibility == View.VISIBLE) ||
+        val opaqueModalOpen = (::editAlarmModal.isInitialized && editAlarmModal.visibility == View.VISIBLE) ||
             (::settingsModal.isInitialized && settingsModal.visibility == View.VISIBLE) ||
             (::alarmRingingView.isInitialized && alarmRingingView.visibility == View.VISIBLE)
+        val modalOpen = opaqueModalOpen ||
+            (::infoCardsModal.isInitialized && infoCardsModal.visibility == View.VISIBLE)
+        if (::aboutBirdsView.isInitialized && ::mainPager.isInitialized) {
+            aboutBirdsView.setPageActive(mainPager.currentItem == 1 && !opaqueModalOpen)
+        }
         val shouldShow = !modalOpen && mainPager.currentItem == 0 && alarms.isNotEmpty()
         newAlarmFab.visibility = if (shouldShow) View.VISIBLE else View.GONE
     }

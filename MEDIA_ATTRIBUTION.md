@@ -7,7 +7,9 @@ This modern Android rebuild (`DawnChorus_rebuild`) distinguishes all visual and 
 - **Illustrations**:
   - Species `0001`–`0020` (*North American Forest Chorus*): Original watercolor & gouache bird illustrations by **[Sam Ticknor](https://www.samt.xyz/)**.
   - Species `0021`–`0026` (*East Asian Woodland & Garden Chorus*): Digital opaque-gouache illustrations newly created for this open-source rebuild as an homage to Sam Ticknor's brushstroke style.
-  - Branch & flora scroll background: **[Ashley Cecil](https://www.ashleycecil.com/)**, Artist-in-Residence at Carnegie Museum of Natural History.
+  - Branch & flora scroll backgrounds:
+    - *Original Watercolor* theme: **[Ashley Cecil](https://www.ashleycecil.com/)**, Artist-in-Residence at Carnegie Museum of Natural History.
+    - *Boneless Diluted Ink (`没骨淡墨`)* theme & interactive green-calyx white plum blossoms: Digital paintings newly created for this rebuild, inspired by Southern Song court plum studies (Ma Lin's *Layers of Icy Silk*, `马麟《层叠冰绡》`).
 - **Audio & Photographs**:
   - All 26 bird songs (processed with species-specific zero-phase bandpass filtering, two-stage STFT spectral denoising, and syllable envelope gating) and all 30 species/habitat photographs are **100% open-licensed Creative Commons (`CC0` / `CC BY` / `CC BY-SA`)** works from **iNaturalist** and **Wikimedia Commons**, individually credited on every bird card in-app and in the table below.
 
