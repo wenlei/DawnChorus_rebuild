@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.dawnchorus.BuildConfig
 import com.dawnchorus.MainActivity
 import com.dawnchorus.model.AlarmItem
 import java.util.Calendar
@@ -62,6 +63,7 @@ object AlarmScheduler {
      * Launch (BAL) exemption so full-screen alarm UI can pop up over any app or lockscreen.
      */
     fun canDrawOverlays(context: Context): Boolean {
+        if (BuildConfig.IS_PLAY_STORE) return true
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             Settings.canDrawOverlays(context)
         } else {

@@ -16,6 +16,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import com.dawnchorus.BuildConfig
 import com.dawnchorus.alarm.AlarmScheduler
 import com.dawnchorus.settings.AppLanguage
 import com.dawnchorus.settings.AppSettings
@@ -213,8 +214,10 @@ class SettingsModalView(
             )
         )
 
-        // 6. Auto-check updates on launch + compact rectangular "检查更新" button right underneath
-        addAutoUpdateSectionCard()
+        // 6. Auto-check updates on launch + compact rectangular "检查更新" button right underneath (GitHub flavor only)
+        if (BuildConfig.ENABLE_SELF_UPDATE) {
+            addAutoUpdateSectionCard()
+        }
 
         // 7. System Alarm Permissions status card
         addPermissionsSection()
@@ -449,30 +452,42 @@ class SettingsModalView(
         val fullScreenGranted = AlarmScheduler.canUseFullScreenIntent(context)
         val batteryUnrestricted = AlarmScheduler.isIgnoringBatteryOptimizations(context)
 
-        val rows = listOf(
-            Triple(AppStrings.permNotifications(context), notifGranted) {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    val i = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
-                        putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        val rows = buildList {
+            add(
+                Triple(AppStrings.permNotifications(context), notifGranted) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                        val i = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+                            putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+                        }
+                        runCatching { context.startActivity(i) }.onFailure { onRequestNotificationPermission() }
+                    } else {
+                        onRequestNotificationPermission()
                     }
-                    runCatching { context.startActivity(i) }.onFailure { onRequestNotificationPermission() }
-                } else {
-                    onRequestNotificationPermission()
                 }
-            },
-            Triple(AppStrings.permOverlay(context), overlayGranted) {
-                AlarmScheduler.openOverlayPermissionSettings(context)
-            },
-            Triple(AppStrings.permExactAlarm(context), exactGranted) {
-                AlarmScheduler.openExactAlarmSettings(context)
-            },
-            Triple(AppStrings.permFullScreen(context), fullScreenGranted) {
-                AlarmScheduler.openFullScreenIntentSettings(context)
-            },
-            Triple(AppStrings.permBattery(context), batteryUnrestricted) {
-                AlarmScheduler.requestIgnoreBatteryOptimizations(context)
+            )
+            if (!BuildConfig.IS_PLAY_STORE) {
+                add(
+                    Triple(AppStrings.permOverlay(context), overlayGranted) {
+                        AlarmScheduler.openOverlayPermissionSettings(context)
+                    }
+                )
             }
-        )
+            add(
+                Triple(AppStrings.permExactAlarm(context), exactGranted) {
+                    AlarmScheduler.openExactAlarmSettings(context)
+                }
+            )
+            add(
+                Triple(AppStrings.permFullScreen(context), fullScreenGranted) {
+                    AlarmScheduler.openFullScreenIntentSettings(context)
+                }
+            )
+            add(
+                Triple(AppStrings.permBattery(context), batteryUnrestricted) {
+                    AlarmScheduler.requestIgnoreBatteryOptimizations(context)
+                }
+            )
+        }
 
         rows.forEachIndexed { idx, (name, ok, action) ->
             val row = LinearLayout(context).apply {

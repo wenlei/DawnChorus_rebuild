@@ -38,6 +38,22 @@ android {
         versionName = "2.6.6"
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") {
+            dimension = "distribution"
+            applicationId = "com.dawnchorus"
+            buildConfigField("boolean", "IS_PLAY_STORE", "false")
+            buildConfigField("boolean", "ENABLE_SELF_UPDATE", "true")
+        }
+        create("play") {
+            dimension = "distribution"
+            applicationId = "io.github.wenlei.wentiniao"
+            buildConfigField("boolean", "IS_PLAY_STORE", "true")
+            buildConfigField("boolean", "ENABLE_SELF_UPDATE", "false")
+        }
+    }
+
     buildFeatures {
         buildConfig = true
     }

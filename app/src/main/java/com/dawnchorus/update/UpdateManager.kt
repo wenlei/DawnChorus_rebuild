@@ -59,6 +59,7 @@ object UpdateManager {
         "v${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})"
 
     fun maybeAutoCheckOnLaunch(activity: Activity, onStatusChanged: (() -> Unit)? = null) {
+        if (!BuildConfig.ENABLE_SELF_UPDATE) return
         if (!AppSettings.isAutoUpdateEnabled(activity)) return
         val now = System.currentTimeMillis()
         val lastCheck = AppSettings.getLastUpdateCheckMillis(activity)
@@ -77,6 +78,7 @@ object UpdateManager {
         userInitiated: Boolean,
         onStatusChanged: (() -> Unit)? = null
     ) {
+        if (!BuildConfig.ENABLE_SELF_UPDATE) return
         if (userInitiated) {
             lastCheckedSummary = AppStrings.updateChecking(activity)
             onStatusChanged?.invoke()
@@ -413,6 +415,7 @@ object UpdateManager {
     }
 
     fun resumePendingInstallIfPermitted(activity: Activity) {
+        if (!BuildConfig.ENABLE_SELF_UPDATE) return
         val pending = pendingInstallApkFile ?: return
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && activity.packageManager.canRequestPackageInstalls()) {
             promptInstallApk(activity, pending)
