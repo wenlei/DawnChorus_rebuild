@@ -24,68 +24,67 @@ data class PlumNodeSpec(
     val nx: Float,
     val ny: Float,
     val rotDeg: Float,
-    val sizeDp: Float
+    val touchBoxDp: Float = 48f
 )
 
 /**
- * 2K-painted Southern Song Ma Lin *Layers of Icy Silk* (`马麟《层叠冰绡》绿萼白梅`)
- * interactive branch-node placements & spring-physics blossom views.
+ * Harmonized Song-Dynasty Ma Lin *Layers of Icy Silk* (`马麟《层叠冰绡》没骨淡墨绿萼白梅`)
+ * interactive branch-node placements & restrained spring-physics views.
  *
- * Every coordinate `(nx, ny)` is snapped 0.0px onto an actual boneless tea-ink branch pixel
- * and verified for zero overlap against all 26 bird icons and label pills across all 6 scroll segments.
+ * Visual flowers occupy a delicate ~14-24dp Song painting scale inside a comfortable 48dp
+ * transparent touch box, using the exact tea-ink & warm Xuan-ivory color gamut of the scroll.
  */
 object InteractivePlumNodes {
 
-    // Woody pedicel base inside every 2K sprite (`ui_plum_node_*_ink.png`)
+    // Woody pedicel base inside every 184x184 sprite (`ui_plum_node_*_ink.png`)
     const val PIVOT_X_NORM = 0.50f
-    const val PIVOT_Y_NORM = 0.84f
+    const val PIVOT_Y_NORM = 0.72f
 
     val SECTION_SPECS: List<List<PlumNodeSpec>> = listOf(
         // Section 1 (起卷 · ui_branches_ink_1)
         listOf(
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.5127f, 0.1421f, 68.0f, 70f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.5867f, 0.2155f, 54.8f, 58f),
-            PlumNodeSpec(PlumNodeKind.DORSAL, 0.8493f, 0.1799f, -25.1f, 62f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.5220f, 0.5525f, -53.3f, 68f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.5253f, 0.7826f, -52.7f, 58f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.8893f, 0.4100f, 52.2f, 66f)
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.5127f, 0.1421f, 68.0f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.5867f, 0.2155f, 54.8f),
+            PlumNodeSpec(PlumNodeKind.DORSAL, 0.8493f, 0.1799f, -25.1f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.5220f, 0.5525f, -53.3f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.5253f, 0.7826f, -52.7f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.8893f, 0.4100f, 52.2f)
         ),
         // Section 2 (承卷 · ui_branches_ink_2)
         listOf(
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.4940f, 0.1496f, -56.5f, 70f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.5440f, 0.0701f, -68.0f, 58f),
-            PlumNodeSpec(PlumNodeKind.DORSAL, 0.5073f, 0.4175f, -18.4f, 62f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.8067f, 0.7166f, -68.0f, 68f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.1413f, 0.6889f, 18.7f, 58f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.7307f, 0.8302f, -30.3f, 66f)
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.4940f, 0.1496f, -56.5f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.5440f, 0.0701f, -68.0f),
+            PlumNodeSpec(PlumNodeKind.DORSAL, 0.5073f, 0.4175f, -18.4f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.8067f, 0.7166f, -68.0f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.1413f, 0.6889f, 18.7f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.7307f, 0.8302f, -30.3f)
         ),
         // Section 3 (转卷 · ui_branches_ink_3)
         listOf(
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.5553f, 0.1957f, 31.6f, 70f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.5387f, 0.3467f, 59.2f, 58f),
-            PlumNodeSpec(PlumNodeKind.DORSAL, 0.7053f, 0.3351f, -51.8f, 62f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.4953f, 0.5821f, -60.9f, 68f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.8727f, 0.6248f, -19.1f, 58f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.4887f, 0.8639f, 21.1f, 66f)
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.5553f, 0.1957f, 31.6f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.5387f, 0.3467f, 59.2f),
+            PlumNodeSpec(PlumNodeKind.DORSAL, 0.7053f, 0.3351f, -51.8f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.4953f, 0.5821f, -60.9f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.8727f, 0.6248f, -19.1f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.4887f, 0.8639f, 21.1f)
         ),
         // Section 4 (合卷 · ui_branches_ink_4)
         listOf(
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.5780f, 0.0971f, -32.3f, 70f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.4660f, 0.2785f, 59.8f, 58f),
-            PlumNodeSpec(PlumNodeKind.DORSAL, 0.9080f, 0.2639f, -6.5f, 62f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.5100f, 0.3891f, -41.5f, 68f),
-            PlumNodeSpec(PlumNodeKind.BUD, 0.3407f, 0.6214f, -68.0f, 58f),
-            PlumNodeSpec(PlumNodeKind.OPEN, 0.2200f, 0.8699f, 43.0f, 66f)
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.5780f, 0.0971f, -32.3f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.4660f, 0.2785f, 59.8f),
+            PlumNodeSpec(PlumNodeKind.DORSAL, 0.9080f, 0.2639f, -6.5f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.5100f, 0.3891f, -41.5f),
+            PlumNodeSpec(PlumNodeKind.BUD, 0.3407f, 0.6214f, -68.0f),
+            PlumNodeSpec(PlumNodeKind.OPEN, 0.2200f, 0.8699f, 43.0f)
         )
     )
 
-    // Alarm Ringing screen interactive nodes (clear of all 5 chorus bird perches)
     val ALARM_SPECS: List<PlumNodeSpec> = listOf(
-        PlumNodeSpec(PlumNodeKind.OPEN, 0.5500f, 0.1600f, 13.3f, 70f),
-        PlumNodeSpec(PlumNodeKind.BUD, 0.4207f, 0.1930f, -10.7f, 58f),
-        PlumNodeSpec(PlumNodeKind.OPEN, 0.7547f, 0.3242f, 57.2f, 68f),
-        PlumNodeSpec(PlumNodeKind.DORSAL, 0.4573f, 0.4906f, -19.2f, 62f),
-        PlumNodeSpec(PlumNodeKind.BUD, 0.5407f, 0.6109f, 8.6f, 58f)
+        PlumNodeSpec(PlumNodeKind.OPEN, 0.5500f, 0.1600f, 13.3f),
+        PlumNodeSpec(PlumNodeKind.BUD, 0.4207f, 0.1930f, -10.7f),
+        PlumNodeSpec(PlumNodeKind.OPEN, 0.7547f, 0.3242f, 57.2f),
+        PlumNodeSpec(PlumNodeKind.DORSAL, 0.4573f, 0.4906f, -19.2f),
+        PlumNodeSpec(PlumNodeKind.BUD, 0.5407f, 0.6109f, 8.6f)
     )
 }
 
@@ -93,23 +92,21 @@ class InteractivePlumBlossomView(
     context: Context,
     val spec: PlumNodeSpec,
     branchAlpha: Float = 1.0f,
-    private val onEmitBurst: (
+    private val onEmitPetals: (
         screenX: Float,
         screenY: Float,
         count: Int,
-        includeWholeFlower: Boolean,
-        withPollen: Boolean,
         windVxDp: Float
     ) -> Unit
 ) : FrameLayout(context) {
 
-    val sizePx: Int = UiStyle.dp(context, spec.sizeDp)
+    val sizePx: Int = UiStyle.dp(context, spec.touchBoxDp)
     var currentKind: PlumNodeKind = spec.kind
         private set
 
     private val blossomIv: ImageView
     private val swayPhase: Float = Random.nextFloat() * 6.283185f
-    private val swayRate: Float = 1.25f + Random.nextFloat() * 0.45f
+    private val swayRate: Float = 0.85f + Random.nextFloat() * 0.35f
 
     private var ambientOffsetDeg: Float = 0f
     private var springOffsetDeg: Float = 0f
@@ -126,10 +123,8 @@ class InteractivePlumBlossomView(
         isFocusable = false
         alpha = branchAlpha
 
-        val pivotPxX = sizePx * InteractivePlumNodes.PIVOT_X_NORM
-        val pivotPxY = sizePx * InteractivePlumNodes.PIVOT_Y_NORM
-        pivotX = pivotPxX
-        pivotY = pivotPxY
+        pivotX = sizePx * InteractivePlumNodes.PIVOT_X_NORM
+        pivotY = sizePx * InteractivePlumNodes.PIVOT_Y_NORM
         rotation = spec.rotDeg
 
         blossomIv = ImageView(context).apply {
@@ -160,8 +155,7 @@ class InteractivePlumBlossomView(
     }
 
     /**
-     * Computes the exact live screen coordinates `(screenX, screenY)` of the rotated plum corolla center,
-     * immune to child view rotation/scale matrix offsets.
+     * Exact screen coordinates `(screenX, screenY)` of the delicate corolla center (~0.13 * sizePx above pedicel).
      */
     fun getCorollaScreenCenter(outXY: FloatArray): Boolean {
         if (!isShown || width <= 0 || height <= 0) return false
@@ -169,7 +163,7 @@ class InteractivePlumBlossomView(
         p.getLocationOnScreen(parentScreenLoc)
         val pedicelParentX = left + pivotX
         val pedicelParentY = top + pivotY
-        val stemLen = sizePx * 0.40f
+        val stemLen = sizePx * 0.13f
         val rad = Math.toRadians(rotation.toDouble())
         val dx = (stemLen * sin(rad)).toFloat()
         val dy = (-stemLen * cos(rad)).toFloat()
@@ -179,47 +173,43 @@ class InteractivePlumBlossomView(
     }
 
     /**
-     * Called each frame by [SongPetalDriftOverlayView] while visible in `没骨淡墨` mode
-     * so blossoms on the branch gently breathe and sway in the morning air.
+     * Very quiet, subtle Song-painting breath (~±1.1°) so blossoms never look busy or restless.
      */
     fun updateAmbientSway(timeSec: Float) {
         ambientOffsetDeg =
-            sin(timeSec * swayRate + swayPhase) * 3.1f +
-                sin(timeSec * (swayRate * 0.53f) + swayPhase * 1.7f) * 1.5f
+            sin(timeSec * swayRate + swayPhase) * 0.78f +
+                sin(timeSec * (swayRate * 0.52f) + swayPhase * 1.7f) * 0.35f
         rotation = spec.rotDeg + ambientOffsetDeg + springOffsetDeg
     }
 
     private fun handleUserTap() {
         val hasCenter = getCorollaScreenCenter(tmpCorollaOut)
         if (currentKind == PlumNodeKind.BUD) {
-            // 点蕾绽放: Unfurl green-calyx bud into double-tiered Ma Lin white plum blossom!
+            // 点蕾轻绽: Graceful, restrained unfurl from pearl bud to delicate white plum blossom
             currentKind = PlumNodeKind.OPEN
-            settledScale = 1.06f
+            settledScale = 1.0f
             blossomIv.bindSprite(PlumNodeKind.OPEN)
             startSpringAnimation(
-                durationMs = 740L,
-                rotAmpDeg = 14.5f,
+                durationMs = 660L,
+                rotAmpDeg = 5.2f,
                 isBloomUnfurl = true
             )
             if (hasCenter) {
-                onEmitBurst(tmpCorollaOut[0], tmpCorollaOut[1], 8, false, true, 0f)
+                onEmitPetals(tmpCorollaOut[0], tmpCorollaOut[1], 2, 0f)
             }
         } else {
-            // 点花颤枝落英: Damped spring tremble around woody pedicel + lush petal & whole-flower shower!
+            // 点花微颤落瓣: Subtle woody stem tremor releasing 3~4 petals into pendulum-glide descent
             startSpringAnimation(
-                durationMs = 800L,
-                rotAmpDeg = 17.5f,
+                durationMs = 680L,
+                rotAmpDeg = 6.5f,
                 isBloomUnfurl = false
             )
             if (hasCenter) {
-                onEmitBurst(tmpCorollaOut[0], tmpCorollaOut[1], 9, true, true, 0f)
+                onEmitPetals(tmpCorollaOut[0], tmpCorollaOut[1], 3, 0f)
             }
         }
     }
 
-    /**
-     * Applies a directional wind impulse from finger swipe, scroll breeze, or nearby bird song.
-     */
     fun applyWindGust(
         impulseDeg: Float,
         windVxDp: Float = 0f,
@@ -227,23 +217,21 @@ class InteractivePlumBlossomView(
         respectCooldown: Boolean = true
     ) {
         val now = SystemClock.uptimeMillis()
-        if (respectCooldown && now - lastGustElapsedMs < 300L) return
+        if (respectCooldown && now - lastGustElapsedMs < 420L) return
         lastGustElapsedMs = now
 
-        val clampedAmp = impulseDeg.coerceIn(-16f, 16f)
+        val clampedAmp = impulseDeg.coerceIn(-5.8f, 5.8f)
         startSpringAnimation(
-            durationMs = 840L,
+            durationMs = 720L,
             rotAmpDeg = clampedAmp,
             isBloomUnfurl = false,
             subtlePulse = true
         )
         if (shedPetals > 0 && getCorollaScreenCenter(tmpCorollaOut)) {
-            onEmitBurst(
+            onEmitPetals(
                 tmpCorollaOut[0],
                 tmpCorollaOut[1],
-                shedPetals,
-                false,
-                false,
+                shedPetals.coerceAtMost(2),
                 windVxDp
             )
         }
@@ -261,25 +249,25 @@ class InteractivePlumBlossomView(
             interpolator = LinearInterpolator()
             addUpdateListener { anim ->
                 val t = anim.animatedValue as Float
-                val decay = exp(-3.9f * t)
-                springOffsetDeg = rotAmpDeg * decay * sin(20.5f * t)
+                val decay = exp(-4.2f * t)
+                springOffsetDeg = rotAmpDeg * decay * sin(18.5f * t)
                 rotation = spec.rotDeg + ambientOffsetDeg + springOffsetDeg
 
                 val sc = when {
                     isBloomUnfurl -> {
-                        if (t < 0.32f) {
-                            val u = t / 0.32f
-                            0.64f + (1.20f - 0.64f) * (1f - (1f - u) * (1f - u))
+                        if (t < 0.36f) {
+                            val u = t / 0.36f
+                            0.84f + (1.04f - 0.84f) * (1f - (1f - u) * (1f - u))
                         } else {
-                            val u = (t - 0.32f) / 0.68f
-                            settledScale + (1.20f - settledScale) * exp(-4.2f * u) * cos(7.5f * u)
+                            val u = (t - 0.36f) / 0.64f
+                            settledScale + (1.04f - settledScale) * exp(-4.5f * u) * cos(6.0f * u)
                         }
                     }
                     subtlePulse -> {
-                        settledScale * (1f + 0.045f * decay * sin(12f * t))
+                        settledScale * (1f + 0.018f * decay * sin(11f * t))
                     }
                     else -> {
-                        settledScale * (1f + 0.10f * decay * sin(14f * t))
+                        settledScale * (1f + 0.036f * decay * sin(13f * t))
                     }
                 }
                 scaleX = sc

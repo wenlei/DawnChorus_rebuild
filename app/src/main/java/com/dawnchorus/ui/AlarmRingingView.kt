@@ -308,8 +308,8 @@ class AlarmRingingView(
                     context = context,
                     spec = spec,
                     branchAlpha = 1.0f
-                ) { sx, sy, count, whole, pollen, vx ->
-                    petalOverlay.spawnBurstFromScreenPoint(sx, sy, count, whole, pollen, vx)
+                ) { sx, sy, count, vx ->
+                    petalOverlay.spawnPetalsFromScreenPoint(sx, sy, count, vx)
                 }
                 birdsLayer.addView(
                     plumView,
@@ -401,7 +401,7 @@ class AlarmRingingView(
 
         syncBirdStates(triggerShake = false)
         if (!alarm.snoozed && AppSettings.isInkBranchTheme(context)) {
-            petalOverlay.triggerGentleBurst(4)
+            petalOverlay.triggerGentleBurst(2)
         }
     }
 

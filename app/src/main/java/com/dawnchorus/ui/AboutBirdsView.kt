@@ -109,7 +109,7 @@ class AboutBirdsView(
 
     fun onBirdSongPreviewStateChanged(isSinging: Boolean, newlyStarted: Boolean) {
         if (newlyStarted) {
-            petalOverlay.triggerGentleBurst(4)
+            petalOverlay.triggerGentleBurst(2)
         }
         petalOverlay.setContinuousSinging(isSinging)
     }
@@ -188,8 +188,8 @@ class AboutBirdsView(
                         context = context,
                         spec = spec,
                         branchAlpha = 1.0f
-                    ) { sx, sy, count, whole, pollen, vx ->
-                        petalOverlay.spawnBurstFromScreenPoint(sx, sy, count, whole, pollen, vx)
+                    ) { sx, sy, count, vx ->
+                        petalOverlay.spawnPetalsFromScreenPoint(sx, sy, count, vx)
                     }
                     treeCanvas.addView(
                         plumView,

@@ -140,6 +140,7 @@ class EditAlarmModalView(
         bodyFrame.addView(treeScrollView, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
 
         petalOverlay = SongPetalDriftOverlayView(context).apply {
+            overlayAlphaScale = 0.78f
             setHostActive(false)
         }
         bodyFrame.addView(petalOverlay, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
@@ -535,9 +536,9 @@ class EditAlarmModalView(
                     val plumView = InteractivePlumBlossomView(
                         context = context,
                         spec = spec,
-                        branchAlpha = 0.94f
-                    ) { sx, sy, count, whole, pollen, vx ->
-                        petalOverlay.spawnBurstFromScreenPoint(sx, sy, count, whole, pollen, vx)
+                        branchAlpha = branchAlpha
+                    ) { sx, sy, count, vx ->
+                        petalOverlay.spawnPetalsFromScreenPoint(sx, sy, count, vx)
                     }
                     treeCanvas.addView(
                         plumView,
@@ -755,7 +756,7 @@ class EditAlarmModalView(
         refreshBirdTreeVisuals()
         val singing = soundManager.hasAnySingingBird()
         if (singing && !wasAnyBirdSinging) {
-            petalOverlay.triggerGentleBurst(if (soundManager.isSamplingChorus) 5 else 3)
+            petalOverlay.triggerGentleBurst(if (soundManager.isSamplingChorus) 2 else 1)
         }
         petalOverlay.setContinuousSinging(singing)
         wasAnyBirdSinging = singing
