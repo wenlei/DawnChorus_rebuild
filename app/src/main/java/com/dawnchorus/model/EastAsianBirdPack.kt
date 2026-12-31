@@ -22,11 +22,11 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "manchurian_bush_warbler_loop",
                 soundSections = listOf(
-                    SoundSection(true, 1850),
-                    SoundSection(false, 1050),
-                    SoundSection(true, 1360)
+                    SoundSection(true, 1100),
+                    SoundSection(false, 1600),
+                    SoundSection(true, 800)
                 ),
-                chirpLengthMs = 4600,
+                chirpLengthMs = 3800,
                 infoCardImage = "manchurianbushwarbler",
                 faceImage = "birdfaces_manchurianbushwarbler",
                 iconImage = "birdicons_manchurianbushwarbler",
@@ -51,11 +51,17 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "collared_owlet_loop",
                 soundSections = listOf(
-                    SoundSection(true, 1250),
-                    SoundSection(false, 1450),
-                    SoundSection(true, 1800)
+                    SoundSection(true, 350),
+                    SoundSection(false, 600),
+                    SoundSection(true, 200),
+                    SoundSection(false, 1500),
+                    SoundSection(true, 200),
+                    SoundSection(false, 500),
+                    SoundSection(true, 350),
+                    SoundSection(false, 600),
+                    SoundSection(true, 200)
                 ),
-                chirpLengthMs = 5000,
+                chirpLengthMs = 4800,
                 infoCardImage = "collaredowlet",
                 faceImage = "birdfaces_collaredowlet",
                 iconImage = "birdicons_collaredowlet",
@@ -80,10 +86,10 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "light_vented_bulbul_loop",
                 soundSections = listOf(
-                    SoundSection(false, 450),
-                    SoundSection(true, 2200)
+                    SoundSection(false, 400),
+                    SoundSection(true, 750)
                 ),
-                chirpLengthMs = 3100,
+                chirpLengthMs = 1350,
                 infoCardImage = "lightventedbulbul",
                 faceImage = "birdfaces_lightventedbulbul",
                 iconImage = "birdicons_lightventedbulbul",
@@ -108,11 +114,11 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "chinese_blackbird_loop",
                 soundSections = listOf(
-                    SoundSection(true, 1450),
+                    SoundSection(true, 1350),
                     SoundSection(false, 1000),
-                    SoundSection(true, 1600)
+                    SoundSection(true, 1450)
                 ),
-                chirpLengthMs = 4500,
+                chirpLengthMs = 4100,
                 infoCardImage = "chineseblackbird",
                 faceImage = "birdfaces_chineseblackbird",
                 iconImage = "birdicons_chineseblackbird",
@@ -138,11 +144,11 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "mountain_tailorbird_loop",
                 soundSections = listOf(
-                    SoundSection(true, 1000),
-                    SoundSection(false, 1300),
-                    SoundSection(true, 550)
+                    SoundSection(true, 650),
+                    SoundSection(false, 1650),
+                    SoundSection(true, 450)
                 ),
-                chirpLengthMs = 3400,
+                chirpLengthMs = 3050,
                 infoCardImage = "mountaintailorbird",
                 faceImage = "birdfaces_mountaintailorbird",
                 iconImage = "birdicons_mountaintailorbird",
@@ -167,13 +173,13 @@ object EastAsianBirdPack {
                 group = "EastAsia",
                 soundResName = "black_throated_bushtit_loop",
                 soundSections = listOf(
-                    SoundSection(true, 450),
-                    SoundSection(false, 380),
-                    SoundSection(true, 380),
-                    SoundSection(false, 680),
-                    SoundSection(true, 300)
+                    SoundSection(true, 400),
+                    SoundSection(false, 400),
+                    SoundSection(true, 350),
+                    SoundSection(false, 650),
+                    SoundSection(true, 250)
                 ),
-                chirpLengthMs = 3150,
+                chirpLengthMs = 2350,
                 infoCardImage = "blackthroatedbushtit",
                 faceImage = "birdfaces_blackthroatedbushtit",
                 iconImage = "birdicons_blackthroatedbushtit",
