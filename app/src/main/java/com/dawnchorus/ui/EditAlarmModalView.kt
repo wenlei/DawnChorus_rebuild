@@ -67,7 +67,8 @@ class EditAlarmModalView(
         val haloImage: ImageView,
         val playCircle: FrameLayout,
         val playIcon: ImageView,
-        val nameTv: TextView
+        val nameTv: TextView,
+        val pillRow: LinearLayout
     )
     private val birdSlots = mutableListOf<BirdEditorSlot>()
 
@@ -456,7 +457,9 @@ class EditAlarmModalView(
             tv.text = dayLabels.getOrElse(idx) { "" }
         }
         birdSlots.forEach { slot ->
-            slot.nameTv.text = slot.bird.displayName(context)
+            val selected = slot.bird.uuid in draft.chorusUuids
+            val baseName = slot.bird.displayName(context)
+            slot.nameTv.text = if (selected) "✓ $baseName" else baseName
         }
         if (lastTreeW > 0 && lastTreeH > 0) {
             rebuildChorusTree(lastTreeW, lastTreeH)
@@ -652,7 +655,7 @@ class EditAlarmModalView(
                 }
             )
 
-            birdSlots.add(BirdEditorSlot(bird, birdIv, haloIv, playCircle, playIcon, nameTv))
+            birdSlots.add(BirdEditorSlot(bird, birdIv, haloIv, playCircle, playIcon, nameTv, pillRow))
         }
 
         refreshBirdTreeVisuals()
@@ -729,13 +732,30 @@ class EditAlarmModalView(
 
     fun refreshBirdTreeVisuals() {
         val selectedSet = draft.chorusUuids.toSet()
+        val r24 = UiStyle.dpF(context, 24f)
+        val r3 = UiStyle.dpF(context, 3f)
+        val strokePx = UiStyle.dp(context, 1.5f).coerceAtLeast(2)
         birdSlots.forEach { slot ->
             val selected = slot.bird.uuid in selectedSet
-            if (selected) {
-                slot.birdImage.clearColorFilter()
-            } else {
-                slot.birdImage.setColorFilter(UiStyle.OFFBLACK_TRANSPARENT, PorterDuff.Mode.SRC_ATOP)
+            // Preserve true vivid bird plumage colors instead of darkening unselected birds with black SRC_ATOP mud!
+            slot.birdImage.clearColorFilter()
+            slot.birdImage.alpha = if (selected) 1.0f else 0.95f
+
+            val pillBg = GradientDrawable().apply {
+                shape = GradientDrawable.RECTANGLE
+                cornerRadii = floatArrayOf(r24, r24, r3, r3, r3, r3, r24, r24)
+                if (selected) {
+                    setColor(0xE8FFF6DC.toInt())
+                    setStroke(strokePx, UiStyle.GREEN)
+                } else {
+                    setColor(UiStyle.OFFWHITE_TRANSPARENT)
+                }
             }
+            slot.pillRow.background = pillBg
+            val baseName = slot.bird.displayName(context)
+            slot.nameTv.text = if (selected) "✓ $baseName" else baseName
+            slot.nameTv.setTextColor(if (selected) UiStyle.GREEN else UiStyle.OFFBLACK)
+            slot.nameTv.typeface = if (selected) UiStyle.serifRegular(context) else UiStyle.serifLight(context)
 
             val haloOn = soundManager.isBirdAudibleHalo(slot.bird.uuid)
             slot.haloImage.visibility = if (haloOn) View.VISIBLE else View.GONE
