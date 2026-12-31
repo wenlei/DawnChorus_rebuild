@@ -419,7 +419,7 @@ class SongPetalDriftOverlayView(
             val ly = tmpCorollaScreen[1] - overlayScreenLoc[1]
             if (lx in 0f..width.toFloat() && ly in minY..maxY) {
                 anyVisible.add(b)
-                if (b.currentKind != PlumNodeKind.BUD) {
+                if (!b.currentKind.isBud) {
                     openVisible.add(b)
                 }
             }

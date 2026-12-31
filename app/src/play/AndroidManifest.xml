@@ -13,6 +13,9 @@
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
             tools:node="remove" />
+        <receiver
+            android:name=".update.UpdateInstallReceiver"
+            tools:node="remove" />
     </application>
 
 </manifest>

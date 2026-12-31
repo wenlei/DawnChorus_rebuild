@@ -33,7 +33,7 @@ object EastAsianBirdPack {
                 iconMirroredImage = "birdicons_manchurianbushwarbler_mirrored",
                 about = AboutScreenConstants(0.36f, 0.17f, false, 4.149f, 0.128f, -3f, -0.10f, -0.12f),
                 alarm = AlarmScreenConstants(0.33f, 0.156f, 0.39f, 0.92f),
-                inkAbout = AboutScreenConstants(0.36f, 0.17f, false, 4.2171f, 0.0901f, -3.0f, -0.1f, -0.12f),
+                inkAbout = AboutScreenConstants(0.36f, 0.17f, false, 4.2197f, 0.0821f, -3.0f, -0.1f, -0.12f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
                     illustrationZh = "数字水粉重制（致敬原版笔触）",
@@ -62,7 +62,7 @@ object EastAsianBirdPack {
                 iconMirroredImage = "birdicons_collaredowlet_mirrored",
                 about = AboutScreenConstants(0.25f, 0.323f, true, 4.261f, 0.696f, 6f, -0.14f, -0.10f),
                 alarm = AlarmScreenConstants(0.23f, 0.297f, 0.38f, 0.89f),
-                inkAbout = AboutScreenConstants(0.25f, 0.323f, true, 4.2703f, 0.5198f, 6.0f, -0.14f, -0.1f),
+                inkAbout = AboutScreenConstants(0.25f, 0.323f, true, 4.2825f, 0.5362f, 6.0f, -0.14f, -0.1f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
                     illustrationZh = "数字水粉重制（致敬原版笔触）",
@@ -90,7 +90,7 @@ object EastAsianBirdPack {
                 iconMirroredImage = "birdicons_lightventedbulbul_mirrored",
                 about = AboutScreenConstants(0.34f, 0.296f, false, 4.466f, 0.099f, 13f, -0.12f, -0.08f),
                 alarm = AlarmScreenConstants(0.31f, 0.270f, 0.44f, 0.93f),
-                inkAbout = AboutScreenConstants(0.34f, 0.296f, false, 4.4968f, 0.143f, 13.0f, -0.12f, -0.08f),
+                inkAbout = AboutScreenConstants(0.34f, 0.296f, false, 4.5022f, 0.1062f, 13.0f, -0.12f, -0.08f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
                     illustrationZh = "数字水粉重制（致敬原版笔触）",
@@ -119,7 +119,7 @@ object EastAsianBirdPack {
                 iconMirroredImage = "birdicons_chineseblackbird_mirrored",
                 about = AboutScreenConstants(0.36f, 0.351f, true, 4.717f, 0.513f, -1f, -0.12f, -0.08f),
                 alarm = AlarmScreenConstants(0.33f, 0.321f, 0.35f, 0.94f),
-                inkAbout = AboutScreenConstants(0.36f, 0.351f, true, 4.6334f, 0.5902f, -1.0f, -0.12f, -0.08f),
+                inkAbout = AboutScreenConstants(0.36f, 0.351f, true, 4.6379f, 0.6025f, -1.0f, -0.12f, -0.08f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
                     illustrationZh = "数字水粉重制（致敬原版笔触）",
@@ -149,7 +149,7 @@ object EastAsianBirdPack {
                 iconMirroredImage = "birdicons_mountaintailorbird_mirrored",
                 about = AboutScreenConstants(0.33f, 0.189f, false, 5.183f, 0.137f, -2f, -0.10f, -0.10f),
                 alarm = AlarmScreenConstants(0.30f, 0.172f, 0.47f, 0.92f),
-                inkAbout = AboutScreenConstants(0.33f, 0.189f, false, 5.1005f, 0.0752f, -2.0f, -0.1f, -0.1f),
+                inkAbout = AboutScreenConstants(0.33f, 0.189f, false, 5.1024f, 0.0824f, -2.0f, -0.1f, -0.1f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
                     illustrationZh = "数字水粉重制（致敬原版笔触）",
@@ -180,7 +180,7 @@ object EastAsianBirdPack {
                 iconMirroredImage = "birdicons_blackthroatedbushtit_mirrored",
                 about = AboutScreenConstants(0.34f, 0.252f, true, 5.391f, 0.489f, -1f, -0.12f, -0.10f),
                 alarm = AlarmScreenConstants(0.31f, 0.230f, 0.37f, 0.92f),
-                inkAbout = AboutScreenConstants(0.34f, 0.252f, true, 5.4828f, 0.5142f, -1.0f, -0.12f, -0.1f),
+                inkAbout = AboutScreenConstants(0.34f, 0.252f, true, 5.4868f, 0.532f, -1.0f, -0.12f, -0.1f),
                 credit = BirdMediaCredit(
                     illustrationEn = "Digital Gouache (Sam Ticknor style homage)",
                     illustrationZh = "数字水粉重制（致敬原版笔触）",

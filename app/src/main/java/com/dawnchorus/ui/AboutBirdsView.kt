@@ -2,9 +2,11 @@ package com.dawnchorus.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.net.Uri
 import android.view.Gravity
 import android.view.MotionEvent
+import android.view.View
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -27,6 +29,7 @@ class AboutBirdsView(
     private val scrollView: ScrollView
     private val treeCanvas: FrameLayout
     private val petalOverlay: SongPetalDriftOverlayView
+    private val topEdgeOverlay: View
     private val leftOverlay: ImageView
     private val rightOverlay: ImageView
     private var lastBuiltWidth = 0
@@ -75,6 +78,13 @@ class AboutBirdsView(
             isFocusable = false
         }
         addView(rightOverlay, LayoutParams(overlayWidth, LayoutParams.MATCH_PARENT, Gravity.END))
+
+        topEdgeOverlay = View(context).apply {
+            isClickable = false
+            isFocusable = false
+        }
+        addView(topEdgeOverlay, LayoutParams(LayoutParams.MATCH_PARENT, UiStyle.dp(context, 22f), Gravity.TOP))
+        syncEdgeGradientMasks()
     }
 
     fun setBottomInset(insetPx: Int) {
@@ -148,8 +158,7 @@ class AboutBirdsView(
 
         val isInk = AppSettings.isInkBranchTheme(context)
         setBackgroundColor(UiStyle.scrollGroundColor(context))
-        leftOverlay.alpha = if (isInk) 0.0f else 1.0f
-        rightOverlay.alpha = if (isInk) 0.0f else 1.0f
+        syncEdgeGradientMasks()
         val bottomBranchDrawable = AppSettings.themedDrawableName(context, "ui_branches_bottom")
 
         for (segment in 0 until branchSegments) {
@@ -266,6 +275,55 @@ class AboutBirdsView(
                 topMargin = branchSegments * tileH
             }
         )
+    }
+
+    private fun syncEdgeGradientMasks() {
+        val isInk = AppSettings.isInkBranchTheme(context)
+        if (isInk) {
+            // Soft Xuan-paper scroll-edge gradient masks (#EFE6D2 -> transparent) so off-edge branches
+            // and scrolling top transitions dissolve smoothly into the mounted Xuan ground instead of cutting sharply.
+            val solid = UiStyle.INK_SCROLL_GROUND
+            val mid = 0x99EFE6D2.toInt()
+            val clear = 0x00EFE6D2
+            leftOverlay.setImageDrawable(
+                GradientDrawable(
+                    GradientDrawable.Orientation.LEFT_RIGHT,
+                    intArrayOf(solid, mid, clear)
+                )
+            )
+            rightOverlay.setImageDrawable(
+                GradientDrawable(
+                    GradientDrawable.Orientation.RIGHT_LEFT,
+                    intArrayOf(solid, mid, clear)
+                )
+            )
+            leftOverlay.layoutParams = (leftOverlay.layoutParams as LayoutParams).apply {
+                width = UiStyle.dp(context, 22f)
+            }
+            rightOverlay.layoutParams = (rightOverlay.layoutParams as LayoutParams).apply {
+                width = UiStyle.dp(context, 22f)
+            }
+            leftOverlay.alpha = 1.0f
+            rightOverlay.alpha = 1.0f
+
+            topEdgeOverlay.background = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(solid, 0x88EFE6D2.toInt(), clear)
+            )
+            topEdgeOverlay.visibility = View.VISIBLE
+        } else {
+            leftOverlay.setImageResource(UiStyle.drawableId(context, "ui_branches_overlay_left"))
+            rightOverlay.setImageResource(UiStyle.drawableId(context, "ui_branches_overlay_right"))
+            leftOverlay.layoutParams = (leftOverlay.layoutParams as LayoutParams).apply {
+                width = UiStyle.dp(context, 35f)
+            }
+            rightOverlay.layoutParams = (rightOverlay.layoutParams as LayoutParams).apply {
+                width = UiStyle.dp(context, 35f)
+            }
+            leftOverlay.alpha = 1.0f
+            rightOverlay.alpha = 1.0f
+            topEdgeOverlay.visibility = View.GONE
+        }
     }
 
     private fun buildCreditsFooter(): LinearLayout {
