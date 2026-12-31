@@ -214,7 +214,7 @@ class AboutBirdsView(
             val birdTop = (layout.top * tileH).toInt() + topOffset
             val birdLeft = (layout.left * w).toInt()
 
-            val drawableName = if (layout.mirrored) bird.iconMirroredImage else bird.iconImage
+            val drawableName = bird.themedIconDrawable(context, layout.mirrored)
             val birdIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 val bmp = UiStyle.loadScaledBitmap(context, drawableName, birdW, birdH)
@@ -284,7 +284,7 @@ class AboutBirdsView(
                     "https://carnegiemnh.org/"
                 ),
                 Triple(
-                    "北美原版 20 种鸟类水彩插画由 Sam Ticknor 绘制；新增东亚鸟类包立绘为致敬原版水粉厚涂笔触的数字重制插画。",
+                    "“原版水彩”主题下的 20 种北美鸟类插画由 Sam Ticknor 绘制（6 种东亚鸟类为同风格水粉重制）；“宋院腊梅”主题下的全部 26 种鸟类立绘均为借鉴宋代画院工笔丝毛设色技法创作的数字绘本。",
                     "samt.xyz",
                     "https://www.samt.xyz/"
                 ),
@@ -312,7 +312,7 @@ class AboutBirdsView(
                     "https://carnegiemnh.org/"
                 ),
                 Triple(
-                    "Original 20 North American bird illustrations by Sam Ticknor; additional East Asian bird pack paintings are digital gouache homages in the same style.",
+                    "In the Original Watercolor theme, the 20 North American bird illustrations are by Sam Ticknor (with 6 East Asian gouache homages); in the Song Court Wintersweet theme, all 26 bird paintings are newly rendered in Song-dynasty Imperial Academy gongbi brushwork.",
                     "samt.xyz",
                     "https://www.samt.xyz/"
                 ),

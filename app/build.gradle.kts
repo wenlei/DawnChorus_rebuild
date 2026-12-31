@@ -34,8 +34,8 @@ android {
         applicationId = "com.dawnchorus"
         minSdk = 24
         targetSdk = 35
-        versionCode = 50
-        versionName = "2.6.6"
+        versionCode = 51
+        versionName = "2.7.0"
     }
 
     flavorDimensions += "distribution"

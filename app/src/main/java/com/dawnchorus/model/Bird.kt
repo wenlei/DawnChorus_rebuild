@@ -2,6 +2,7 @@ package com.dawnchorus.model
 
 import android.content.Context
 import com.dawnchorus.settings.AppSettings
+import com.dawnchorus.ui.UiStyle
 
 data class SoundSection(
     val isSong: Boolean,
@@ -33,10 +34,13 @@ data class BirdMediaCredit(
     val audioCredit: String
 ) {
     fun formatCaption(context: Context): String {
+        val isInk = AppSettings.isInkBranchTheme(context)
         return if (AppSettings.isChinese(context)) {
-            "插画：$illustrationZh · 摄影：$photoCredit · 录音：$audioCredit"
+            val ill = if (isInk) "宋院工笔丝毛数字绘本" else illustrationZh
+            "插画：$ill · 摄影：$photoCredit · 录音：$audioCredit"
         } else {
-            "Illustration: $illustrationEn · Photo: $photoCredit · Audio: $audioCredit"
+            val ill = if (isInk) "Song-Court Gongbi Digital Painting" else illustrationEn
+            "Illustration: $ill · Photo: $photoCredit · Audio: $audioCredit"
         }
     }
 }
@@ -68,6 +72,23 @@ data class Bird(
 ) {
     fun layoutForTheme(context: Context): AboutScreenConstants =
         if (AppSettings.isInkBranchTheme(context)) (inkAbout ?: about) else about
+
+    fun themedIconDrawable(context: Context, mirrored: Boolean): String {
+        val base = if (mirrored) iconMirroredImage else iconImage
+        if (AppSettings.isInkBranchTheme(context)) {
+            val inkName = "${base}_ink"
+            if (UiStyle.drawableId(context, inkName) != 0) return inkName
+        }
+        return base
+    }
+
+    fun themedFaceDrawable(context: Context): String {
+        if (AppSettings.isInkBranchTheme(context)) {
+            val inkName = "${faceImage}_ink"
+            if (UiStyle.drawableId(context, inkName) != 0) return inkName
+        }
+        return faceImage
+    }
 
     fun displayName(context: Context): String =
         if (AppSettings.isChinese(context)) nameZh else name

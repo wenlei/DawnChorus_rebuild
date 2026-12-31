@@ -55,11 +55,12 @@ class ChorusListingView(
                     slot.contentDescription = "Chorus bird ${i + 1} of 5. ${bird.name}. Tap to remove."
                     slot.setOnClickListener { onBirdTap?.invoke(bird) }
                 }
+                val faceDrawable = bird.themedFaceDrawable(context)
                 val iv = ImageView(context).apply {
                     scaleType = ImageView.ScaleType.CENTER_CROP
-                    val bmp = UiStyle.loadScaledBitmap(context, bird.faceImage, sizePx, sizePx)
+                    val bmp = UiStyle.loadScaledBitmap(context, faceDrawable, sizePx, sizePx)
                     if (bmp != null) setImageBitmap(bmp)
-                    else setImageResource(UiStyle.drawableId(context, bird.faceImage))
+                    else setImageResource(UiStyle.drawableId(context, faceDrawable))
                 }
                 slot.addView(iv, FrameLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
             } else {

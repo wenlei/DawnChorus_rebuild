@@ -5,11 +5,12 @@ When the upstream [`CMP-Studio/DawnChorus`](https://github.com/CMP-Studio/DawnCh
 This modern Android rebuild (`DawnChorus_rebuild`) distinguishes all visual and acoustic media transparently:
 
 - **Illustrations**:
-  - Species `0001`–`0020` (*North American Forest Chorus*): Original watercolor & gouache bird illustrations by **[Sam Ticknor](https://www.samt.xyz/)**.
-  - Species `0021`–`0026` (*East Asian Woodland & Garden Chorus*): Digital opaque-gouache illustrations newly created for this open-source rebuild as an homage to Sam Ticknor's brushstroke style.
-  - Branch & flora scroll backgrounds:
-    - *Original Watercolor* theme: **[Ashley Cecil](https://www.ashleycecil.com/)**, Artist-in-Residence at Carnegie Museum of Natural History.
-    - *Song Court Wintersweet (`宋院腊梅`)* theme & interactive wintersweet (`磬口檀心腊梅`) blossoms: Digital paintings newly created for this rebuild, inspired by Song-dynasty court wintersweet studies (Zhao Ji's *Wintersweet and Mountain Birds*, `宋徽宗《蜡梅山禽图》`).
+  - *Original Watercolor* theme:
+    - Species `0001`–`0020` (*North American Forest Chorus*): Original watercolor & gouache bird illustrations by **[Sam Ticknor](https://www.samt.xyz/)**.
+    - Species `0021`–`0026` (*East Asian Woodland & Garden Chorus*): Digital opaque-gouache illustrations newly created for this open-source rebuild as an homage to Sam Ticknor's brushstroke style.
+    - Branch & flora scroll background: **[Ashley Cecil](https://www.ashleycecil.com/)**, Artist-in-Residence at Carnegie Museum of Natural History.
+  - *Song Court Wintersweet (`宋院腊梅`)* theme:
+    - All 26 bird species (`0001`–`0026`), boneless tea-ink branch scrolls, and interactive wintersweet (`磬口檀心腊梅`) blossoms: Digital paintings newly created for this rebuild, inspired by Song-dynasty Imperial Painting Academy gongbi brushwork (`宋代院体工笔丝毛`, Zhao Ji's *Wintersweet and Mountain Birds* `《蜡梅山禽图》` & Lin Chun's flower-and-bird studies).
 - **Audio & Photographs**:
   - All 26 bird songs (processed with species-specific zero-phase bandpass filtering, two-stage STFT spectral denoising, and syllable envelope gating) and all 30 species/habitat photographs are **100% open-licensed Creative Commons (`CC0` / `CC BY` / `CC BY-SA`)** works from **iNaturalist** and **Wikimedia Commons**, individually credited on every bird card in-app and in the table below.
 
@@ -44,9 +45,9 @@ This modern Android rebuild (`DawnChorus_rebuild`) distinguishes all visual and 
 | 0025 | Mountain Tailorbird (栗头织叶莺) | *Phyllergates cucullatus* | Digital Gouache Homage | [CC BY 4.0 — lunarjade](https://www.inaturalist.org/observations/409847191) | 128.3 dB | [CC BY 4.0 — Nathan Ruser](https://www.inaturalist.org/observations/104673877) |
 | 0026 | Black-throated Bushtit (红头长尾山雀) | *Aegithalos concinnus* | Digital Gouache Homage | [CC BY 4.0 — Ben Costamagna](https://www.inaturalist.org/observations/147605819) | 115.4 dB | [CC BY-SA 4.0 — Zinogre](https://www.inaturalist.org/observations/154270619) |
 
-## Partner Organization & Habitat Card Photographs
+## Ecological Habitat Card Photographs
 
-- `cmnh.jpg`: Carnegie Museum of Natural History — **Andre Carrotflower** (Wikimedia Commons, `CC BY-SA 4.0`)
-- `powdermill.jpg`: Powdermill Nature Reserve — **ThunderRoad14** (Wikimedia Commons, `CC BY-SA 4.0`)
-- `birdsafe.jpg`: Human-related causes of bird deaths — **RCraig09** (Wikimedia Commons, `CC BY-SA 4.0`)
+- `cmnh.jpg`: Temperate mixed forest canopy — **Farid Ait Chaalal** (Wikimedia Commons, `CC BY-SA 4.0`)
+- `powdermill.jpg`: Woodland stream corridor — **ThunderRoad14** (Wikimedia Commons, `CC BY-SA 4.0`)
+- `birdsafe.jpg`: Deciduous woodland trunks & forest floor — **Thomas Nugent** (Wikimedia Commons, `CC BY-SA 2.0`)
 - `eastasia.jpg`: East Asian mountain bamboo habitat — Wikimedia Commons (`CC BY-SA 3.0`)

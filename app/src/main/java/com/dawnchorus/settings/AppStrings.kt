@@ -97,13 +97,18 @@ object AppStrings {
 
     fun moreAboutGroup(ctx: Context, group: String): String {
         if (!AppSettings.isChinese(ctx)) {
-            return if (group == "EastAsia") "More about East Asian Birds" else "More about $group"
+            return when (group) {
+                "CMNH" -> "More about Mixed Forest Canopy"
+                "Powdermill" -> "More about Woodland Streams & Flyways"
+                "EastAsia" -> "More about East Asian Woodlands"
+                else -> "More about Forest Floor & Urban Flyways"
+            }
         }
         val groupZh = when (group) {
-            "CMNH" -> "卡内基自然历史博物馆"
-            "Powdermill" -> "保德米尔自然保护区"
-            "EastAsia" -> "东亚林间与园林鸣禽"
-            else -> "匹兹堡护鸟行动 (BirdSafe)"
+            "CMNH" -> "温带针阔混交林生境"
+            "Powdermill" -> "山谷溪流与迁徙林地"
+            "EastAsia" -> "东亚林间与园林生境"
+            else -> "林床古木与城市绿廊"
         }
         return "进一步了解 $groupZh"
     }
@@ -111,17 +116,17 @@ object AppStrings {
     fun groupIntro(ctx: Context, group: String): String {
         return if (AppSettings.isChinese(ctx)) {
             when (group) {
-                "CMNH" -> "卡内基自然历史博物馆（CMNH）的鸟类学家曾深入研究过这一物种。"
-                "Powdermill" -> "这一物种经常在保德米尔自然保护区（Powdermill）接受环志监测。"
+                "CMNH" -> "这一物种主要栖息或繁殖于温带针阔混交林的茂密树冠与林间层次中。"
+                "Powdermill" -> "这一物种常活跃于山谷溪流岸畔、林缘灌丛及春秋候鸟迁徙停歇的森林廊道中。"
                 "EastAsia" -> "这一物种是东亚山林与城市园林中极具代表性的本土鸟类，常在破晓晨鸣中奏响清亮序曲。"
-                else -> "这一物种极易受到玻璃幕墙撞击威胁，匹兹堡护鸟行动（BirdSafe Pittsburgh）正致力于减少此类伤害。"
+                else -> "这一物种依赖落叶林床或古木树干微生境觅食，并在夜间迁徙途中停歇于城市公园与庭院绿廊。"
             }
         } else {
             when (group) {
-                "CMNH" -> "Researchers at Carnegie Museum of Natural History have studied this bird."
-                "Powdermill" -> "This species of bird is often banded at Powdermill Nature Reserve."
+                "CMNH" -> "This species thrives across the layered broadleaf crowns and conifers of temperate mixed forests."
+                "Powdermill" -> "This species frequents woodland stream corridors, forest-edge thickets, and seasonal migration stopovers."
                 "EastAsia" -> "This species is an iconic native voice of East Asian woodlands and gardens, celebrated for its distinctive morning calls."
-                else -> "This species is heavily affected by window collisions, which BirdSafe Pittsburgh is working to prevent."
+                else -> "This species forages along leaf-litter forest floors or furrowed tree trunks, pausing in urban greenways during seasonal migration."
             }
         }
     }
@@ -131,20 +136,20 @@ object AppStrings {
         return when (group) {
             "CMNH" -> Triple(
                 "cmnh",
-                if (zh) "卡内基自然历史博物馆" else "CARNEGIE MUSEUM OF NATURAL HISTORY",
+                if (zh) "温带针阔混交林与林冠生态" else "TEMPERATE MIXED FOREST & CANOPY",
                 if (zh) {
-                    "位于宾夕法尼亚州匹兹堡的卡内基自然历史博物馆，开展过众多具有开创意义的鸟类学研究项目。首任鸟类馆长 W. E. Clyde Todd 出版了关于宾夕法尼亚州（1940）与拉布拉多半岛（1963）鸟类生态的经典著作；1950 年代至 1990 年代担任馆长的 Kenneth C. Parkes 则是国际公认的鸟类分类学、换羽序列及鸟类杂交研究权威。"
+                    "从温带阔叶林延伸至北方针叶林过渡带的针阔混交林，由高大的橡树、糖槭、山毛榉与铁杉、松柏、云杉交织出丰富的垂直生态层次。破晓时分，羽色夺目的丽唐纳雀与拟鹂在阳光初照的最高树冠层鸣唱领地，金翅雀与森莺穿梭于针叶球果与嫩芽间捕食昆虫，山雀与冠蓝鸦在中层枝干间结伴巡游，而夜鸫则从幽静的苔藓针叶林下送来螺旋上升的空灵笛音。"
                 } else {
-                    "Scientists at Carnegie Museum of Natural History, located in Pittsburgh Pennsylvania, have been involved in many groundbreaking avian research projects. The museum’s first curator of birds, W. E. Clyde Todd, published seminal works on the birdlife of Pennsylvania (1940) and the Labrador Peninsula (1963), which he and museum artist and scientist George Miksch Sutton studied for decades. Kenneth C. Parkes, curator of birds from the 1950s through the 1990s, was an internationally recognized authority on avian taxonomy, molt terminology and sequence, and avian hybridization."
+                    "Stretching from deciduous hardwood hills to the boreal transition zone, temperate mixed forests weave towering oaks, maples, and beeches with hemlocks, pines, and spruces into richly stratified vertical habitats. At daybreak, Scarlet Tanagers and Baltimore Orioles project rich melodies from sunlit upper crowns, Pine Siskins and warblers glean seeds and insects among conifer needles, titmice and jays patrol mid-story branches, and Swainson’s Thrushes fill mossy understories with upward-spiraling flute songs."
                 }
             )
             "Powdermill" -> Triple(
                 "powdermill",
-                if (zh) "保德米尔鸟类研究中心" else "POWDERMILL AVIAN RESEARCH CENTER",
+                if (zh) "山谷溪流林地与候鸟迁徙廊道" else "WOODLAND STREAMS & MIGRATION CORRIDORS",
                 if (zh) {
-                    "保德米尔自然保护区（Powdermill Nature Reserve）位于宾夕法尼亚州雷克托，是卡内基自然历史博物馆旗下的野外研究基地，拥有全美历史最悠久的全年无休鸟类环志站。自 1996 年鸟类学家 Robert S. Mulvihill 启动路易斯安那水鸫森莺繁殖生态长期研究以来，科学家们围绕环境污染、入侵植物对羽毛色泽的影响、气候变化与迁徙节律开展持续观测，并利用北美唯一的鸟类飞行风洞测试防鸟撞图案玻璃。"
+                    "清澈的山谷溪流、布满苔藓的岩石涧谷与向阳的林缘灌丛，是森林中最富生机的昆虫繁衍带与候鸟迁徙补给站。清晨水雾未散时，水鸫森莺已在潺潺溪石上轻晃尾羽寻觅水生昆虫，歌带鹀在岸畔灌丛间亮开歌喉，红眼绿鹃在阔叶树冠持续吟唱；每逢春秋迁徙季，戴菊与各式森莺更沿着河谷森林廊道停歇补充能量，奏响层次分明的林涧晨曲。"
                 } else {
-                    "Powdermill Nature Reserve, Carnegie Museum of Natural History’s research facility in Rector Pennsylvania, is home to the museum’s avian research center. With the United States longest running year-round bird-banding station as its hub, Powdermill scientists research many different aspects of avian ecology. Decades of research on the breeding behaviour of the Louisiana Waterthrush, begun in 1996 by ornithologist Robert S. Mulvihill, have led to a clearer understanding of the impacts of pollution on songbird populations. Current research focuses on stopover ecology of songbirds, climate change impacts on migration timing, and bird-friendly patterned glass testing."
+                    "Clear mountain brooks, mossy ravines, and sunlit forest-edge thickets form some of the richest insect nurseries and migratory refueling corridors in temperate woodlands. As morning mist rises off the water, waterthrushes bob along mossy stream boulders, Song Sparrows sing from streamside thickets, and vireos chant from leafy crowns above—joined each spring and autumn by waves of kinglets and warblers pausing along valley flyways to replenish energy."
                 }
             )
             "EastAsia" -> Triple(
@@ -158,11 +163,11 @@ object AppStrings {
             )
             else -> Triple(
                 "birdsafe",
-                if (zh) "匹兹堡护鸟行动 · BIRDSAFE" else "BIRDSAFE PITTSBURGH",
+                if (zh) "林床古木微生境与城市护鸟绿廊" else "FOREST FLOOR, BARK & URBAN FLYWAYS",
                 if (zh) {
-                    "匹兹堡护鸟行动（BirdSafe Pittsburgh）是一项联合志愿者与公民科学家的城市生态保护合作计划。玻璃建筑撞击是导致北美鸟类非自然死亡的首要原因之一，全美每年约有高达十亿只鸟因此丧生。志愿者们在匹兹堡城区巡查记录鸟撞事件，协助建筑采用防鸟撞友好设计，并将幸存鸟类送往野生动物康复中心救治放归。"
+                    "厚实的落叶腐殖层与粗糙的古木树皮构成了森林隐秘而精巧的微生境：林鸫、灶巢森莺与白喉带鹀在湿润落叶间翻寻甲虫与草籽，旋木雀、黑白森莺与啄木鸟则沿着树干裂隙螺旋攀爬。由于众多森林鸣禽在夜间借助星月导航长途迁徙，黎明降临时常落脚于城市公园与庭院绿廊休整；减少夜间强光干扰、采用带视觉标记的鸟类友好玻璃并保留本土灌木落叶层，能让这些林间歌手安全穿越城市生态走廊。"
                 } else {
-                    "BirdSafe Pittsburgh is a local partnership that engages volunteer citizen scientists in researching the issue of birds colliding with windows. Window collisions are one of the leading causes of human-induced avian mortality, with estimates of up to 1 billion birds dying each year in the United States alone. Volunteers search around buildings throughout Pittsburgh to find and document birds that have collided with windows, helping buildings adopt bird-safe designs and rehabilitating surviving birds."
+                    "Deep leaf litter and furrowed tree trunks sustain intricate woodland microhabitats: Wood Thrushes, Ovenbirds, and White-throated Sparrows rustle through fallen leaves on the damp forest floor, while Brown Creepers, Black-and-white Warblers, and Sapsuckers spiral along textured bark crevices. Because most woodland songbirds migrate at night by starlight, they regularly descend into city parks and garden greenways at dawn—where native understory plantings, dimmed nighttime lights, and bird-friendly patterned glass help wild migrants navigate urban landscapes safely."
                 }
             )
         }
@@ -171,12 +176,12 @@ object AppStrings {
     fun orgPhotoCredit(ctx: Context, group: String): String {
         val zh = AppSettings.isChinese(ctx)
         val src = when (group) {
-            "CMNH" -> "Andre Carrotflower (Wikimedia Commons, CC BY-SA 4.0)"
+            "CMNH" -> "Farid Ait Chaalal (Wikimedia Commons, CC BY-SA 4.0)"
             "Powdermill" -> "ThunderRoad14 (Wikimedia Commons, CC BY-SA 4.0)"
             "EastAsia" -> "Wikimedia Commons (CC BY-SA 3.0)"
-            else -> "RCraig09 (Wikimedia Commons, CC BY-SA 4.0)"
+            else -> "Thomas Nugent (Wikimedia Commons, CC BY-SA 2.0)"
         }
-        return if (zh) "配图摄影：$src" else "Photo: $src"
+        return if (zh) "生境摄影：$src" else "Habitat Photo: $src"
     }
 
     // Settings screen strings

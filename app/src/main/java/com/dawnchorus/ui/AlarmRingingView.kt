@@ -219,7 +219,7 @@ class AlarmRingingView(
         } else if (visibility == View.VISIBLE && currentAlarm?.snoozed == false) {
             petalOverlay.setContinuousSinging(true)
         }
-        if (visibility == View.VISIBLE && currentAlarm != null && (isInk != plumViews.isNotEmpty())) {
+        if (visibility == View.VISIBLE && currentAlarm != null) {
             post { rebuildPerchedBirds() }
         }
     }
@@ -356,7 +356,7 @@ class AlarmRingingView(
                 }
             )
 
-            val drawableName = if (mirror) bird.iconMirroredImage else bird.iconImage
+            val drawableName = bird.themedIconDrawable(context, mirror)
             val birdIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 val bmp = UiStyle.loadScaledBitmap(context, drawableName, birdW, birdH)

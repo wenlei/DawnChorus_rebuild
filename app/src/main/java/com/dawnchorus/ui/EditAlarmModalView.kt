@@ -582,7 +582,7 @@ class EditAlarmModalView(
                 }
             )
 
-            val drawableName = if (layout.mirrored) bird.iconMirroredImage else bird.iconImage
+            val drawableName = bird.themedIconDrawable(context, layout.mirrored)
             val birdIv = ImageView(context).apply {
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 val bmp = UiStyle.loadScaledBitmap(context, drawableName, birdW, birdH)
