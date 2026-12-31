@@ -9,7 +9,7 @@ This modern Android rebuild (`DawnChorus_rebuild`) distinguishes all visual and 
   - Species `0021`–`0026` (*East Asian Woodland & Garden Chorus*): Digital opaque-gouache illustrations newly created for this open-source rebuild as an homage to Sam Ticknor's brushstroke style.
   - Branch & flora scroll backgrounds:
     - *Original Watercolor* theme: **[Ashley Cecil](https://www.ashleycecil.com/)**, Artist-in-Residence at Carnegie Museum of Natural History.
-    - *Wintersweet & Ink (`疏影腊梅`)* theme & interactive wintersweet (`磬口檀心腊梅`) blossoms: Digital paintings newly created for this rebuild, inspired by Song-dynasty court wintersweet studies (Zhao Ji's *Wintersweet and Mountain Birds*, `宋徽宗《蜡梅山禽图》`).
+    - *Song Court Wintersweet (`宋院腊梅`)* theme & interactive wintersweet (`磬口檀心腊梅`) blossoms: Digital paintings newly created for this rebuild, inspired by Song-dynasty court wintersweet studies (Zhao Ji's *Wintersweet and Mountain Birds*, `宋徽宗《蜡梅山禽图》`).
 - **Audio & Photographs**:
   - All 26 bird songs (processed with species-specific zero-phase bandpass filtering, two-stage STFT spectral denoising, and syllable envelope gating) and all 30 species/habitat photographs are **100% open-licensed Creative Commons (`CC0` / `CC BY` / `CC BY-SA`)** works from **iNaturalist** and **Wikimedia Commons**, individually credited on every bird card in-app and in the table below.
 

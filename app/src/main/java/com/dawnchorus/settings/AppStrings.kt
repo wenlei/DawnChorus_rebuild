@@ -187,7 +187,7 @@ object AppStrings {
     fun sectionBranchTheme(ctx: Context) =
         if (AppSettings.isChinese(ctx)) "画卷树枝背景" else "Scroll Branch Style"
     fun themeInkWash(ctx: Context) =
-        if (AppSettings.isChinese(ctx)) "疏影腊梅" else "Wintersweet & Ink"
+        if (AppSettings.isChinese(ctx)) "宋院腊梅" else "Song Court Wintersweet"
     fun themeWatercolor(ctx: Context) =
         if (AppSettings.isChinese(ctx)) "原版水彩" else "Original Watercolor"
 
