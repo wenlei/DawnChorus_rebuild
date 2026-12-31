@@ -31,7 +31,7 @@ This rebuild restores the full **Dawn Chorus** experience for modern smartphones
 
 - **Original Concept, Design & Code**: [Carnegie Museums of Pittsburgh Innovation Studio (`CMP-Studio/DawnChorus`)](https://github.com/CMP-Studio/DawnChorus)
 - **Bird Watercolor Illustrations**: [Sam Ticknor](https://www.samt.xyz/)
-- **Flora & Branch Scroll Illustrations**: Original watercolor scroll by [Ashley Cecil](https://www.ashleycecil.com/), Artist-in-Residence at Carnegie Museum of Natural History; *Boneless Diluted Ink (`没骨淡墨`)* scroll & interactive Song-style green-calyx white plum blossoms newly painted for this rebuild
+- **Flora & Branch Scroll Illustrations**: Original watercolor scroll by [Ashley Cecil](https://www.ashleycecil.com/), Artist-in-Residence at Carnegie Museum of Natural History; *Wintersweet & Ink (`疏影腊梅`)* scroll & interactive Song-style wintersweet (`磬口檀心腊梅`) blossoms newly painted for this rebuild
 - **Open-Licensed Bird Audio & Photos**: [MEDIA_ATTRIBUTION.md](./MEDIA_ATTRIBUTION.md)
 
 ---

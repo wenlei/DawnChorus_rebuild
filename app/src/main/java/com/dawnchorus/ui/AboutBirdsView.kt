@@ -289,7 +289,7 @@ class AboutBirdsView(
                     "https://www.samt.xyz/"
                 ),
                 Triple(
-                    "原版水彩树枝与花卉长卷由卡内基自然历史博物馆驻馆艺术家 Ashley Cecil 绘制；新增“没骨淡墨”树枝长卷与可交互绿萼白梅为借鉴宋代院体折枝梅花笔意创作的数字画卷。",
+                    "原版水彩树枝与花卉长卷由卡内基自然历史博物馆驻馆艺术家 Ashley Cecil 绘制；新增“疏影腊梅”树枝长卷与可交互磬口腊梅为借鉴宋代院体《蜡梅山禽图》笔意创作的数字画卷。",
                     "ashleycecil.com",
                     "https://www.ashleycecil.com/"
                 ),
@@ -317,7 +317,7 @@ class AboutBirdsView(
                     "https://www.samt.xyz/"
                 ),
                 Triple(
-                    "Original watercolor branch and flora scroll illustrations by Ashley Cecil, artist-in-residence at Carnegie Museum of Natural History; the added Boneless Diluted Ink scroll and interactive green-calyx white plum blossoms are digital paintings inspired by Song-dynasty court plum studies.",
+                    "Original watercolor branch and flora scroll illustrations by Ashley Cecil, artist-in-residence at Carnegie Museum of Natural History; the added Wintersweet & Ink scroll and interactive wintersweet blossoms are digital paintings inspired by Song-dynasty court wintersweet studies.",
                     "ashleycecil.com",
                     "https://www.ashleycecil.com/"
                 ),
