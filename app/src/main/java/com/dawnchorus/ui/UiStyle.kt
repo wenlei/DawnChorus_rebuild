@@ -146,6 +146,7 @@ object UiStyle {
     }
 
     private val resIdCache = HashMap<String, Int>()
+    private val boundsCache = HashMap<String, Pair<Int, Int>>()
     private val bitmapCache = object : LruCache<String, Bitmap>(24 * 1024) { // 24 MB cache in KB
         override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount / 1024
     }
@@ -154,6 +155,29 @@ object UiStyle {
         resIdCache.getOrPut("drawable:$name") {
             context.resources.getIdentifier(name, "drawable", context.packageName)
         }
+
+    fun drawableBounds(context: Context, drawableName: String): Pair<Int, Int>? {
+        boundsCache[drawableName]?.let { return it }
+        val resId = drawableId(context, drawableName)
+        if (resId == 0) return null
+        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeResource(context.resources, resId, opts)
+        if (opts.outWidth <= 0 || opts.outHeight <= 0) return null
+        return (opts.outWidth to opts.outHeight).also { boundsCache[drawableName] = it }
+    }
+
+    fun computeAdaptivePhotoHeight(
+        context: Context,
+        drawableName: String,
+        photoWidthPx: Int,
+        minHeightRatio: Float = 0.56f,
+        maxHeightRatio: Float = 1.365f
+    ): Int {
+        val (srcW, srcH) = drawableBounds(context, drawableName)
+            ?: return dp(context, 220f)
+        val ratio = (srcH.toFloat() / srcW.toFloat()).coerceIn(minHeightRatio, maxHeightRatio)
+        return (photoWidthPx * ratio).toInt().coerceAtLeast(dp(context, 160f))
+    }
 
     fun rawId(context: Context, name: String): Int =
         resIdCache.getOrPut("raw:$name") {

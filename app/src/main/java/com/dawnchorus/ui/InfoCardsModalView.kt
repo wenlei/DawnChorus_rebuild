@@ -180,9 +180,9 @@ class InfoCardsModalView(
             elevation = UiStyle.dpF(context, 3f)
         }
 
+        val p = UiStyle.dp(context, 15f)
         val scroll = ScrollView(context).apply {
             isVerticalScrollBarEnabled = false
-            val p = UiStyle.dp(context, 15f)
             setPadding(p, p, p, UiStyle.dp(context, 24f))
             clipToPadding = false
         }
@@ -190,7 +190,8 @@ class InfoCardsModalView(
             orientation = LinearLayout.VERTICAL
         }
 
-        val photoHeight = UiStyle.dp(context, 200f)
+        val photoWidth = (cardWidth - p * 2).coerceAtLeast(UiStyle.dp(context, 160f))
+        val photoHeight = UiStyle.computeAdaptivePhotoHeight(context, bird.infoCardImage, photoWidth)
         val photoBox = FrameLayout(context).apply {
             clipToOutline = true
             outlineProvider = object : ViewOutlineProvider() {
@@ -206,7 +207,7 @@ class InfoCardsModalView(
 
         val photoIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
-            val bmp = UiStyle.loadScaledBitmap(context, bird.infoCardImage, cardWidth, photoHeight)
+            val bmp = UiStyle.loadScaledBitmap(context, bird.infoCardImage, photoWidth, photoHeight)
             if (bmp != null) setImageBitmap(bmp)
             else setImageResource(UiStyle.drawableId(context, bird.infoCardImage))
         }
@@ -349,9 +350,9 @@ class InfoCardsModalView(
             elevation = UiStyle.dpF(context, 3f)
         }
 
+        val p = UiStyle.dp(context, 15f)
         val scroll = ScrollView(context).apply {
             isVerticalScrollBarEnabled = false
-            val p = UiStyle.dp(context, 15f)
             setPadding(p, p, p, UiStyle.dp(context, 24f))
             clipToPadding = false
         }
@@ -361,7 +362,8 @@ class InfoCardsModalView(
 
         val (orgDrawable, orgTitle, orgBody) = AppStrings.orgCardContent(context, bird.group)
 
-        val photoHeight = UiStyle.dp(context, 200f)
+        val photoWidth = (cardWidth - p * 2).coerceAtLeast(UiStyle.dp(context, 160f))
+        val photoHeight = UiStyle.computeAdaptivePhotoHeight(context, orgDrawable, photoWidth)
         val photoIv = ImageView(context).apply {
             scaleType = ImageView.ScaleType.CENTER_CROP
             clipToOutline = true
@@ -370,7 +372,7 @@ class InfoCardsModalView(
                     outline.setRoundRect(0, 0, view.width, view.height, UiStyle.dpF(context, 3f))
                 }
             }
-            val bmp = UiStyle.loadScaledBitmap(context, orgDrawable, cardWidth, photoHeight)
+            val bmp = UiStyle.loadScaledBitmap(context, orgDrawable, photoWidth, photoHeight)
             if (bmp != null) setImageBitmap(bmp)
             else setImageResource(UiStyle.drawableId(context, orgDrawable))
         }
