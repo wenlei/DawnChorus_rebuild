@@ -1,4 +1,4 @@
-# Privacy Policy / 隐私政策 — 闻啼鸟 (Wentiniao: Birdsong Alarm)
+# Privacy Policy / 隐私政策 — 闻啼鸟 (Bird Chorus Alarm)
 
 **Last Updated / 最后更新日期**: December 31, 2026
 
@@ -6,10 +6,10 @@
 
 ## English
 
-**Wentiniao: Birdsong Alarm** (package ID: `io.github.wenlei.wentiniao`, open-source rebuild based on the MIT-licensed Dawn Chorus project) is a completely offline, ad-free, open-source bird-song alarm clock application.
+**Bird Chorus Alarm** (also distributed in Simplified Chinese as **闻啼鸟 / Wentiniao**, package ID: `io.github.wenlei.wentiniao`, open-source rebuild based on the MIT-licensed Dawn Chorus project) is a completely offline, ad-free, open-source bird-song alarm clock application.
 
 1. **Zero Data Collection & Zero Network Transmission**
-   - The Google Play edition of **Wentiniao** requests **no `INTERNET` permission** and contains **no analytics SDKs, no advertising SDKs, no crash-reporting trackers, and no user accounts**.
+   - The Google Play edition of **Bird Chorus Alarm** requests **no `INTERNET` permission** and contains **no analytics SDKs, no advertising SDKs, no crash-reporting trackers, and no user accounts**.
    - We do **not** collect, store, transmit, or share any personal information, device identifiers, location data, usage logs, or diagnostics.
 2. **Local Device Storage Only**
    - Your alarm schedules, selected bird chorus preferences, language settings, and scroll theme choices are stored exclusively locally on your device using Android `SharedPreferences`. Uninstalling the app permanently deletes this local data.
@@ -26,7 +26,7 @@
 
 ## 简体中文
 
-**《闻啼鸟》（Wentiniao: Birdsong Alarm，包名：`io.github.wenlei.wentiniao`）** 是一款纯本地运行、无广告、无内购的开源自然鸟鸣闹钟应用。
+**《闻啼鸟》（Bird Chorus Alarm，包名：`io.github.wenlei.wentiniao`）** 是一款纯本地运行、无广告、无内购的开源自然鸟鸣闹钟应用。
 
 1. **不收集、不上传任何个人数据**
    - Google Play 版本的《闻啼鸟》**不申请网络权限（无 `INTERNET` 权限）**，不包含任何第三方统计、广告、追踪或崩溃上报 SDK，亦无账号体系。
